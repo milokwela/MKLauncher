@@ -1,0 +1,25 @@
+{
+ "name": "mklauncher",
+ "version": "0.1.2",
+ "description": "MKLauncher",
+ "main": "main.js",
+ "scripts": {
+  "start": "electron .",
+  "dist": "npx electron-builder --win"
+ },
+ "dependencies": {
+  "minecraft-launcher-core": "^3.18.0",
+  "msmc": "^5.0.0"
+ },
+ "devDependencies": {
+  "electron": "^33.0.0"
+ },
+ "build": {
+  "appId": "com.mkw.mklauncher",
+  "productName": "MKLauncher",
+  "win": {
+   "target": "nsis"
+  }
+ },
+ "repository": "github:milokwela/MKLauncher"
+}

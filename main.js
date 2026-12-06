@@ -90,8 +90,9 @@ ipcMain.handle('launch',async(_,b)=>{
   const jp=await javaFor(b.mc,c);const version=await prep(b,jp);
   const dir=path.join(ROOT,'instances',b.name);fs.mkdirSync(dir,{recursive:true});
   const op=path.join(dir,'options.txt');if(c.rd&&!fs.existsSync(op))fs.writeFileSync(op,`renderDistance:${c.rd}\nmaxFps:${c.fps}\ngraphicsMode:${c.gm}\nfancyGraphics:${c.gm>0}\n`);
+  skinPack(dir,b.mc,amode==='offline'&&!!c.skinFile&&fs.existsSync(SKIN));
   const cl=new Client();try{fs.writeFileSync(LOG,'')}catch{}const wl=t=>{try{fs.appendFileSync(LOG,String(t).trim()+'\n')}catch{}};
-  const a=(amode==='offline'&&c.skinUuid)?{...auth,uuid:c.skinUuid}:auth;
+  const a=(amode==='offline'&&c.skinUuid&&!c.skinFile)?{...auth,uuid:c.skinUuid}:auth;
   cl.on('progress',e=>send('prog',`Загрузка ${e.type}: ${e.task}/${e.total}`));
   cl.on('debug',wl);cl.on('data',d=>{wl(d);send('prog','Игра запущена ✔')});
   cl.on('close',k=>send('prog','Игра закрыта (код '+k+')'+(k?' — лог: '+LOG:'')));
@@ -146,6 +147,31 @@ ipcMain.handle('skin:nick',async(_,n)=>{
   if(j===0)throw new Error('лицензионного игрока с ником '+n+' не существует');
   if(j&&j.id)return {id:j.id,name:j.name};
   try{const rs=await J('https://playerdb.co/api/player/minecraft/'+n,10000);const p=rs.data.player;return {id:p.raw_id,name:p.username}}catch{throw new Error('не удалось проверить ник — нет связи с Mojang')}});
+const SKIN=path.join(ROOT,'skin.png'),SKN=['alex','ari','efe','kai','makena','noor','steve','sunny','zuri'];
+const pngDims=b=>{if(b.length<33||b.subarray(0,8).toString('hex')!==PNGSIG)throw new Error('это не PNG-файл');return [b.readUInt32BE(16),b.readUInt32BE(20)]};
+const packFmt=mc=>{const [,mi,pa='0']=mc.split('.');const m=+mi,p=+pa;
+  if(m<=8)return 1;if(m<=10)return 2;if(m<=12)return 3;if(m<=14)return 4;if(m==15)return 5;if(m==16)return p>=2?6:5;if(m==17)return 7;if(m==18)return 8;
+  if(m==19)return p>=4?13:p>=3?12:9;if(m==20)return p>=5?32:p>=3?22:p>=2?18:15;
+  if(m==21)return p>=9?69:p>=7?64:p>=6?63:p>=5?55:p>=4?46:p>=2?42:34;return 99};
+function skinPack(dir,mc,on){try{
+  const pk=path.join(dir,'resourcepacks','MKSkin'),id=(+mc.split('.')[1]<=12)?'MKSkin':'file/MKSkin',op=path.join(dir,'options.txt');
+  fs.rmSync(pk,{recursive:true,force:true});
+  if(on){const png=fs.readFileSync(SKIN),w=(n,b)=>{const f=path.join(pk,'assets','minecraft','textures','entity',...n.split('/'));fs.mkdirSync(path.dirname(f),{recursive:true});fs.writeFileSync(f,b)};
+    fs.mkdirSync(pk,{recursive:true});fs.writeFileSync(path.join(pk,'pack.mcmeta'),JSON.stringify({pack:{pack_format:packFmt(mc),description:'MKLauncher skin'}}));
+    w('steve.png',png);w('alex.png',png);for(const n of SKN){w('player/wide/'+n+'.png',png);w('player/slim/'+n+'.png',png)}}
+  if(!on&&!fs.existsSync(op))return;
+  let t=fs.existsSync(op)?fs.readFileSync(op,'utf8'):'';
+  for(const key of ['resourcePacks','incompatibleResourcePacks']){
+    const re=new RegExp('^'+key+':(.*)$','m'),m=t.match(re);let arr;try{arr=JSON.parse(m?m[1]:'[]')}catch{arr=[]}
+    if(!Array.isArray(arr))arr=[];arr=arr.filter(x=>x!==id);if(on)arr.push(id);
+    const line=key+':'+JSON.stringify(arr);t=m?t.replace(re,()=>line):(t&&!t.endsWith('\n')?t+'\n':t)+line+'\n'}
+  fs.writeFileSync(op,t)}catch{}}
+ipcMain.handle('skin:pick',async()=>{
+  const r=await dialog.showOpenDialog(win,{title:'Выбери PNG со скином',properties:['openFile'],filters:[{name:'PNG',extensions:['png']}]});
+  if(r.canceled)return null;const b=fs.readFileSync(r.filePaths[0]),[w,h]=pngDims(b);
+  if(w!==64||h!==64)throw new Error(`нужен скин 64×64 (у тебя ${w}×${h})`);
+  fs.writeFileSync(SKIN,b);return true});
+ipcMain.handle('skin:get',()=>fs.existsSync(SKIN)?'data:image/png;base64,'+fs.readFileSync(SKIN).toString('base64'):null);
 function mkShortcut(){try{return shell.writeShortcutLink(path.join(app.getPath('desktop'),'MKLauncher.lnk'),'create',{target:process.execPath,args:`"${__dirname}"`,cwd:__dirname,icon:path.join(__dirname,'assets','icon.ico'),description:'MKLauncher',iconIndex:0,appUserModelId:'com.mkw.mklauncher'})}catch{return false}}
 ipcMain.handle('shortcut',()=>mkShortcut());
 ipcMain.handle('open:dir',(_,n)=>{const d=path.join(ROOT,'instances',n);fs.mkdirSync(d,{recursive:true});return shell.openPath(d)});

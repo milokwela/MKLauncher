@@ -44,7 +44,7 @@ button,.nav{position:relative;overflow:hidden}button:active,.nav:active{transfor
 <div id="st">Готов</div><div id="pop"></div>
 <div id="lg"><div class="card"><img src="assets/logo.png"><h2>MKLauncher</h2>
 <button class="p" style="width:100%;justify-content:center" onclick="ms()">Войти через Microsoft (лицензия)</button><p><a href="#" style="color:#aaa" onclick="off.style.display='block'">Нет лицензии? Офлайн-режим</a></p>
-<div id="off" style="display:none"><input id="nick" placeholder="Ник" style="width:100%;margin-bottom:8px"><button style="width:100%;justify-content:center" onclick="offl()">Играть офлайн</button></div></div></div>
+<div id="off" style="display:none"><input id="nick" placeholder="Ник" style="width:100%;margin-bottom:8px" onkeydown="if(event.key=='Enter')offl()"><button style="width:100%;justify-content:center" onclick="offl()">Играть офлайн</button></div><p><a id="cx" href="#" style="color:#aaa;display:none" onclick="hideLg();return false">Отмена</a></p></div></div>
 <script>
 if(!window.api){document.body.innerHTML='<h2 style="padding:40px">Это приложение для ПК. Запусти файл MKLauncher.bat, а не index.html</h2>';throw 0}
 const $=s=>document.querySelector(s),E=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -56,21 +56,23 @@ cpu:'<rect x="6" y="6" width="12" height="12" rx="2"/><rect x="9.5" y="9.5" widt
 const ic=(n,s=22)=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${IC[n]}</svg>`;
 const TOP={vanilla:'#62b34a',fabric:'#d9c9a3',forge:'#b5532e',neoforge:'#e08a2c'};
 const blk=l=>`<svg width="52" height="52" viewBox="0 0 48 48"><path d="M24 5 41 14 24 23 7 14z" fill="${TOP[l]||'#62b34a'}"/><path d="M7 14 24 23v20L7 34z" fill="#7a5230"/><path d="M41 14 24 23v20l17-9z" fill="#5c3d22"/></svg>`;
-let HITS=[],cfg,vers=[],vok=true,page='home',sel=0,REC={};
+let logged=false,who={name:'',mode:''},HITS=[],cfg,vers=[],vok=true,page='home',sel=0,REC={};
 const NAV=[['home','home','Главная'],['mods','mods','Моды'],['builds','builds','Мои сборки'],['new','plus','Создать сборку']];
 const save=()=>api.invoke('cfg:set',cfg),st=t=>$('#st').textContent=t;
 const ce=e=>String(e&&e.message||e).replace(/^Error invoking remote method '[^']+': (Error: )?/,'');
 const showUb=u=>{$('#ub').innerHTML=`${ic('download',18)}Доступна версия ${E(u.last)}<button onclick="upd()">Обновить</button>`;$('#ub').style.display='flex'};
 const av=n=>{$('#av').innerHTML=`<img src="https://mc-heads.net/avatar/${encodeURIComponent(n)}/64" onerror="this.outerHTML=ic('user',40)">`};
+async function refAv(){if(who.mode=='offline'&&cfg.skinFile){try{const d=await api.invoke('skin:get');if(d){const im=new Image();im.onload=()=>{const c=document.createElement('canvas');c.width=c.height=8;const x=c.getContext('2d');x.drawImage(im,8,8,8,8,0,0,8,8);x.drawImage(im,40,8,8,8,0,0,8,8);$('#av').innerHTML=`<img src="${c.toDataURL()}">`};im.src=d;return}}catch{}}
+ av(who.mode=='offline'&&cfg.skinNick?cfg.skinNick:who.name)}
 api.on('prog',st);api.on('upd:new',showUb);
 function buildNav(){const d=(k,i,n)=>`<div class="nav" data-k="${k}" onclick="go('${k}')">${ic(i)}${n}</div>`;$('#nav').innerHTML=NAV.map(([k,i,n])=>d(k,i,n)).join('');$('#nav2').innerHTML=d('set','set','Настройки')}
 function nav(){document.querySelectorAll('.nav').forEach(n=>n.classList.toggle('on',n.dataset.k==page))}
 function go(p){page=p;nav();R[p]()}
-function showLogin(){const l=$('#lg');l.style.display='flex';l.style.pointerEvents='';setTimeout(()=>l.style.opacity=1,20)}
+function showLogin(){const l=$('#lg');l.style.display='flex';l.style.pointerEvents='';$('#cx').style.display=logged?'inline':'none';if(cfg.mode=='offline'){$('#off').style.display='block';$('#nick').value=cfg.nick||''}setTimeout(()=>{l.style.opacity=1;if(cfg.mode=='offline'){$('#nick').focus();$('#nick').select()}},20)}
 function hideLg(){const l=$('#lg');l.style.opacity=0;l.style.pointerEvents='none';setTimeout(()=>l.style.display='none',350)}
 document.addEventListener('mousedown',e=>{const b=e.target.closest&&e.target.closest('button,.nav');if(!b)return;const r=b.getBoundingClientRect(),s=Math.max(r.width,r.height)*2,d=document.createElement('span');d.className='rip';d.style.cssText=`width:${s}px;height:${s}px;left:${e.clientX-r.left-s/2}px;top:${e.clientY-r.top-s/2}px`;b.appendChild(d);setTimeout(()=>d.remove(),600)});
 async function login(f){try{const u=await f();$('#un').textContent=u.name+(u.mode=='ms'?'':' (офлайн)');
- av(u.mode=='offline'&&cfg.skinNick?cfg.skinNick:u.name);$('#ed').innerHTML=ic('edit',18);
+ who={name:u.name,mode:u.mode};logged=true;refAv();$('#ed').innerHTML=ic('edit',18);
  cfg.mode=u.mode;if(u.mode=='offline')cfg.nick=u.name;save();hideLg()}catch(e){alert('Ошибка входа: '+ce(e))}}
 const ms=()=>login(()=>api.invoke('auth:ms')),offl=()=>login(()=>{const n=$('#nick').value.trim();if(!n)throw Error('Введите ник');return api.invoke('auth:off',n)});
 const bRow=(b,i)=>`<div class="row">${blk(b.loader)}<div class="t"><b>${E(b.name)}</b><br><small>Minecraft ${E(b.mc)} • ${E(b.loader)}</small></div><button class="ib" title="Играть" onclick="play(${i})">${ic('download')}</button><button class="ib" onclick="menu(event,${i})">${ic('more')}</button></div>`;
@@ -96,10 +98,13 @@ async set(){const jm=cfg.javaMode||'21';
  ${skinCard()}<div class="card"><h3>Тема</h3><div class="th">${[['night','#a78bfa'],['pink','#ff4fa3'],['green','#4ade80'],['ice','#7dd3fc']].map(([t,c])=>`<i style="background:${c}" onclick="theme('${t}')"></i>`).join('')}</div></div></div></div>`;
  api.invoke('ver').then(v=>$('#vv').textContent=v);hwFill()}};
 const skinCard=()=>cfg.mode=='ms'?`<div class="card f"><h3>${ic('user')}Скин</h3><div class="tip">Загрузит PNG 64×64 в твой аккаунт Minecraft — скин сменится везде.</div><select id="sv"><option value="classic">Классический (руки 4 px)</option><option value="slim">Тонкий (руки 3 px)</option></select><button class="p" style="justify-content:center" onclick="skinUp()">Выбрать PNG и поставить</button></div>`
-:`<div class="card f"><h3>${ic('user')}Скин (офлайн)</h3><div class="tip">Впиши ник лицензионного игрока — его скин появится у тебя в игре. Пусто — стандартный скин. Другие игроки на офлайн-серверах его не увидят.</div><div style="display:flex;gap:8px"><input id="sk" value="${E(cfg.skinNick||'')}" placeholder="Ник, например Notch" style="flex:1"><button class="p" onclick="skinNick()">Применить</button></div></div>`;
+:`<div class="card f"><h3>${ic('user')}Скин (офлайн)</h3><div class="tip">Скачай скин (PNG 64×64, например с namemc.com), выбери файл — он применится при запуске игры. Видишь его только ты.</div><div class="btns"><button class="p" onclick="skinPick()">Выбрать файл скина</button>${cfg.skinFile?'<button onclick="skinOff()">Сбросить</button>':''}</div>
+<div class="tip">Или скин лицензионного игрока по нику:</div><div style="display:flex;gap:8px"><input id="sk" value="${E(cfg.skinNick||'')}" placeholder="Ник, например Notch" style="flex:1"><button onclick="skinNick()">Применить</button></div></div>`;
+async function skinPick(){try{const r=await api.invoke('skin:pick');if(!r)return;cfg.skinFile=true;cfg.skinNick=cfg.skinUuid='';save();refAv();st('Скин выбран ✔ Запусти игру (если она уже открыта — перезапусти)');go('set')}catch(e){st('Ошибка скина: '+ce(e))}}
+function skinOff(){cfg.skinFile=false;save();refAv();st('Скин сброшен');go('set')}
 async function skinUp(){try{st('Загружаю скин…');const r=await api.invoke('skin:upload',$('#sv').value);st(r?'Скин загружен ✔ Он появится при следующем запуске игры':'Отменено')}catch(e){st('Ошибка скина: '+ce(e))}}
-async function skinNick(){const n=$('#sk').value.trim();try{if(!n){cfg.skinNick=cfg.skinUuid='';save();av(cfg.nick||'');return st('Скин сброшен — будет стандартный')}
- st('Проверяю ник…');const r=await api.invoke('skin:nick',n);cfg.skinNick=r.name;cfg.skinUuid=r.id;save();av(r.name);st('Скин '+r.name+' будет в игре при следующем запуске')}catch(e){st('Ошибка: '+ce(e))}}
+async function skinNick(){const n=$('#sk').value.trim();try{if(!n){cfg.skinNick=cfg.skinUuid='';save();refAv();return st('Скин по нику сброшен')}
+ st('Проверяю ник…');const r=await api.invoke('skin:nick',n);cfg.skinNick=r.name;cfg.skinUuid=r.id;cfg.skinFile=false;save();refAv();st('Скин '+r.name+' будет в игре при следующем запуске')}catch(e){st('Ошибка: '+ce(e))}}
 async function hwFill(){const h=await api.invoke('hw'),dg=h.gpu.some(g=>/nvidia|geforce|rtx|gtx|radeon (rx|pro)|arc/i.test(g));
  const sc=(h.cores>=12?2:h.cores>=6?1:0)+(h.ram>=16?2:h.ram>=8?1:0)+(dg?1:0),t=sc>=4?2:sc>=2?1:0;
  REC={ram:Math.max(2048,Math.min(Math.floor(h.ram)*512,[3072,6144,8192][t])),rd:[6,10,16][t],fps:[60,120,260][t],gm:t?1:0};

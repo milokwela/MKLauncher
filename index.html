@@ -64,6 +64,41 @@ button,.nav{position:relative;overflow:hidden}button:active,.nav:active{transfor
 #pg>*{animation:up .45s cubic-bezier(.2,.8,.2,1) backwards}.grid>*:nth-child(2){animation-delay:.08s}.row{animation:up .4s cubic-bezier(.2,.8,.2,1) backwards}.row:nth-child(3){animation-delay:.05s}.row:nth-child(4){animation-delay:.1s}.row:nth-child(5){animation-delay:.15s}
 #pop{animation:pop .16s}#lg{transition:opacity .35s}#lg .card{animation:pop .45s cubic-bezier(.2,.8,.2,1)}#ub{animation:slide .45s}
 .rip{position:absolute;border-radius:50%;background:#fff6;transform:scale(0);animation:rp .6s ease-out;pointer-events:none}
+
+:root{--e:cubic-bezier(.22,1,.36,1)}
+::-webkit-scrollbar{width:10px}::-webkit-scrollbar-thumb{background:#ffffff22;border-radius:10px;border:3px solid transparent;background-clip:content-box}::-webkit-scrollbar-thumb:hover{background:#ffffff40;background-clip:content-box;border:3px solid transparent}
+main{scroll-behavior:smooth}#pg{position:relative;z-index:1;transition:opacity .2s var(--e),transform .2s var(--e)}#pg.out{opacity:0;transform:translateY(10px);transition:opacity .12s,transform .12s}
+main::before{content:"";position:fixed;left:285px;top:0;right:0;bottom:0;background:radial-gradient(ellipse at 25% 15%,color-mix(in srgb,var(--ac) 38%,transparent),transparent 58%),radial-gradient(ellipse at 85% 85%,color-mix(in srgb,#d946ef 30%,transparent),transparent 55%);opacity:0;transition:opacity .7s var(--e);pointer-events:none;z-index:0}main.skp::before{opacity:1}
+.pt{display:none;position:fixed;width:5px;height:5px;border-radius:50%;background:var(--ac);opacity:0;pointer-events:none;left:calc(285px + var(--x));bottom:-10px;animation:flt var(--d) linear infinite;animation-delay:var(--l);box-shadow:0 0 8px var(--ac);z-index:0}main.skp .pt{display:block}
+@keyframes flt{0%{transform:translateY(0);opacity:0}12%{opacity:.8}100%{transform:translateY(-105vh) translateX(40px);opacity:0}}
+.skh{display:flex;align-items:center;gap:16px;margin:26px 0 20px}.skh .tip{margin-top:2px}.skic{width:58px;height:58px;border-radius:18px;background:linear-gradient(135deg,color-mix(in srgb,var(--ac) 55%,#000),color-mix(in srgb,var(--ac) 25%,#000));display:flex;align-items:center;justify-content:center;box-shadow:0 0 24px color-mix(in srgb,var(--ac) 45%,transparent)}.skic svg{color:#fff}
+.srch{display:flex;align-items:center;gap:10px;background:#ffffff0d;border:1px solid #ffffff22;border-radius:30px;padding:0 18px;width:min(340px,40%);transition:border-color .3s,box-shadow .3s}.srch:focus-within{border-color:var(--ac);box-shadow:0 0 18px color-mix(in srgb,var(--ac) 35%,transparent)}.srch input{background:transparent;border:0;flex:1;padding:12px 0;min-width:0}
+.skg{display:grid;grid-template-columns:minmax(290px,.85fr) 1.5fr;gap:20px;align-items:start}
+.pv{position:relative;height:540px;padding:0;overflow:hidden}
+.nv{position:absolute;top:44%;z-index:4;width:40px;height:40px;border-radius:12px;padding:0;font-size:24px;background:#ffffff12}.nv.l{left:14px}.nv.r{right:14px;background:color-mix(in srgb,var(--ac) 30%,#0006)}
+.v3{position:absolute;inset:0 0 70px 0;cursor:grab;display:flex;align-items:center;justify-content:center;touch-action:none}.v3:active{cursor:grabbing}
+.sw{position:relative;width:0;height:0;perspective:1300px;transition:opacity .25s var(--e);margin-top:-20px}.v3 .st{position:relative;width:0;height:0;transform-style:preserve-3d}.v3 .p{position:absolute;left:0;top:0;width:0;height:0;transform-style:preserve-3d}
+.v3 .fc{position:absolute;image-rendering:pixelated;backface-visibility:hidden}
+.glow{position:absolute;width:300px;height:300px;border-radius:50%;background:radial-gradient(var(--ac),transparent 66%);opacity:.28;filter:blur(18px);animation:glow 4s ease-in-out infinite;margin-top:-10px}@keyframes glow{50%{opacity:.5;transform:scale(1.1)}}
+.pod{position:absolute;bottom:2px;left:50%;width:310px;height:90px;transform:translateX(-50%);pointer-events:none}.pod i{position:absolute;left:50%;transform:translateX(-50%);border-radius:50%}
+.pod i:nth-child(1){bottom:0;width:310px;height:78px;background:radial-gradient(ellipse at center,#2b2248,#110d20 72%);box-shadow:0 0 50px color-mix(in srgb,var(--ac) 45%,transparent)}
+.pod i:nth-child(2){bottom:14px;width:268px;height:62px;background:linear-gradient(#3a2d63,#181229);border:1px solid color-mix(in srgb,var(--ac) 55%,transparent)}
+.pod i:nth-child(3){bottom:27px;width:232px;height:46px;border:2px solid var(--ac);box-shadow:0 0 18px var(--ac),inset 0 0 16px var(--ac);animation:pring 3s ease-in-out infinite}@keyframes pring{50%{opacity:.55;transform:translateX(-50%) scale(.97)}}
+.tools{position:absolute;bottom:14px;left:0;right:0;display:flex;justify-content:center;gap:12px;z-index:4}.tools .ib{width:48px;height:48px;border-radius:50%;padding:0}.tools .ib.on{background:color-mix(in srgb,var(--ac) 35%,#0008);border-color:var(--ac)}
+.pvl{position:absolute;inset:0;display:none;align-items:center;justify-content:center;background:#0005;z-index:3}
+.spn{width:34px;height:34px;border:3px solid #ffffff30;border-top-color:var(--ac);border-radius:50%;animation:spin .8s linear infinite}
+.chp{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.ch{border-radius:30px;padding:10px 18px;background:#ffffff10}.ch svg{color:var(--ac)}
+.ch.on{background:linear-gradient(135deg,var(--ac),color-mix(in srgb,var(--ac) 55%,#d946ef));color:#000;font-weight:700;border:0;box-shadow:0 6px 24px color-mix(in srgb,var(--ac) 45%,transparent)}.ch.on svg{color:#000}
+.srcs{display:flex;gap:8px;width:100%}.ch.s{padding:6px 16px;font-size:13px}.chp .ib{border-radius:50%;width:42px;height:42px;padding:0;font-size:18px}
+.rlw{display:flex;align-items:center;gap:6px}.ar{width:42px;height:64px;border-radius:50%;padding:0;font-size:24px;flex:none}
+.rl{position:relative;height:236px;perspective:800px;overflow:hidden}.rl .spn{position:absolute;left:50%;top:50%;margin:-17px}
+.ri{position:absolute;left:50%;top:12px;margin-left:-50px;width:100px;display:flex;flex-direction:column;align-items:center;gap:6px;padding:12px 6px 10px;border-radius:18px;border:2px solid #ffffff18;background:#1a1626e6;cursor:pointer;transition:transform .55s var(--e),opacity .4s,border-color .3s,box-shadow .3s}
+.rim{width:76px;height:136px;display:flex;align-items:center;justify-content:center}.rim canvas{width:64px;height:128px;image-rendering:pixelated}.rim img{max-width:100%;max-height:100%;transition:opacity .3s}
+.ri small{max-width:88px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#ccc}.ri.on{border-color:var(--ac);box-shadow:0 0 26px color-mix(in srgb,var(--ac) 70%,transparent)}
+.ck{position:absolute;top:8px;right:8px;width:22px;height:22px;border-radius:50%;background:var(--ac);color:#000;display:flex;align-items:center;justify-content:center;font-style:normal;font-size:13px;font-weight:700}
+.fv{position:absolute;top:7px;left:9px;font-style:normal;opacity:.3;cursor:pointer;transition:transform .2s,opacity .2s}.fv.on{opacity:1;color:#ff5a8a}.fv:hover{transform:scale(1.25)}
+.inf{padding:16px 18px}.ir{display:flex;gap:14px;align-items:center}.ir b{font-size:22px;display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.ir2{display:flex;gap:10px;margin-top:14px}.ir2 button{flex:1;padding:14px 10px}
+.ed{width:46px;height:46px;border-radius:14px;background:#ffffff10;display:flex;align-items:center;justify-content:center;cursor:pointer;flex:none}.md{cursor:pointer}.md:hover{color:var(--ac)}
 </style></head><body data-theme="night">
 <aside><img class="lg" src="assets/logo.png"><div class="nm">MKLauncher</div><div class="bt"><span id="vb">Beta</span></div>
 <div class="usr" onclick="showLogin()"><div id="av"></div><div class="un" id="un">—</div><span id="ed"></span></div><div id="nav"></div><div class="sp"></div><div id="nav2"></div></aside>
@@ -81,7 +116,7 @@ set:'<path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circ
 download:'<path d="M12 4v11M7 11l5 5 5-5M5 20h14"/>',more:'<circle cx="12" cy="5" r="1.6" fill="currentColor"/><circle cx="12" cy="12" r="1.6" fill="currentColor"/><circle cx="12" cy="19" r="1.6" fill="currentColor"/>',
 trash:'<path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/>',search:'<circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/>',folder:'<path d="M3 6h6l2 2h10v11H3z"/>',edit:'<path d="M4 20h4L19 9l-4-4L4 16zM13 7l4 4"/>',
 cpu:'<rect x="6" y="6" width="12" height="12" rx="2"/><rect x="9.5" y="9.5" width="5" height="5"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/>',refresh:'<path d="M20 11a8 8 0 1 0-2 6M20 5v6h-6"/>',
-play:'<path d="M8 5v14l11-7z" fill="currentColor"/>',bolt:'<path d="M13 3 5 14h6l-1 7 8-11h-6z"/>',skin:'<path d="M8 4 3 8l3 4 2-1v9h8v-9l2 1 3-4-5-4a4 4 0 0 1-8 0z"/>'};
+check:'<path d="m5 12 5 5 9-10"/>',share:'<circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="6" r="2.5"/><circle cx="18" cy="18" r="2.5"/><path d="m8.2 11 7.6-4M8.2 13l7.6 4"/>',grid:'<circle cx="7" cy="7" r="1.6"/><circle cx="12" cy="7" r="1.6"/><circle cx="17" cy="7" r="1.6"/><circle cx="7" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="17" cy="12" r="1.6"/><circle cx="7" cy="17" r="1.6"/><circle cx="12" cy="17" r="1.6"/><circle cx="17" cy="17" r="1.6"/>',heart:'<path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.5-7 10-7 10z"/>',play:'<path d="M8 5v14l11-7z" fill="currentColor"/>',bolt:'<path d="M13 3 5 14h6l-1 7 8-11h-6z"/>',skin:'<path d="M8 4 3 8l3 4 2-1v9h8v-9l2 1 3-4-5-4a4 4 0 0 1-8 0z"/>'};
 const ic=(n,s=22)=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${IC[n]}</svg>`;
 const TOP={vanilla:'#62b34a'};
 const blk=(l,s=52)=>`<svg width="${s}" height="${s}" viewBox="0 0 48 48"><path d="M24 5 41 14 24 23 7 14z" fill="${TOP[l]||'#62b34a'}"/><path d="M7 14 24 23v20L7 34z" fill="#7a5230"/><path d="M41 14 24 23v20l17-9z" fill="#5c3d22"/></svg>`;
@@ -90,7 +125,7 @@ const FBI={fabric:'<path d="M5 8h14M5 12h14M5 16h14M8 5v14M12 5v14M16 5v14"/>',f
 let LI={};
 const logo=(l,s=30)=>l=='vanilla'?blk(l,s):`<span class="lgo" data-lg="${l}" style="color:${COL[l]||'#fff'}">${LI[l]||`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${FBI[l]||''}</svg>`}</span>`;
 const bIcon=l=>`<div class="bi">${logo(l)}</div>`;
-let logged=false,who={name:'',mode:''},HITS=[],cfg,vers=[],vok=true,page='home',sel=0,REC={},HW=null,CAT={src:'mr'},NW={l:'fabric',n:'',v:'',perf:true},SK={sel:null,model:'classic'},SKD={},BUSYP={};
+let logged=false,who={name:'',mode:''},HITS=[],cfg,vers=[],vok=true,page='home',sel=0,REC={},HW=null,CAT={src:'mr'},NW={l:'fabric',n:'',v:'',perf:true},SK={f:'all',src:'players',q:'',list:[],sel:null,loading:false},SKD={},BUSYP={};
 const NAV=[['home','home','Главная'],['builds','builds','Мои сборки'],['new','plus','Создать сборку'],['mods','mods','Каталог'],['skins','skin','Скины']];
 const save=()=>api.invoke('cfg:set',cfg),st=t=>$('#st').textContent=t;
 const ce=e=>String(e&&e.message||e).replace(/^Error invoking remote method '[^']+': (Error: )?/,'');
@@ -99,16 +134,16 @@ const ok=m=>{st(m);toast(m)},er=m=>{st('Ошибка: '+m);toast(m,'er')};
 async function act(b,f){if(b.classList.contains('ld'))return;b.classList.add('ld');try{return await f()}catch(e){er(ce(e))}finally{b.classList.remove('ld')}}
 function setTask(t){const r=$('#rg');if(!t){r.classList.remove('on','ind');$('#pb').style.width=0;return}
  r.classList.add('on');if(t.p==null){r.classList.add('ind');$('#fg').style.strokeDashoffset=37.7;$('#pb').style.width=0}else{r.classList.remove('ind');$('#fg').style.strokeDashoffset=50.27*(1-t.p);$('#pb').style.width=t.p*100+'%'}st(t.l)}
-const showUb=u=>{$('#ub').innerHTML=`${ic('download',18)}Доступна версия ${E(u.last)}<button onclick="act(this,upd)">Обновить</button>`;$('#ub').style.display='flex'};
+const showUb=u=>{$('#ub').innerHTML=`${ic('download',18)}Доступна версия ${E(u.last)}${u.log?' — '+E(u.log):''}<button onclick="act(this,upd)">Обновить</button>`;$('#ub').style.display='flex'};
 const av=n=>{$('#av').innerHTML=`<img src="https://mc-heads.net/avatar/${encodeURIComponent(n)}/64" onerror="this.outerHTML=ic('user',40)">`};
 async function refAv(){if(who.mode=='offline'&&cfg.skinFile){try{const d=await api.invoke('skin:get');if(d){const im=new Image();im.onload=()=>{const c=document.createElement('canvas');c.width=c.height=8;const x=c.getContext('2d');x.drawImage(im,8,8,8,8,0,0,8,8);x.drawImage(im,40,8,8,8,0,0,8,8);$('#av').innerHTML=`<img src="${c.toDataURL()}">`};im.src=d;return}}catch{}}
  av(who.name)}
 function setPlay(name,on){if(on)BUSYP[name]=1;else delete BUSYP[name];document.querySelectorAll('[data-pl]').forEach(e=>{if(e.dataset.pl==name)e.classList.toggle('ld',on)})}
-api.on('prog',st);api.on('task',setTask);api.on('upd:new',showUb);
+api.on('prog',st);api.on('task',setTask);api.on('note',m=>toast(m,'er'));api.on('info',m=>toast(m));api.on('upd:new',showUb);
 api.on('game',g=>{setPlay(g.name,false);if(g.s=='start')toast('Игра запущена ✔')});
 function buildNav(){const d=(k,i,n)=>`<div class="nav" data-k="${k}" onclick="go('${k}')">${ic(i)}${n}</div>`;$('#nav').innerHTML=NAV.map(([k,i,n])=>d(k,i,n)).join('');$('#nav2').innerHTML=d('set','set','Настройки')}
 function nav(){document.querySelectorAll('.nav').forEach(n=>n.classList.toggle('on',n.dataset.k==page))}
-function go(p){page=p;nav();R[p]()}
+function go(p){const same=p===page;page=p;nav();$('main').classList.toggle('skp',p=='skins');const pg=$('#pg');if(same){R[p]();return}pg.classList.add('out');setTimeout(()=>{R[p]();pg.classList.remove('out')},120)}
 function showLogin(){const l=$('#lg');l.style.display='flex';l.style.pointerEvents='';$('#cx').style.display=logged?'inline':'none';if(cfg.mode=='offline'){$('#off').style.display='block';$('#nick').value=cfg.nick||''}setTimeout(()=>{l.style.opacity=1;if(cfg.mode=='offline'){$('#nick').focus();$('#nick').select()}},20)}
 function hideLg(){const l=$('#lg');l.style.opacity=0;l.style.pointerEvents='none';setTimeout(()=>l.style.display='none',350)}
 document.addEventListener('mousedown',e=>{const b=e.target.closest&&e.target.closest('button,.nav');if(!b)return;const r=b.getBoundingClientRect(),s=Math.max(r.width,r.height)*2,d=document.createElement('span');d.className='rip';d.style.cssText=`width:${s}px;height:${s}px;left:${e.clientX-r.left-s/2}px;top:${e.clientY-r.top-s/2}px`;b.appendChild(d);setTimeout(()=>d.remove(),600)});
@@ -150,7 +185,7 @@ mods(){if(sel>=cfg.builds.length)sel=0;const S=CAT.src,o=cfg.builds.filter(b=>b.
 skins(){skinsPage()},
 async set(){const jm=cfg.javaMode||'auto';
  $('#pg').innerHTML=`<h1 class="h2">Настройки</h1><div class="grid"><div class="card"><h3>${ic('cpu')}Ваше железо</h3><div id="hw">${skel(3)}</div></div>
- <div class="f"><div class="card"><h3>${ic('refresh')}Обновления</h3><p>Версия лаунчера: <b id="vv"></b></p><div class="btns"><button class="p" onclick="act(this,()=>chk(true))">Проверить обновления</button><button onclick="mkSc()">Ярлык на рабочий стол</button></div></div>
+ <div class="f"><div class="card"><h3>${ic('refresh')}Обновления</h3><p>Версия лаунчера: <b id="vv"></b></p><label class="chk" style="margin-bottom:12px"><input type="checkbox" ${cfg.autoUpd!==false?'checked':''} onchange="cfg.autoUpd=this.checked;save()"> Обновляться автоматически (когда игра не запущена)</label><div class="btns"><button class="p" onclick="act(this,()=>chk(true))">Проверить обновления</button><button onclick="mkSc()">Ярлык на рабочий стол</button></div></div>
  <div class="card f"><h3>${ic('set')}Java и память</h3><select onchange="cfg.javaMode=this.value;save();go('set')">${[['auto','Java: авто по версии игры (рекомендуется)'],['21','Java 21'],['17','Java 17'],['8','Java 8'],['custom','Свой путь']].map(([v,n])=>`<option value="${v}" ${v==jm?'selected':''}>${n}</option>`).join('')}</select>
  ${jm=='custom'?`<div style="display:flex;gap:8px"><input value="${E(cfg.java)}" style="flex:1" onchange="cfg.java=this.value;save()"><button onclick="pj()">Обзор</button></div>`:''}
  <label class="chk"><input type="checkbox" ${cfg.ramAuto!==false?'checked':''} onchange="cfg.ramAuto=this.checked;save();go('set')"> Подбирать память автоматически (по числу модов и ОЗУ)</label>
@@ -160,36 +195,103 @@ async set(){const jm=cfg.javaMode||'auto';
  <div class="card"><h3>Тема</h3><div class="th">${[['night','#a78bfa'],['pink','#ff4fa3'],['green','#4ade80'],['ice','#7dd3fc']].map(([t,c])=>`<i style="background:${c}" onclick="theme('${t}')"></i>`).join('')}</div></div></div></div>`;
  api.invoke('ver').then(v=>$('#vv').textContent=v);hwFill()}};
 /* ----- скины ----- */
-function drawFig(cv,im,slim,back){const x=cv.getContext('2d');x.imageSmoothingEnabled=false;x.clearRect(0,0,16,32);const aw=slim?3:4,o=slim?1:0,P=(sx,sy,w,h,dx,dy)=>x.drawImage(im,sx,sy,w,h,dx,dy,w,h);
- if(!back){P(8,8,8,8,4,0);P(20,20,8,12,4,8);P(4,20,4,12,4,20);P(20,52,4,12,8,20);P(44,20,aw,12,o,8);P(36,52,aw,12,12,8);
-  P(40,8,8,8,4,0);P(20,36,8,12,4,8);P(4,36,4,12,4,20);P(4,52,4,12,8,20);P(44,36,aw,12,o,8);P(52,52,aw,12,12,8)}
- else{P(24,8,8,8,4,0);P(32,20,8,12,4,8);P(28,52,4,12,4,20);P(12,20,4,12,8,20);P(40+aw,52,aw,12,o,8);P(48+aw,20,aw,12,12,8);
-  P(56,8,8,8,4,0);P(32,36,8,12,4,8);P(12,52,4,12,4,20);P(12,36,4,12,8,20);P(56+aw,52,aw,12,o,8);P(48+aw,36,aw,12,12,8)}}
+const SZ=10,VS={auto:true,walk:false,ov:true,ry:28};
+function drawFig(cv,im,slim){const x=cv.getContext('2d');x.imageSmoothingEnabled=false;x.clearRect(0,0,16,32);const aw=slim?3:4,o=slim?1:0,P=(sx,sy,w,h,dx,dy)=>x.drawImage(im,sx,sy,w,h,dx,dy,w,h);
+ P(8,8,8,8,4,0);P(20,20,8,12,4,8);P(4,20,4,12,4,20);P(20,52,4,12,8,20);P(44,20,aw,12,o,8);P(36,52,aw,12,12,8);
+ P(40,8,8,8,4,0);P(20,36,8,12,4,8);P(4,36,4,12,4,20);P(4,52,4,12,8,20);P(44,36,aw,12,o,8);P(52,52,aw,12,12,8)}
 const IMG={};const loadImg=id=>IMG[id]||(IMG[id]=new Promise((res,rej)=>{const im=new Image();im.onload=()=>res(im);im.onerror=rej;im.src=SKD[id]}));
-const curSk=()=>(cfg.skins||[]).find(s=>s.id==SK.sel);
 async function skData(){const miss=(cfg.skins||[]).map(s=>s.id).filter(i=>!SKD[i]);if(miss.length)Object.assign(SKD,await api.invoke('skin:data',miss))}
-async function skinsPage(){const L=cfg.skins=cfg.skins||[];if(!curSk())SK.sel=(L.find(s=>s.id==cfg.skinId)||L[0]||{}).id||null;const s0=curSk();if(s0)SK.model=s0.model;
- $('#pg').innerHTML=`<h1 class="h2">Скины</h1><div class="grid"><div class="card f" style="align-items:center"><h3>Предпросмотр</h3>
- ${s0?`<div class="sp3"><div class="in"><canvas id="cf" width="16" height="32"></canvas><canvas id="cb" class="bk" width="16" height="32"></canvas></div></div><div class="shd"></div><b>${E(s0.name)}</b>
- <div class="seg"><button class="${SK.model=='classic'?'on':''}" onclick="skModel('classic')">Классический</button><button class="${SK.model=='slim'?'on':''}" onclick="skModel('slim')">Тонкий</button></div>
- <div class="btns"><button class="p" onclick="act(this,skApply)">${who.mode=='ms'?'Загрузить в аккаунт':'Применить'}</button><button onclick="skDel()">${ic('trash',18)}Удалить</button></div>
- <div class="tip" style="text-align:center">${who.mode=='ms'?'Скин загрузится в твой аккаунт Minecraft.':'Скин увидишь только ты (офлайн). Появится при запуске игры.'}${cfg.skinId==s0.id?'<br><b style="color:var(--ac)">✓ Сейчас активен</b>':''}</div>`
- :`<div class="tip" style="padding:60px 10px;text-align:center">Пока нет скинов.<br>Скачай по нику или добавь файл →</div>`}</div>
- <div class="f"><div class="card f"><h3>${ic('download')}Добавить скин</h3><div style="display:flex;gap:8px"><input id="sn" placeholder="Ник игрока из интернета" style="flex:1" onkeydown="if(event.key=='Enter')skWeb()"><button class="p" onclick="act(this,skWeb)">Скачать</button></div>
- <div class="chips">${['Notch','jeb_','Dinnerbone','Dream'].map(n=>`<button onclick="act(this,()=>skWeb('${n}'))">${n}</button>`).join('')}</div><button onclick="act(this,skFile)">${ic('folder',18)}Выбрать PNG с компьютера</button></div>
- <div class="card"><h3>${ic('skin')}Моя библиотека</h3><div class="sg" id="sg">${L.length?skel(0):'<small>Пусто</small>'}</div></div></div></div>`;
+let V3=null,CUR=0,UT=0,WT=0,CT=0,QT=0;const cur=()=>SK.list[CUR];
+function face(im,sx,sy,sw,sh,fw,fh,tr,br){const c=document.createElement('canvas');c.width=sw;c.height=sh;const x=c.getContext('2d');x.imageSmoothingEnabled=false;x.drawImage(im,sx,sy,sw,sh,0,0,sw,sh);
+ x.globalCompositeOperation='source-atop';if(br<1){x.fillStyle='rgba(0,0,0,'+(1-br)+')';x.fillRect(0,0,sw,sh)}else if(br>1){x.fillStyle='rgba(255,255,255,'+(br-1)+')';x.fillRect(0,0,sw,sh)}
+ c.className='fc';c.style.cssText='width:'+fw*SZ+'px;height:'+fh*SZ+'px;left:'+(-fw*SZ/2)+'px;top:'+(-fh*SZ/2)+'px;transform:'+tr;return c}
+function cube(im,ox,oy,w,h,d,inf){const W=(w+inf)*SZ,H=(h+inf)*SZ,D=(d+inf)*SZ,g=document.createElement('div');g.className='p';
+ const A=(sx,sy,sw,sh,fw,fh,tr,br)=>g.appendChild(face(im,sx,sy,sw,sh,fw,fh,tr,br));
+ A(ox+d,oy+d,w,h,w+inf,h+inf,'translateZ('+D/2+'px)',1);A(ox+2*d+w,oy+d,w,h,w+inf,h+inf,'rotateY(180deg) translateZ('+D/2+'px)',.9);
+ A(ox,oy+d,d,h,d+inf,h+inf,'rotateY(-90deg) translateZ('+W/2+'px)',.8);A(ox+d+w,oy+d,d,h,d+inf,h+inf,'rotateY(90deg) translateZ('+W/2+'px)',.8);
+ A(ox+d,oy,w,d,w+inf,d+inf,'rotateX(90deg) translateZ('+H/2+'px)',1.12);A(ox+d+w,oy,w,d,w+inf,d+inf,'rotateX(-90deg) translateZ('+H/2+'px)',.6);return g}
+function buildModel(im,slim){const aw=slim?3:4,st=$('#stg');st.innerHTML='';
+ const mkp=(px,py,cy,boxes)=>{const pv=document.createElement('div');pv.className='p';pv.dataset.x=px*SZ;pv.dataset.y=py*SZ;const b=document.createElement('div');b.className='p';b.style.transform='translateY('+cy*SZ+'px)';if(boxes[1])boxes[1].dataset.ov=1;boxes.forEach(x=>b.appendChild(x));pv.appendChild(b);st.appendChild(pv);return pv};
+ return {head:mkp(0,-8,-4,[cube(im,0,0,8,8,8,0),cube(im,32,0,8,8,8,1)]),body:mkp(0,-2,0,[cube(im,16,16,8,12,4,0),cube(im,16,32,8,12,4,.5)]),
+  ra:mkp(-(4+aw/2),-6,4,[cube(im,40,16,aw,12,4,0),cube(im,40,32,aw,12,4,.5)]),la:mkp(4+aw/2,-6,4,[cube(im,32,48,aw,12,4,0),cube(im,48,48,aw,12,4,.5)]),
+  rl:mkp(-2,4,6,[cube(im,0,16,4,12,4,0),cube(im,0,32,4,12,4,.5)]),ll:mkp(2,4,6,[cube(im,16,48,4,12,4,0),cube(im,0,48,4,12,4,.5)])}}
+function v3tick(V,ts){if(V!==V3||!V.st.isConnected)return;const t=ts/1000,dt=Math.min(.05,(ts-V.t0)/1000||0);V.t0=ts;if(!V.drag&&VS.auto)VS.ry+=dt*26;
+ const k=VS.walk?1:0,s=Math.sin(t*5.2),br=Math.sin(t*1.6),P=V.P,rot=(p,a)=>{p.style.transform='translate3d('+p.dataset.x+'px,'+p.dataset.y+'px,0) rotateX('+a+'deg)'};
+ if(P){rot(P.ra,k?-s*34:br*3);rot(P.la,k?s*34:-br*3);rot(P.rl,k?s*32:0);rot(P.ll,k?-s*32:0);rot(P.body,0);
+  P.head.style.transform='translate3d(0,'+P.head.dataset.y+'px,0) rotateY('+Math.sin(t*.9)*16+'deg) rotateX('+Math.sin(t*.7)*4+'deg)'}
+ V.st.style.transform='translateY('+(k?Math.abs(s)*-8:br*-2)+'px) rotateX(-10deg) rotateY('+VS.ry+'deg)';
+ requestAnimationFrame(x=>v3tick(V,x))}
+const skOv=()=>document.querySelectorAll('#stg [data-ov]').forEach(e=>e.style.display=VS.ov?'':'none');
+async function skModel3d(){const sw=$('#sw');if(!sw||!$('#stg'))return;const s=cur();
+ if(!s||!SKD[s.id]){sw.style.opacity=0;return}
+ let im;try{im=await loadImg(s.id)}catch{return}
+ sw.style.opacity=0;await new Promise(r=>setTimeout(r,170));if(cur()!==s||!$('#stg'))return;
+ const P=buildModel(im,s.model=='slim');
+ if(!V3||V3.st!==$('#stg')){V3={st:$('#stg'),drag:0,t0:performance.now()};const V=V3;requestAnimationFrame(x=>v3tick(V,x))}
+ V3.P=P;skOv();sw.style.opacity=1}
+function v3bind(){const el=$('#v3');if(!el)return;let sx=0;el.onpointerdown=e=>{if(V3)V3.drag=1;sx=e.clientX;try{el.setPointerCapture(e.pointerId)}catch{}};el.onpointermove=e=>{if(V3&&V3.drag){VS.ry+=(e.clientX-sx)*.6;sx=e.clientX}};el.onpointerup=el.onpointercancel=()=>{if(V3)V3.drag=0}}
+function skTool(k,b){if(k=='rot')VS.auto=!VS.auto;else if(k=='walk')VS.walk=!VS.walk;else{VS.ov=!VS.ov;skOv()}b.classList.toggle('on')}
+/* список, рулетка */
+function vis(){const L=cfg.skins||[],q=(SK.q||'').toLowerCase();let a=L.filter(s=>!q||s.name.toLowerCase().includes(q));if(SK.f=='recent')a=[...a].sort((x,y)=>(y.t||0)-(x.t||0)).slice(0,12);if(SK.f=='fav')a=a.filter(s=>s.fav);return a}
+function skList(){SK.list=vis();const i=SK.list.findIndex(s=>s.id==SK.sel);CUR=i>=0?i:0;SK.sel=SK.list[CUR]?SK.list[CUR].id:null;skChips();skCar();skInfo();skUpdate()}
+function skChips(){const c=$('#chp');if(!c)return;const F=[['all','Все','grid'],['recent','Недавние','clock'],['fav','Избранные','heart'],['cat','Каталог','mods']];
+ c.innerHTML=F.map(([k,n,i])=>`<button class="ch ${SK.f==k?'on':''}" onclick="skF('${k}')">${ic(i,18)}${n}</button>`).join('')+`<button class="ch" onclick="act(this,skFile)">${ic('plus',18)}Файл</button><button class="ib" title="Рулетка: случайный скин" onclick="skSpin(this)">🎲</button>`+
+ (SK.f=='cat'?`<div class="srcs">${[['players','Игроки Minecraft'],['littleskin','LittleSkin']].map(([k,n])=>`<button class="ch s ${SK.src==k?'on':''}" onclick="skSrc('${k}')">${n}</button>`).join('')}</div>`:'')}
+const skPh=()=>{const q=$('#sq');if(q)q.placeholder=SK.f=='cat'?(SK.src=='players'?'Ник игрока…':'Поиск на LittleSkin…'):'Поиск скинов…'};
+function skF(k){if(SK.f==k)return;SK.f=k;SK.q='';const q=$('#sq');if(q)q.value='';skPh();SK.sel=null;if(k=='cat')skCatLoad();else skList()}
+function skSrc(k){if(SK.src==k)return;SK.src=k;SK.q='';const q=$('#sq');if(q)q.value='';skPh();skCatLoad()}
+function skQ(v){SK.q=v;if(SK.f=='cat'){clearTimeout(QT);QT=setTimeout(skCatLoad,SK.src=='players'?150:500)}else{SK.sel=null;skList()}}
+function skEnter(){if(SK.f=='cat'){clearTimeout(QT);skCatLoad()}}
+async function skCatLoad(){const my=++CT;SK.loading=true;SK.list=[];skChips();skCar();skInfo();
+ try{const r=await api.invoke('skin:cat',SK.src,SK.q,1);if(my!==CT)return;SK.list=r.items.map(it=>({id:'c:'+SK.src+':'+(it.hash||it.name),name:it.name,thumb:it.thumb,cat:it,model:it.model||'classic'}))}
+ catch(e){if(my!==CT)return;SK.list=[];toast('Каталог: '+ce(e),'er')}
+ SK.loading=false;CUR=0;SK.sel=SK.list[0]?SK.list[0].id:null;skCar();skInfo();skUpdate()}
+function skCar(){const w=$('#rlw');if(!w)return;const L=SK.list;
+ if(SK.loading){w.innerHTML='<div class="rl"><div class="spn"></div></div>';return}
+ if(!L.length){w.innerHTML='<div class="rl"><div class="tip" style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center">'+(SK.f=='cat'?'Ничего не найдено':SK.f=='fav'?'Нажми ♥ на карточке, чтобы добавить в избранное':'Тут пока пусто — открой «Каталог» или добавь файл')+'</div></div>';const c=$('#rc');if(c)c.textContent='';return}
+ w.innerHTML=`<div class="rl" onwheel="rlWheel(event)">${L.map((s,i)=>`<div class="ri" onclick="skGo(${i})"><div class="rim">${s.cat?`<img src="${E(s.thumb)}" onerror="this.style.opacity=.15">`:`<canvas width="16" height="32" data-i="${s.id}"></canvas>`}</div><small>${E(s.name)}</small>${!s.cat&&cfg.skinId==s.id?'<i class="ck">✓</i>':''}${!s.cat?`<i class="fv ${s.fav?'on':''}" onclick="event.stopPropagation();skFav('${s.id}',this)">♥</i>`:''}</div>`).join('')}</div>`;
+ rlLayout();drawThumbs()}
+async function drawThumbs(){for(const s of SK.list){if(s.cat)continue;try{const im=await loadImg(s.id),c=document.querySelector('.ri canvas[data-i="'+s.id+'"]');if(c)drawFig(c,im,s.model=='slim')}catch{}}}
+function rlLayout(){const L=SK.list;document.querySelectorAll('.ri').forEach((el,i)=>{const k=i-CUR,a=Math.abs(k);el.style.transform='translateX('+k*104+'px) translateY('+(k==0?-8:0)+'px) translateZ('+-a*90+'px) rotateY('+Math.max(-55,Math.min(55,-k*24))+'deg) scale('+(k==0?1.08:1)+')';
+  el.style.opacity=a>2?0:1-a*.24;el.style.zIndex=50-a;el.style.pointerEvents=a>2?'none':'auto';el.classList.toggle('on',k==0)});const c=$('#rc');if(c&&L.length)c.textContent=(CUR+1)+' / '+L.length+'   ·   колесо мыши или ← →'}
+function skGo(i){const L=SK.list;if(!L.length)return;CUR=(i+L.length)%L.length;SK.sel=L[CUR].id;rlLayout();skInfo();skUpdate()}
+const skStep=d=>skGo(CUR+d);
+function rlWheel(e){e.preventDefault();const n=Date.now();if(n-WT<110)return;WT=n;skStep(e.deltaY>0?1:-1)}
+document.addEventListener('keydown',e=>{if(page!='skins'||/INPUT|TEXTAREA/.test((e.target&&e.target.tagName)||''))return;if(e.key=='ArrowRight')skStep(1);else if(e.key=='ArrowLeft')skStep(-1)});
+function skSpin(btn){const L=SK.list;if(L.length<2)return toast('Для рулетки нужно хотя бы два скина');if(btn.classList.contains('ld'))return;btn.classList.add('ld');
+ const target=Math.floor(Math.random()*L.length),total=L.length*2+((target-CUR+L.length)%L.length);let n=0;
+ const tick=()=>{CUR=(CUR+1)%L.length;rlLayout();n++;if(n<total)setTimeout(tick,35+Math.pow(n/total,3)*330);else{btn.classList.remove('ld');skGo(CUR);toast('Выпал скин «'+L[CUR].name+'»')}};tick()}
+/* превью + загрузка для каталога */
+function skUpdate(){clearTimeout(UT);UT=setTimeout(async()=>{const s=cur();if(!s){skModel3d();return}
+ if(s.cat&&!SKD[s.id]){const l=$('#pvl');if(l)l.style.display='flex';try{const r=await api.invoke('skin:peek',s.cat);SKD[s.id]=r.data;s.model=r.model}catch(e){toast(ce(e),'er')}const l2=$('#pvl');if(l2)l2.style.display='none';if(cur()!==s)return;skInfo()}
+ skModel3d()},140)}
+function skInfo(){const s=cur(),box=$('#inf');if(!box)return;
+ if(!s){box.innerHTML='<div class="tip" style="padding:14px;text-align:center">'+(SK.loading?'Загружаю…':SK.f=='cat'?'Ничего не найдено':'Выбери скин в рулетке')+'</div>';return}
+ const lib=!s.cat,on=lib&&cfg.skinId==s.id;
+ box.innerHTML=`<div class="ir"><span class="ed" ${lib?'onclick="skRen()" title="Переименовать"':''}>${ic('edit',24)}</span><div style="flex:1;min-width:0"><b id="skn">${E(s.name)}</b><div class="tip md" onclick="skMd()" title="Нажми, чтобы сменить тип">${s.model=='slim'?'Тонкий скин':'Классический скин'} ⇄</div>${on?'<div class="tip" style="color:var(--ac)">✓ Сейчас активен</div>':''}</div>
+ ${lib?`<button class="p big" onclick="act(this,skApply)">${ic('check',20)}${who.mode=='ms'?'Загрузить':'Применить'}</button>`:`<button class="p big" onclick="act(this,skInstall)">${ic('download',20)}Установить</button>`}</div>
+ ${lib?`<div class="ir2"><button onclick="act(this,skCopy)">${ic('share',18)}Поделиться</button><button onclick="act(this,skSave)">${ic('download',18)}Скачать</button><button onclick="skDel()">${ic('trash',18)}Удалить</button></div><div class="tip" style="margin-top:10px">${who.mode=='ms'?'«Загрузить» отправит скин в твой аккаунт Minecraft.':'Скин видишь только ты. Он включается при запуске игры (офлайн).'}</div>`
+ :`<div class="tip" style="margin-top:12px">Источник: ${SK.src=='players'?'игроки Minecraft (Mojang)':'LittleSkin'}. «Установить» добавит скин в твою библиотеку.</div>`}`}
+function skMd(){const s=cur();if(!s)return;s.model=s.model=='slim'?'classic':'slim';if(!s.cat){save();drawThumbs()}skInfo();skModel3d()}
+function skRen(){const s=cur(),n=$('#skn');if(!s||!n||s.cat)return;n.innerHTML='<input id="rn" value="'+E(s.name)+'" maxlength="24" style="width:100%;padding:6px 10px;font-size:18px">';const i=$('#rn');let d=false;i.focus();i.select();
+ const done=()=>{if(d)return;d=true;const v=i.value.trim();if(v)s.name=v;save();skInfo();const sm=document.querySelector('.ri.on small');if(sm)sm.textContent=s.name};i.onkeydown=e=>{if(e.key=='Enter')done();else if(e.key=='Escape'){d=true;skInfo()}};i.onblur=done}
+function skFav(id,el){const s=(cfg.skins||[]).find(x=>x.id==id);if(!s)return;s.fav=!s.fav;save();if(el)el.classList.toggle('on',s.fav);if(SK.f=='fav'&&!s.fav)skList()}
+function skAdd(e){const L=cfg.skins=cfg.skins||[];const old=L.filter(s=>s.name.toLowerCase()==e.name.toLowerCase());for(const o of old){api.invoke('skin:rm',o.id);delete SKD[o.id];delete IMG[o.id]}cfg.skins=L.filter(s=>!old.includes(s));e.t=Date.now();cfg.skins.push(e);
+ SK.f='all';SK.q='';const q=$('#sq');if(q)q.value='';skPh();SK.sel=e.id;save();skData().then(()=>skList())}
+async function skFile(){const e=await api.invoke('skin:file');if(!e)return;skAdd(e);ok('Скин «'+e.name+'» добавлен')}
+async function skInstall(){const s=cur();if(!s||!s.cat)return;st('Устанавливаю скин…');const e=await api.invoke('skin:cat-install',s.cat);e.model=s.model||e.model;skAdd(e);ok('Скин «'+e.name+'» установлен — нажми «Применить»')}
+async function skApply(){const s=cur();if(!s||s.cat)return;const r=await api.invoke('skin:apply',s.id,s.model);cfg.skinId=s.id;cfg.skinFile=r=='offline';cfg.skinModel=s.model;save();refAv();ok(r=='ms'?'Скин загружен в аккаунт ✔':'Скин выбран ✔ Появится в игре при запуске');skCar();skInfo()}
+async function skCopy(){const s=cur();if(!s)return;await api.invoke('skin:copy',s.id);ok('Скин скопирован в буфер обмена')}
+async function skSave(){const s=cur();if(!s)return;if(await api.invoke('skin:save',s.id,s.name))ok('Скин сохранён')}
+function skDel(){const s=cur();if(!s||s.cat||!confirm('Удалить скин «'+s.name+'» из библиотеки?'))return;api.invoke('skin:rm',s.id);cfg.skins=cfg.skins.filter(x=>x.id!=s.id);if(cfg.skinId==s.id){cfg.skinId='';cfg.skinFile=false;refAv()}SK.sel=null;save();skList()}
+async function skinsPage(){SK.f='all';SK.q='';SK.loading=false;SK.src=SK.src||'players';const L=cfg.skins=cfg.skins||[];SK.sel=cfg.skinId&&L.find(s=>s.id==cfg.skinId)?cfg.skinId:(L[0]&&L[0].id)||null;
+ $('#pg').innerHTML=`<div class="skh"><div class="skic">${ic('skin',30)}</div><div><h1 class="h2" style="margin:0">Скины</h1><div class="tip">Настройте свой скин или выберите из библиотеки</div></div><div class="sp"></div><div class="srch">${ic('search',18)}<input id="sq" placeholder="Поиск скинов…" oninput="skQ(this.value)" onkeydown="if(event.key=='Enter')skEnter()"></div></div>
+ <div class="skg"><div class="card pv"><button class="nv l" onclick="skStep(-1)">‹</button><button class="nv r" onclick="skStep(1)">›</button>
+ <div class="v3" id="v3"><div class="glow"></div><div class="pod"><i></i><i></i><i></i></div><div class="sw" id="sw"><div class="st" id="stg"></div></div><div class="pvl" id="pvl"><div class="spn"></div></div></div>
+ <div class="tools"><button class="ib ${VS.auto?'on':''}" title="Вращение" onclick="skTool('rot',this)">${ic('refresh',22)}</button><button class="ib ${VS.walk?'on':''}" title="Походка" onclick="skTool('walk',this)">${ic('play',20)}</button><button class="ib ${VS.ov?'on':''}" title="Верхний слой (шапка, куртка…)" onclick="skTool('ov',this)">${ic('skin',22)}</button></div></div>
+ <div class="f"><div class="chp" id="chp"></div><div class="card" style="padding:10px 8px 8px"><div class="rlw"><button class="ib ar" onclick="skStep(-1)">‹</button><div id="rlw" style="flex:1;min-width:0"></div><button class="ib ar" onclick="skStep(1)">›</button></div><div class="tip" style="text-align:center" id="rc"></div></div><div class="card inf" id="inf"></div></div></div>`;
  try{await skData()}catch{}
- const g=$('#sg');if(!g||page!='skins')return;g.innerHTML=L.map((s,i)=>`<div class="si ${s.id==SK.sel?'on':''}" style="animation-delay:${i*.04}s" onclick="skSel('${s.id}')"><canvas width="16" height="32" data-i="${s.id}"></canvas><small>${E(s.name)}</small>${cfg.skinId==s.id?'<i>✓</i>':''}</div>`).join('')||'<small>Пусто</small>';
- for(const s of L)try{const im=await loadImg(s.id),c=g.querySelector(`canvas[data-i="${s.id}"]`);if(c)drawFig(c,im,s.model=='slim',false)}catch{}
- skDraw()}
-async function skDraw(){const s=curSk();if(!s||!$('#cf'))return;try{const im=await loadImg(s.id);drawFig($('#cf'),im,SK.model=='slim',false);drawFig($('#cb'),im,SK.model=='slim',true)}catch{}}
-function skSel(id){SK.sel=id;skinsPage()}
-function skModel(m){SK.model=m;const s=curSk();if(s){s.model=m;save()}document.querySelectorAll('.seg button').forEach(b=>b.classList.toggle('on',b.textContent==(m=='slim'?'Тонкий':'Классический')));skDraw()}
-function skAdd(e){const L=cfg.skins;const old=L.filter(s=>s.name.toLowerCase()==e.name.toLowerCase());for(const o of old){api.invoke('skin:rm',o.id);delete SKD[o.id];delete IMG[o.id]}cfg.skins=L.filter(s=>!old.includes(s));cfg.skins.push(e);SK.sel=e.id;save();skinsPage()}
-async function skWeb(n){n=typeof n=='string'?n:$('#sn').value;if(!n.trim())throw Error('Введи ник');st('Скачиваю скин…');const e=await api.invoke('skin:web',n);skAdd(e);ok('Скин «'+e.name+'» скачан')}
-async function skFile(){const e=await api.invoke('skin:file');if(!e)return;skAdd(e);ok('Скин добавлен')}
-async function skApply(){const s=curSk();if(!s)return;s.model=SK.model;const r=await api.invoke('skin:apply',s.id,s.model);cfg.skinId=s.id;cfg.skinFile=r=='offline';save();refAv();ok(r=='ms'?'Скин загружен в аккаунт ✔':'Скин выбран ✔ Появится при запуске игры');skinsPage()}
-function skDel(){const s=curSk();if(!s||!confirm('Удалить скин «'+s.name+'» из библиотеки?'))return;api.invoke('skin:rm',s.id);cfg.skins=cfg.skins.filter(x=>x.id!=s.id);if(cfg.skinId==s.id){cfg.skinId='';cfg.skinFile=false;refAv()}SK.sel=null;save();skinsPage()}
+ if(page!='skins')return;v3bind();skList()}
 /* ----- железо ----- */
 async function hwFill(){const h=HW||(HW=await api.invoke('hw'));REC=h.rec;const t=h.tier;
  const TIP=['Слабый ПК: Fabric + Sodium + Lithium, без шейдеров.','Средний ПК: Fabric + Sodium + Iris, лёгкие шейдеры.','Мощный ПК: любые сборки и шейдеры.'];
@@ -218,7 +320,7 @@ async function ip(i){const m=HITS[i];if(!confirm('Установить сбор�
 async function loadV(){const r=await api.invoke('mc:versions');vers=r.list;vok=r.ok}
 (async()=>{cfg=await api.invoke('cfg:get');cfg.builds=cfg.builds.filter(b=>b.mc);cfg.skins=cfg.skins||[];if((cfg.cfgv||0)<3){if((cfg.cfgv||0)<2)cfg.javaMode='auto';cfg.ramAuto=true;cfg.cfgv=3;save()}document.body.dataset.theme=cfg.theme;
  const f=await api.invoke('mc:versions',true);vers=f.list;vok=f.ok;
- api.invoke('ver').then(v=>$('#vb').textContent='Beta '+v);$('#nick').value=cfg.nick||'';buildNav();go('home');chk(false);
+ api.invoke('ver').then(v=>$('#vb').textContent='Beta '+v);$('#nick').value=cfg.nick||'';buildNav();go('home');api.invoke('upd:done').then(d=>d&&toast('Лаунчер обновлён до версии '+d.to+' ✔'));for(let i=0;i<16;i++){const p=document.createElement('i');p.className='pt';p.style.cssText='--x:'+Math.round(Math.random()*95)+'%;--d:'+(9+Math.random()*9).toFixed(1)+'s;--l:-'+(Math.random()*12).toFixed(1)+'s';$('main').appendChild(p)}
  if(cfg.mode=='offline'&&cfg.nick)login(()=>api.invoke('auth:off',cfg.nick));
  loadV().then(()=>{if(page=='new')go('new')});api.invoke('hw').then(h=>HW=h);
  api.invoke('loaders').then(o=>{LI=o;document.querySelectorAll('[data-lg]').forEach(e=>e.outerHTML=logo(e.dataset.lg))})})();

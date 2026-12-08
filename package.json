@@ -1,25 +1,26 @@
 {
- "name": "mklauncher",
- "version": "0.2.0",
- "description": "MKLauncher",
- "main": "main.js",
- "scripts": {
-  "start": "electron .",
-  "dist": "npx electron-builder --win"
- },
- "dependencies": {
-  "minecraft-launcher-core": "^3.18.0",
-  "msmc": "^5.0.0"
- },
- "devDependencies": {
-  "electron": "^33.0.0"
- },
- "build": {
-  "appId": "com.mkw.mklauncher",
-  "productName": "MKLauncher",
-  "win": {
-   "target": "nsis"
-  }
- },
- "repository": "github:milokwela/MKLauncher"
+  "name": "mklauncher",
+  "version": "0.3.0",
+  "description": "MKLauncher",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "dist": "npx electron-builder --win"
+  },
+  "dependencies": {
+    "minecraft-launcher-core": "^3.18.0",
+    "msmc": "^5.0.0"
+  },
+  "devDependencies": {
+    "electron": "^33.0.0"
+  },
+  "build": {
+    "appId": "com.mkw.mklauncher",
+    "productName": "MKLauncher",
+    "win": {
+      "target": "nsis"
+    }
+  },
+  "repository": "github:milokwela/MKLauncher",
+  "changelog": "Скины: 3D-превью, рулетка, каталог сайтов; автообновление; плавные анимации"
 }

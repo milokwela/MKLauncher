@@ -18,6 +18,7 @@ const dl=async(u,f,t=300000,lab)=>{const r=await nf(u,t);if(!r.ok)throw new Erro
   if(r.body&&r.body.getReader){const rd=r.body.getReader();for(;;){const {done,value}=await rd.read();if(done)break;parts.push(Buffer.from(value));n+=value.length;if(lab)task(lab+(tot?' '+Math.round(n/tot*100)+'%':'…'),tot?n/tot:null)}}
   else parts.push(Buffer.from(await r.arrayBuffer()));
   fs.mkdirSync(path.dirname(f),{recursive:true});fs.writeFileSync(f,Buffer.concat(parts))};
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 async function unzip(z,dir){fs.mkdirSync(dir,{recursive:true});
   const t=path.join(process.env.SystemRoot||'C:\\Windows','System32','tar.exe');
   try{await run(t,['-xf',z,'-C',dir],{maxBuffer:1e8})}catch{await run('powershell',['-NoProfile','-Command',`Expand-Archive -Force '${ps(z)}' '${ps(dir)}'`])}}
@@ -103,6 +104,7 @@ const LIC=path.join(ROOT,'loaders.json');
 ipcMain.handle('loaders',async()=>{let o={};try{o=JSON.parse(fs.readFileSync(LIC,'utf8'))}catch{}
   if(!o.fabric){try{for(const l of await J('https://api.modrinth.com/v2/tag/loader',8000))if(['fabric','forge','neoforge'].includes(l.name)&&/^<svg[\s\S]*<\/svg>\s*$/.test(l.icon||'')&&!/<script|\son\w+\s*=/i.test(l.icon))o[l.name]=l.icon;fs.writeFileSync(LIC,JSON.stringify(o))}catch{}}
   return o});
+ipcMain.handle('auth:out',()=>{auth=null;amode='';return true});
 ipcMain.handle('auth:ms',async()=>{const {Auth}=require('msmc');const x=await new Auth('select_account').launch('electron');const m=await x.getMinecraft();auth=m.mclc();amode='ms';return {name:m.profile.name,mode:'ms'}});
 ipcMain.handle('auth:off',async(_,n)=>{const {Authenticator}=require('minecraft-launcher-core');auth=await Promise.resolve(Authenticator.getAuth(n));amode='offline';return {name:n,mode:'offline'}});
 ipcMain.handle('java:pick',async()=>{const r=await dialog.showOpenDialog(win,{properties:['openFile']});return r.canceled?null:r.filePaths[0]});
@@ -174,6 +176,17 @@ ipcMain.handle('pack:install',async(_,id,title)=>{try{
 }finally{taskEnd()}});
 ipcMain.handle('build:rm',(_,name)=>{fs.rmSync(path.join(ROOT,'instances',path.basename(String(name))),{recursive:true,force:true});return true});
 
+/* ---------- статистика ---------- */
+const STF=path.join(ROOT,'stats.json');
+const emptyStats=()=>({first:Date.now(),sessions:0,total:0,builds:{},days:{}});
+const stats=()=>{try{return JSON.parse(fs.readFileSync(STF,'utf8'))}catch{const s=emptyStats();try{fs.writeFileSync(STF,JSON.stringify(s))}catch{}return s}};
+const dayKey=(t=Date.now())=>{const d=new Date(t);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+function addPlay(name,sec,ns){try{const s=stats();s.total=(s.total||0)+sec;const b=s.builds[name]||(s.builds[name]={sec:0,sessions:0,last:0});b.sec+=sec;b.last=Date.now();
+  if(ns){s.sessions=(s.sessions||0)+1;b.sessions++}const k=dayKey();s.days[k]=(s.days[k]||0)+sec;
+  const ks=Object.keys(s.days).sort();while(ks.length>120)delete s.days[ks.shift()];fs.writeFileSync(STF,JSON.stringify(s))}catch{}}
+ipcMain.handle('stats:get',()=>stats());
+ipcMain.handle('stats:reset',()=>{fs.writeFileSync(STF,JSON.stringify(emptyStats()));return true});
+
 /* ---------- запуск игры ---------- */
 const SKIN=path.join(ROOT,'skin.png'),SKN=['alex','ari','efe','kai','makena','noor','steve','sunny','zuri'];
 const PNGSIG='89504e470d0a1a0a';
@@ -224,7 +237,9 @@ async function injectorJar(){
 function safeJar(f){if(!/[^\x20-\x7E]/.test(f))return f;try{const d=path.join(process.env.ProgramData||'C:\\ProgramData','MKLauncher'),t=path.join(d,'authlib-injector.jar');fs.mkdirSync(d,{recursive:true});fs.copyFileSync(f,t);return t}catch{return f}}
 ipcMain.handle('launch',async(_,b)=>{
   if(!auth)throw new Error('Сначала войдите в аккаунт');if(!b.mc)throw new Error('У сборки нет версии — удали её и создай заново');
-  const c=load();let started=false,inj=false,t0=0,alive=true;const fin=()=>{if(alive){alive=false;playing=Math.max(0,playing-1)}};playing++;
+  const c=load();let started=false,inj=false,t0=0,alive=true,pl=null;const fin=()=>{if(alive){alive=false;playing=Math.max(0,playing-1)}};playing++;
+  const startPlay=()=>{pl={t:Date.now(),acc:0};addPlay(b.name,0,true);pl.iv=setInterval(()=>{pl.acc+=30;addPlay(b.name,30)},30000)};
+  const endPlay=()=>{if(!pl)return;clearInterval(pl.iv);addPlay(b.name,Math.max(0,(Date.now()-pl.t)/1000-pl.acc));pl=null};
   try{
     task('Подготовка…',null);
     const jp=await javaFor(b.mc,c),version=await prep(b,jp),hw=await hwInfo();
@@ -245,12 +260,12 @@ ipcMain.handle('launch',async(_,b)=>{
     const {Client}=require('minecraft-launcher-core'),cl=new Client();
     cl.on('progress',e=>task(`Загрузка файлов игры: ${e.task}/${e.total}`,e.total?e.task/e.total:null));
     cl.on('debug',wl);
-    cl.on('data',d=>{wl(d);if(/authlib-injector/i.test(String(d)))wl('>>> модуль скинов подключён');if(!started){started=true;taskEnd();send('prog','Игра запущена ✔');send('game',{s:'start',name:b.name})}});
-    cl.on('close',k=>{fin();setTimeout(bgCheck,4000);stopSS();if(inj&&k&&Date.now()-t0<30000){try{fs.writeFileSync(FLG,JSON.stringify({...flags(),noInj:true}))}catch{}send('note','Игра не запустилась с модулем скинов — отключил его. Скин останется через ресурспак. Запусти ещё раз.')}taskEnd();send('prog','Игра закрыта (код '+k+')'+(k?' — лог: '+LOG:''));send('game',{s:'stop',name:b.name})});
+    cl.on('data',d=>{wl(d);if(/authlib-injector/i.test(String(d)))wl('>>> модуль скинов подключён');if(!started){started=true;startPlay();taskEnd();send('prog','Игра запущена ✔');send('game',{s:'start',name:b.name})}});
+    cl.on('close',k=>{endPlay();fin();setTimeout(bgCheck,4000);stopSS();if(inj&&k&&Date.now()-t0<30000){try{fs.writeFileSync(FLG,JSON.stringify({...flags(),noInj:true}))}catch{}send('note','Игра не запустилась с модулем скинов — отключил его. Скин останется через ресурспак. Запусти ещё раз.')}taskEnd();send('prog','Игра закрыта (код '+k+')'+(k?' — лог: '+LOG:''));send('game',{s:'stop',name:b.name})});
     task('Запускаю игру…',null);t0=Date.now();
     const p=await cl.launch({authorization:auth,root:ROOT,javaPath:jp,version,memory:{max:ram+'M',min:Math.max(1024,Math.floor(ram/2))+'M'},customArgs:jvm,overrides:{gameDirectory:dir}});
     if(!p)throw new Error('Не удалось запустить (проверь путь к Java)');
-  }catch(e){fin();stopSS();taskEnd();send('game',{s:'stop',name:b.name});throw e}
+  }catch(e){endPlay();fin();stopSS();taskEnd();send('game',{s:'stop',name:b.name});throw e}
 });
 
 /* ---------- обновления ---------- */
@@ -262,13 +277,14 @@ async function remotePkg(){
   let err;
   for(const [u,h] of tries){try{const r=await nf(u,15000,h);if(r.status===404){err=new Error('на GitHub не найден package.json (репозиторий не опубликован или закрыт)');continue}if(!r.ok)throw new Error('GitHub ответил '+r.status);return JSON.parse(await r.text())}catch(e){err=e}}
   throw err;}
-let pre=null,preP=null,playing=0;const autoTried={};
+let pre=null,preP=null,playing=0,UPD=null;const autoTried={};
 function prefetch(v){if(pre&&pre.v===v&&fs.existsSync(pre.z))return preP;if(preP&&preP.v===v)return preP;
   const z=path.join(ROOT,'tmp','upd_pre.zip');pre=null;const pr=(async()=>{try{await dl(`https://codeload.github.com/${REPO}/zip/refs/heads/${BR}`,z);pre={z,v}}catch{}preP=null})();pr.v=v;preP=pr;return pr}
-async function updCheck(){const p=await remotePkg();if(!p.version)throw new Error('в package.json на GitHub нет поля version');const r={cur:app.getVersion(),last:p.version,log:String(p.changelog||'').slice(0,160),new:vcmp(p.version,app.getVersion())>0};if(r.new)prefetch(r.last);return r}
+async function updCheck(){const p=await remotePkg();if(!p.version)throw new Error('в package.json на GitHub нет поля version');const r={cur:app.getVersion(),last:p.version,log:String(p.changelog||'').slice(0,160),new:vcmp(p.version,app.getVersion())>0};if(r.new){UPD={last:r.last,log:r.log};prefetch(r.last)}return r}
 ipcMain.handle('upd:check',updCheck);
 let notified='';
 async function applyUpdate(){
+  const U=UPD||{};send('upd:state',{stage:'start',to:U.last||'',cur:app.getVersion(),log:U.log||''});await sleep(800);
   const tmp=path.join(ROOT,'tmp','upd');fs.rmSync(tmp,{recursive:true,force:true});fs.mkdirSync(tmp,{recursive:true});
   let z=path.join(tmp,'u.zip');
   try{if(preP)await preP;
@@ -283,7 +299,8 @@ async function applyUpdate(){
       await run('cmd',['/c','npm install --no-audit --no-fund'],{cwd:__dirname,env:{...process.env,PATH:nd+';'+process.env.PATH}});}
     let to='?';try{to=JSON.parse(fs.readFileSync(path.join(__dirname,'package.json'))).version}catch{}
     try{fs.writeFileSync(path.join(ROOT,'updated.json'),JSON.stringify({from:cur,to}))}catch{}
-  }catch(e){taskEnd();throw e}
+  }catch(e){taskEnd();send('upd:state',{stage:'error'});throw e}
+  send('upd:state',{stage:'restart'});await sleep(1600);
   app.relaunch();app.exit(0);}
 ipcMain.handle('upd:run',()=>applyUpdate());
 ipcMain.handle('upd:done',()=>{const f=path.join(ROOT,'updated.json');try{const j=JSON.parse(fs.readFileSync(f,'utf8'));fs.unlinkSync(f);return j}catch{return null}});
@@ -298,7 +315,14 @@ async function bgCheck(){try{const u=await updCheck();if(!u.new)return;send('upd
 /* ---------- скины ---------- */
 const SKD=path.join(ROOT,'skins'),skinFile=id=>path.join(SKD,path.basename(String(id))+'.png'),newId=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
 const chk64=buf=>{const [w,h]=pngDims(buf);if(w!==64||h!==64)throw new Error(w===64&&h===32?'это старый формат 64×32 — найди скин 64×64':`нужен скин 64×64 (у тебя ${w}×${h})`)};
-function skinAdd(buf,name,model){chk64(buf);
+function legacyTo64(src){const out=Buffer.alloc(64*64*4);src.copy(out,0,0,64*32*4);
+  const cp=(x,y,xo,yo,w,h)=>{for(let j=0;j<h;j++)for(let i=0;i<w;i++){const a=((y+j)*64+x+i)*4,d=((y+j+yo)*64+x+xo+(w-1-i))*4;src.copy(out,d,a,a+4)}};
+  [[4,16,16,32,4,4],[8,16,16,32,4,4],[0,20,24,32,4,12],[4,20,16,32,4,12],[8,20,8,32,4,12],[12,20,16,32,4,12],[44,16,-8,32,4,4],[48,16,-8,32,4,4],[40,20,0,32,4,12],[44,20,-8,32,4,12],[48,20,-16,32,4,12],[52,20,-8,32,4,12]].forEach(a=>cp(...a));
+  return out}
+function toSkin64(buf){const [w,h]=pngDims(buf);if(w===64&&h===64)return buf;
+  if(w===64&&h===32){const bm=nativeImage.createFromBuffer(buf).toBitmap();if(bm.length!==64*32*4)throw new Error('не удалось прочитать старый скин');return nativeImage.createFromBitmap(legacyTo64(bm),{width:64,height:64}).toPNG()}
+  throw new Error(`нужен скин 64×64 (у тебя ${w}×${h})`)}
+function skinAdd(buf,name,model){buf=toSkin64(buf);
   const id=newId();fs.mkdirSync(SKD,{recursive:true});fs.writeFileSync(skinFile(id),buf);return {id,name:String(name).slice(0,24),model:model==='slim'?'slim':'classic'}}
 async function uploadMs(buf,variant){
   if(!auth||!auth.access_token)throw new Error('нет доступа к аккаунту Microsoft — войди заново');
@@ -318,21 +342,38 @@ async function fetchNick(n){
   if(!buf)for(const u of ['https://minotar.net/skin/'+n,'https://mc-heads.net/skin/'+n]){try{const r=await nf(u,15000);if(r.ok){const b=Buffer.from(await r.arrayBuffer());pngDims(b);buf=b;break}}catch{}}
   if(!buf)throw new Error('не удалось скачать скин — нет связи с серверами скинов');
   return {buf,name,model}}
-async function fetchTex(it){if(!/^[0-9a-zA-Z]{16,80}$/.test(it.hash||''))throw new Error('неизвестный скин');
-  const r=await nf('https://littleskin.cn/textures/'+it.hash,20000);if(!r.ok)throw new Error('LittleSkin ответил '+r.status);
+const BSS={Accept:'application/json','X-Requested-With':'XMLHttpRequest'},HASHRX=/^[0-9a-zA-Z]{16,80}$/;
+async function fetchTex(it){let hash=it.hash;
+  if(!HASHRX.test(hash||'')){hash=null;const tid=Number(it.tid);if(tid>0){const inf=await J('https://littleskin.cn/skinlib/info/'+tid,15000,BSS);hash=(inf.data||inf).hash}}
+  if(!HASHRX.test(hash||''))throw new Error('неизвестный скин');
+  const r=await nf('https://littleskin.cn/textures/'+hash,20000);if(!r.ok)throw new Error('LittleSkin ответил '+r.status);
   return {buf:Buffer.from(await r.arrayBuffer()),name:String(it.name||'LittleSkin'),model:it.model==='slim'?'slim':'classic'}}
 const fetchItem=it=>it&&it.kind==='tex'?fetchTex(it):fetchNick(it&&it.name);
 ipcMain.handle('skin:web',async(_,n)=>{const r=await fetchNick(n);return skinAdd(r.buf,r.name,r.model)});
-ipcMain.handle('skin:peek',async(_,it)=>{const r=await fetchItem(it);chk64(r.buf);return {data:'data:image/png;base64,'+r.buf.toString('base64'),model:r.model}});
+ipcMain.handle('skin:peek',async(_,it)=>{const r=await fetchItem(it);const b=toSkin64(r.buf);return {data:'data:image/png;base64,'+b.toString('base64'),model:r.model}});
 ipcMain.handle('skin:cat-install',async(_,it)=>{const r=await fetchItem(it);return skinAdd(r.buf,r.name,r.model)});
-const POP=['Notch','jeb_','Dinnerbone','Grumm','Dream','Technoblade','GeorgeNotFound','Sapnap','Skeppy','BadBoyHalo','TommyInnit','Tubbo_','Ranboo','WilburSoot','CaptainSparklez','Grian','xNestorio','Fruitberries','DanTDM','LDShadowLady','Vikkstar123','Ph1LzA','Quackity','Fundy'];
-ipcMain.handle('skin:cat',async(_,src,q,page)=>{
-  q=String(q||'').trim();page=+page||1;
-  if(src==='players'){const l=POP.filter(n=>n.toLowerCase().includes(q.toLowerCase()));if(/^\w{3,16}$/.test(q)&&!POP.some(n=>n.toLowerCase()===q.toLowerCase()))l.unshift(q);
-    return {items:l.map(n=>({kind:'nick',name:n,thumb:'https://mc-heads.net/body/'+encodeURIComponent(n)+'/140'})),pages:1}}
-  if(src==='littleskin'){const j=await J('https://littleskin.cn/skinlib/list?filter=skin&uploader=0&sort='+(q?'time':'likes')+'&keyword='+encodeURIComponent(q)+'&page='+page,15000,{Accept:'application/json','X-Requested-With':'XMLHttpRequest'});
-    const d=j&&j.data&&j.data.items?j.data:j,items=(d.items||[]).filter(x=>x.type!=='cape'&&x.hash).map(x=>({kind:'tex',name:String(x.name||'skin'),hash:x.hash,model:x.type==='alex'?'slim':'classic',thumb:'https://littleskin.cn/preview/'+x.tid+'?height=160',likes:x.likes}));
-    return {items,pages:d.total_pages||1}}
+const POPC={
+ youtube:['Dream','Technoblade','GeorgeNotFound','Sapnap','Skeppy','BadBoyHalo','TommyInnit','Tubbo_','Ranboo','WilburSoot','CaptainSparklez','Grian','xNestorio','Fruitberries','DanTDM','LDShadowLady','Vikkstar123','Ph1LzA','Quackity','Fundy','Nihachu','Punz','Purpled','ConnorEatsPants','Awesamdude','Eret','EthosLab','Xisuma','Iskall85','Bdoubleo100','GoodTimesWithScar','Docm77','Impulse','TangoTek','Zedaph','Rendog','Keralis','Welsknight','JoeHills','Pearlescentmoon','Smallishbeans','Cubfan135','Stressmonster101','FalseSymmetry','Mumbo_Jumbo','Hermitcraft','Karl_Jacobs','Callahan','Antfrost','Ponk','HBomb94'],
+ ru:['Lololoshka','Kuplinov','Vimer','Praetor','Sh4dowT','Zakviel','Dayzer','Frost','Ostap','Ramzes','Sfera','Quantum','Kaidhor','Mazellovvv','Rostik','Zloy','Tilka','Dzhaba','Vertigo','Naughty'],
+ legends:['Notch','jeb_','Dinnerbone','Grumm','Searge','slicedlime','Xlson','Kappische','LadyAgnes','TheMogMiner','carnalizer','Tahg','C418','Herobrine','Steve','Alex','Null','Entity303'],
+ pvp:['Hypixel','Sk1er','Minikloon','Rezzus','Seitan','Illumina','Technoblade','Mineplex','Mithrandir','Gamerboy80','PrestonPlayz','Aphmau','SSundee','Crainer','Stampy']};
+const POPALL=[...new Map(Object.values(POPC).flat().map(n=>[n.toLowerCase(),n])).values()];
+async function validNames(){const PCF=path.join(ROOT,'popcache.json');let c={};try{c=JSON.parse(fs.readFileSync(PCF,'utf8'))}catch{}
+  if(c.t&&Date.now()-c.t<7*864e5&&c.ok&&Object.keys(c.ok).length)return c.ok;
+  const ok={},ch=[];for(let i=0;i<POPALL.length;i+=10)ch.push(POPALL.slice(i,i+10));
+  try{await Promise.all(ch.map(async part=>{const r=await net.fetch('https://api.minecraftservices.com/minecraft/profile/lookup/bulk/byname',{method:'POST',headers:{...H,'Content-Type':'application/json'},body:JSON.stringify(part),signal:AbortSignal.timeout(10000)});
+    if(!r.ok)throw new Error('bulk '+r.status);for(const p of await r.json())if(p&&p.name)ok[p.name.toLowerCase()]=p.name}))}catch{return null}
+  if(!Object.keys(ok).length)return null;try{fs.writeFileSync(PCF,JSON.stringify({t:Date.now(),ok}))}catch{}return ok}
+ipcMain.handle('skin:cat',async(_,src,q,page,opt)=>{
+  q=String(q||'').trim();page=+page||1;opt=opt||{};
+  if(src==='players'){let base=opt.cat&&POPC[opt.cat]?POPC[opt.cat]:POPALL;const ok=await validNames();if(ok)base=base.filter(n=>ok[n.toLowerCase()]).map(n=>ok[n.toLowerCase()]);
+    const l=base.filter(n=>n.toLowerCase().includes(q.toLowerCase()));if(/^\w{3,16}$/.test(q)&&!POPALL.some(n=>n.toLowerCase()===q.toLowerCase()))l.unshift(q);
+    return {items:l.map(n=>({kind:'nick',name:n,thumb:'https://mc-heads.net/body/'+encodeURIComponent(n)+'/140'})),pages:1,page:1}}
+  if(src==='littleskin'){let j;try{j=await J('https://littleskin.cn/skinlib/list?filter=skin&uploader=0&sort='+(opt.sort==='time'?'time':'likes')+'&keyword='+encodeURIComponent(q)+'&page='+page,15000,BSS)}catch(e){throw new Error('LittleSkin не отвечает ('+String(e.message).slice(0,70)+')')}
+    const D=j&&j.data,arr=Array.isArray(j)?j:Array.isArray(j.items)?j.items:Array.isArray(D)?D:D&&Array.isArray(D.items)?D.items:D&&Array.isArray(D.data)?D.data:[];
+    const pages=(j&&(j.last_page||j.total_pages))||(D&&!Array.isArray(D)&&(D.last_page||D.total_pages))||1;
+    const items=arr.filter(x=>x&&x.type!=='cape'&&(x.hash||x.tid)).map(x=>({kind:'tex',tid:x.tid,name:String(x.name||'skin'),hash:x.hash,model:x.type==='alex'?'slim':'classic',thumb:'https://littleskin.cn/preview/'+x.tid+'?height=160',likes:x.likes}));
+    return {items,pages,page}}
   throw new Error('неизвестный источник')});
 ipcMain.handle('skin:copy',(_,id)=>{clipboard.writeImage(nativeImage.createFromPath(skinFile(id)));return true});
 ipcMain.handle('skin:save',async(_,id,name)=>{const r=await dialog.showSaveDialog(win,{title:'Сохранить скин',defaultPath:(String(name||'skin').replace(/[^\w\- а-яА-ЯёЁ]/g,'').trim()||'skin')+'.png',filters:[{name:'PNG',extensions:['png']}]});

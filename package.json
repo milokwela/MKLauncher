@@ -1,6 +1,6 @@
 {
   "name": "mklauncher",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "description": "MKLauncher",
   "main": "main.js",
   "scripts": {
@@ -22,5 +22,5 @@
     }
   },
   "repository": "github:milokwela/MKLauncher",
-  "changelog": "Скины: 3D-превью, рулетка, каталог сайтов; автообновление; плавные анимации"
+  "changelog": "Профиль и статистика, анимация обновления, каталог скинов, позы и полёт, палитра цвета, экран загрузки"
 }

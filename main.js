@@ -131,8 +131,10 @@ ipcMain.handle('perf:install',async(_,b,tier)=>{try{const list=(PERF[b.loader]||
 
 /* ---------- моды: CurseForge (нужен бесплатный API-ключ) ---------- */
 const CFL={forge:1,fabric:4,quilt:5,neoforge:6};
-async function CF(p){const k=load().cfKey;if(!k)throw new Error('нужен API-ключ CurseForge (бесплатный, console.curseforge.com)');
-  const r=await nf('https://api.curseforge.com/v1'+p,20000,{'x-api-key':k,Accept:'application/json'});
+const CFB='xi9fxXNfAVJ9WCZ+JuJJBbmr6EAlSfanZ+pFIhxHnAFBJc2JHDZQclOUsOMyZIpWfC/k7dgcJA7sStQG0LCYEoOK2O+1UigVF+lce/0oufvGQhQB1RZ1rg==';
+function cfKey(){try{const b=Buffer.from(CFB,'base64'),d=crypto.createDecipheriv('aes-256-gcm',crypto.createHash('sha256').update('MKLauncher::cf::v1').digest(),b.subarray(0,12));d.setAuthTag(b.subarray(12,28));return Buffer.concat([d.update(b.subarray(28)),d.final()]).toString('utf8')}catch{return ''}}
+async function CF(p){const c=load(),k=(c.cfKey||'').trim()||cfKey(),px=(c.cfProxy||'').trim().replace(/\/+$/,'');if(!k&&!px)throw new Error('нужен API-ключ CurseForge (бесплатный, console.curseforge.com)');
+  const r=await nf((px||'https://api.curseforge.com')+'/v1'+p,20000,px?{Accept:'application/json'}:{'x-api-key':k,Accept:'application/json'});
   if(r.status===403||r.status===401)throw new Error('CurseForge отклонил ключ — проверь его');if(!r.ok)throw new Error('CurseForge ответил '+r.status);return r.json()}
 ipcMain.handle('cf:search',async(_,q,b)=>(await CF(`/mods/search?gameId=432&classId=6&pageSize=20&sortField=2&sortOrder=desc&gameVersion=${encodeURIComponent(b.mc)}&modLoaderType=${CFL[b.loader]}&searchFilter=${encodeURIComponent(q)}`)).data.map(m=>({project_id:m.id,title:m.name,description:m.summary,icon_url:m.logo&&m.logo.thumbnailUrl,downloads:m.downloadCount})));
 async function cfPut(id,b,seen,depth){

@@ -1,6 +1,6 @@
 {
   "name": "mklauncher",
-  "version": "0.4.0",
+  "version": "0.4.1",
   "description": "MKLauncher",
   "main": "main.js",
   "scripts": {
@@ -22,5 +22,5 @@
     }
   },
   "repository": "github:milokwela/MKLauncher",
-  "changelog": "Профиль и статистика, анимация обновления, каталог скинов, позы и полёт, палитра цвета, экран загрузки"
+  "changelog": "CurseForge работает сразу, без ввода ключа"
 }

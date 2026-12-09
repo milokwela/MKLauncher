@@ -247,7 +247,7 @@ async set(){const jm=cfg.javaMode||'auto';
  <label class="chk"><input type="checkbox" ${cfg.ramAuto!==false?'checked':''} onchange="cfg.ramAuto=this.checked;save();go('set')"> Подбирать память автоматически (по числу модов и ОЗУ)</label>
  ${cfg.ramAuto!==false?'':`<b>Память: <span id="rv">${cfg.ram}</span> МБ</b><input type="range" min="1024" max="16384" step="512" value="${cfg.ram}" oninput="cfg.ram=+this.value;rv.textContent=this.value;save()">`}
  <label class="chk"><input type="checkbox" ${cfg.gpuAuto!==false?'checked':''} onchange="cfg.gpuAuto=this.checked;save()"> Ноутбук: запускать игру на мощной видеокарте</label></div>
- <div class="card f"><h3>${ic('mods')}CurseForge</h3><div class="tip">Для поиска модов на CurseForge нужен бесплатный API-ключ: console.curseforge.com → API Keys.</div><input type="password" placeholder="API-ключ" value="${E(cfg.cfKey||'')}" onchange="cfg.cfKey=this.value.trim();save();toast('Ключ сохранён')"></div>
+ <div class="card f"><h3>${ic('mods')}CurseForge</h3><div class="tip">CurseForge работает сразу — ключ уже встроен. Если хочешь использовать свой (необязательно): console.curseforge.com → API Keys.</div><input type="password" placeholder="Свой API-ключ (необязательно)" value="${E(cfg.cfKey||'')}" onchange="cfg.cfKey=this.value.trim();save();toast('Ключ сохранён')"></div>
  <div class="card f"><h3>Тема и цвет</h3><div class="th">${[['night','#a78bfa'],['pink','#ff4fa3'],['green','#4ade80'],['ice','#7dd3fc']].map(([t,c])=>`<i style="background:${c}" onclick="theme('${t}')"></i>`).join('')}</div><button class="palb" onclick="palette(event)">🎨 Свой цвет (палитра)</button></div></div></div>`;
  api.invoke('ver').then(v=>$('#vv').textContent=v);hwFill()}};
 

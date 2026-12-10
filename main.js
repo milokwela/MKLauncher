@@ -102,7 +102,7 @@ ipcMain.handle('mc:versions',async(_,fast)=>{let c=null;try{c=JSON.parse(fs.read
   catch{return {ok:!!c,list:c?c.list:FB}}});
 const LIC=path.join(ROOT,'loaders.json');
 ipcMain.handle('loaders',async()=>{let o={};try{o=JSON.parse(fs.readFileSync(LIC,'utf8'))}catch{}
-  if(!o.fabric){try{for(const l of await J('https://api.modrinth.com/v2/tag/loader',8000))if(['fabric','forge','neoforge'].includes(l.name)&&/^<svg[\s\S]*<\/svg>\s*$/.test(l.icon||'')&&!/<script|\son\w+\s*=/i.test(l.icon))o[l.name]=l.icon;fs.writeFileSync(LIC,JSON.stringify(o))}catch{}}
+  if(!o.fabric||!o.quilt){try{for(const l of await J('https://api.modrinth.com/v2/tag/loader',8000))if(['fabric','forge','neoforge','quilt'].includes(l.name)&&/^<svg[\s\S]*<\/svg>\s*$/.test(l.icon||'')&&!/<script|\son\w+\s*=/i.test(l.icon))o[l.name]=l.icon;fs.writeFileSync(LIC,JSON.stringify(o))}catch{}}
   return o});
 ipcMain.handle('auth:out',()=>{auth=null;amode='';return true});
 ipcMain.handle('auth:ms',async()=>{const {Auth}=require('msmc');const x=await new Auth('select_account').launch('electron');const m=await x.getMinecraft();auth=m.mclc();amode='ms';return {name:m.profile.name,mode:'ms'}});
@@ -110,10 +110,32 @@ ipcMain.handle('auth:off',async(_,n)=>{const {Authenticator}=require('minecraft-
 ipcMain.handle('java:pick',async()=>{const r=await dialog.showOpenDialog(win,{properties:['openFile']});return r.canceled?null:r.filePaths[0]});
 ipcMain.handle('win',(_,a)=>{a==='min'?win.minimize():a==='max'?(win.isMaximized()?win.unmaximize():win.maximize()):win.close()});
 
+/* ---------- какие версии поддерживает загрузчик ---------- */
+const LVC=path.join(ROOT,'lvcache.json');
+ipcMain.handle('loader:versions',async(_,loader)=>{
+  let c={};try{c=JSON.parse(fs.readFileSync(LVC,'utf8'))}catch{}
+  if(c[loader]&&Date.now()-c[loader].t<6*3600e3)return c[loader].list;
+  let list=null;
+  try{
+    if(loader==='fabric')list=(await FM('versions/game')).filter(x=>x.stable).map(x=>x.version);
+    else if(loader==='forge'){const p=(await J('https://files.minecraftforge.net/net/minecraftforge/forge/promotions_slim.json')).promos;list=[...new Set(Object.keys(p).map(k=>k.replace(/-(recommended|latest)$/,'')).filter(v=>/^\d+\.\d+(\.\d+)?$/.test(v)))]}
+    else if(loader==='neoforge'){const set=new Set();for(const v of (await J('https://maven.neoforged.net/api/maven/versions/releases/net/neoforged/neoforge')).versions){const m=v.match(/^(\d+)\.(\d+)\./);if(!m)continue;const a=+m[1],b=+m[2];set.add(a>=26?a+'.'+b:(b==0?'1.'+a:'1.'+a+'.'+b))}list=[...set]}
+  }catch{}
+  if(list&&list.length){c[loader]={t:Date.now(),list};try{fs.writeFileSync(LVC,JSON.stringify(c))}catch{}return list}
+  return c[loader]?c[loader].list:null});
+
 /* ---------- моды: Modrinth ---------- */
-ipcMain.handle('mod:search',async(_,q,b)=>{
-  const f=[['project_type:mod'],['versions:'+b.mc],['categories:'+b.loader]];
-  return (await J('https://api.modrinth.com/v2/search?limit=20&query='+encodeURIComponent(q)+'&facets='+encodeURIComponent(JSON.stringify(f)))).hits;});
+const MRI=(o,q)=>({downloads:'downloads',follows:'follows',newest:'newest',updated:'updated',relevance:'relevance'}[o&&o.sort])||(q?'relevance':'downloads');
+const catFacets=o=>((o&&o.cats)||[]).filter(c=>/^[\w-]+$/.test(c)).map(c=>['categories:'+c]);
+ipcMain.handle('mod:search',async(_,q,b,opt)=>{opt=opt||{};
+  const f=[['project_type:mod'],['versions:'+b.mc],['categories:'+b.loader],...catFacets(opt)];
+  const r=await J('https://api.modrinth.com/v2/search?limit=20&offset='+(+opt.offset||0)+'&index='+MRI(opt,q)+'&query='+encodeURIComponent(q)+'&facets='+encodeURIComponent(JSON.stringify(f)));
+  return {hits:r.hits,total:r.total_hits||r.hits.length}});
+const CTC=path.join(ROOT,'cats.json');
+ipcMain.handle('tag:cats',async()=>{let c=null;try{c=JSON.parse(fs.readFileSync(CTC,'utf8'))}catch{}
+  if(c&&c.t&&Date.now()-c.t<7*864e5&&c.mod&&c.mod.length)return {mod:c.mod,modpack:c.modpack||[]};
+  try{const a=await J('https://api.modrinth.com/v2/tag/category',10000),safe=x=>/^<svg[\s\S]*<\/svg>\s*$/.test(x||'')&&!/<script|\son\w+\s*=/i.test(x),pick=t=>a.filter(x=>x.project_type===t&&x.header==='categories').map(x=>({name:x.name,icon:safe(x.icon)?x.icon:''}));
+    const o={t:Date.now(),mod:pick('mod'),modpack:pick('modpack')};if(o.mod.length)fs.writeFileSync(CTC,JSON.stringify(o));return {mod:o.mod,modpack:o.modpack}}catch{return {mod:[],modpack:[]}}});
 const modGet=async(id,b)=>(await J(`https://api.modrinth.com/v2/project/${id}/version?game_versions=${encodeURIComponent(JSON.stringify([b.mc]))}&loaders=${encodeURIComponent(JSON.stringify([b.loader]))}`))[0];
 async function modPut(id,b,seen,depth){
   if(seen.has(id))return null;seen.add(id);
@@ -136,7 +158,10 @@ function cfKey(){try{const b=Buffer.from(CFB,'base64'),d=crypto.createDecipheriv
 async function CF(p){const c=load(),k=(c.cfKey||'').trim()||cfKey(),px=(c.cfProxy||'').trim().replace(/\/+$/,'');if(!k&&!px)throw new Error('нужен API-ключ CurseForge (бесплатный, console.curseforge.com)');
   const r=await nf((px||'https://api.curseforge.com')+'/v1'+p,20000,px?{Accept:'application/json'}:{'x-api-key':k,Accept:'application/json'});
   if(r.status===403||r.status===401)throw new Error('CurseForge отклонил ключ — проверь его');if(!r.ok)throw new Error('CurseForge ответил '+r.status);return r.json()}
-ipcMain.handle('cf:search',async(_,q,b)=>(await CF(`/mods/search?gameId=432&classId=6&pageSize=20&sortField=2&sortOrder=desc&gameVersion=${encodeURIComponent(b.mc)}&modLoaderType=${CFL[b.loader]}&searchFilter=${encodeURIComponent(q)}`)).data.map(m=>({project_id:m.id,title:m.name,description:m.summary,icon_url:m.logo&&m.logo.thumbnailUrl,downloads:m.downloadCount})));
+const CFS={auto:2,relevance:2,follows:2,downloads:6,updated:3,newest:11};
+ipcMain.handle('cf:search',async(_,q,b,opt)=>{opt=opt||{};
+  const d=await CF(`/mods/search?gameId=432&classId=6&pageSize=20&index=${+opt.offset||0}&sortField=${CFS[opt.sort]||2}&sortOrder=desc&gameVersion=${encodeURIComponent(b.mc)}&modLoaderType=${CFL[b.loader]}&searchFilter=${encodeURIComponent(q)}`);
+  return {hits:d.data.map(m=>({project_id:m.id,title:m.name,description:m.summary,icon_url:m.logo&&m.logo.thumbnailUrl,downloads:m.downloadCount,author:(m.authors&&m.authors[0]&&m.authors[0].name)||'',categories:(m.categories||[]).map(c=>c.slug).concat([b.loader])})),total:(d.pagination&&d.pagination.totalCount)||d.data.length}});
 async function cfPut(id,b,seen,depth){
   if(seen.has(id))return null;seen.add(id);
   const d=await CF(`/mods/${id}/files?gameVersion=${encodeURIComponent(b.mc)}&modLoaderType=${CFL[b.loader]}&pageSize=10`);
@@ -149,8 +174,10 @@ async function cfPut(id,b,seen,depth){
 ipcMain.handle('cf:install',async(_,id,b)=>{try{const r=await cfPut(id,b,new Set(),0);if(!r)throw new Error('Нет файла мода для этой сборки');return r}finally{taskEnd()}});
 
 /* ---------- сборки Modrinth (.mrpack) ---------- */
-ipcMain.handle('pack:search',async(_,q)=>{const f=[['project_type:modpack'],['categories:fabric','categories:forge','categories:neoforge']];
-  return (await J('https://api.modrinth.com/v2/search?limit=20&index='+(q?'relevance':'downloads')+'&query='+encodeURIComponent(q)+'&facets='+encodeURIComponent(JSON.stringify(f)))).hits});
+ipcMain.handle('pack:search',async(_,q,opt)=>{opt=opt||{};
+  const f=[['project_type:modpack'],['categories:fabric','categories:forge','categories:neoforge'],...catFacets(opt)];
+  const r=await J('https://api.modrinth.com/v2/search?limit=20&offset='+(+opt.offset||0)+'&index='+MRI(opt,q)+'&query='+encodeURIComponent(q)+'&facets='+encodeURIComponent(JSON.stringify(f)));
+  return {hits:r.hits,total:r.total_hits||r.hits.length}});
 ipcMain.handle('pack:install',async(_,id,title)=>{try{
   task('Ищу версию сборки…',null);
   const vs=await J(`https://api.modrinth.com/v2/project/${id}/version`);

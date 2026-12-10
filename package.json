@@ -1,6 +1,6 @@
 {
   "name": "mklauncher",
-  "version": "0.4.1",
+  "version": "0.5.0",
   "description": "MKLauncher",
   "main": "main.js",
   "scripts": {
@@ -22,5 +22,5 @@
     }
   },
   "repository": "github:milokwela/MKLauncher",
-  "changelog": "CurseForge работает сразу, без ввода ключа"
+  "changelog": "Новый вход, мастер создания сборки, фильтры и поиск модов с логотипами, снег на фоне"
 }

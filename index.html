@@ -150,17 +150,79 @@ main::before{content:"";position:fixed;left:285px;top:0;right:0;bottom:0;backgro
 .pal-sw{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin:10px 0}.pal-sw i{aspect-ratio:1;border-radius:50%;cursor:pointer;border:2px solid #fff3;transition:transform .15s}.pal-sw i:hover{transform:scale(1.22)}
 .hue{width:100%;-webkit-appearance:none;appearance:none;height:14px;border-radius:14px;background:linear-gradient(90deg,#f00,#ff0,#0f0,#0ff,#00f,#f0f,#f00);padding:0;border:0}.hue::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;border-radius:50%;background:#fff;border:3px solid #000;cursor:pointer}
 #pal input[type=color]{width:100%;height:44px;padding:2px;border-radius:12px;cursor:pointer}.palb{border-radius:30px}
-</style></head><body data-theme="night">
+
+body.pre aside{transform:translateX(-60px);opacity:0}body.pre main{opacity:0;transform:scale(.985)}aside,main{transition:transform 1s var(--e),opacity 1s var(--e)}
+body:not(.pre) .nav{animation:navin .7s var(--e) backwards;animation-delay:calc(var(--i,0)*.07s + .3s)}@keyframes navin{from{opacity:0;transform:translateX(-26px)}}
+#snow{position:fixed;inset:0;z-index:0;pointer-events:none}
+#lg{overflow:hidden;background:var(--bg);transition:opacity .7s var(--e),transform .8s var(--e)}#lg.hide{opacity:0;transform:scale(1.05);pointer-events:none}
+.lgbg{position:absolute;inset:-4%;background:url(assets/bg.png) center/cover;animation:kb 26s ease-in-out infinite alternate}@keyframes kb{from{transform:scale(1.02)}to{transform:scale(1.14) translate(-2%,-1.5%)}}
+#lg::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 40%,transparent 0,#0009 80%),linear-gradient(#0008,#000c);z-index:1}
+.lgaur{position:absolute;inset:0;z-index:1;pointer-events:none;mix-blend-mode:screen}.lgaur i{position:absolute;border-radius:50%;filter:blur(70px);opacity:.5;animation:aur 14s ease-in-out infinite alternate}
+.lgaur i:nth-child(1){width:520px;height:520px;left:8%;top:5%;background:var(--ac)}.lgaur i:nth-child(2){width:460px;height:460px;right:6%;bottom:2%;background:#d946ef;animation-delay:-5s}.lgaur i:nth-child(3){width:380px;height:380px;left:42%;top:55%;background:#22d3ee;opacity:.28;animation-delay:-9s}
+@keyframes aur{from{transform:translate(0,0) scale(1)}to{transform:translate(60px,-50px) scale(1.25)}}
+#lgsnow{position:absolute;inset:0;z-index:2;pointer-events:none}.lgpt{position:absolute;inset:0;z-index:2;pointer-events:none;overflow:hidden}.lgpt .fs{animation-name:fall2,twk}@keyframes fall2{0%{transform:translate(0,0);opacity:0}8%{opacity:.95}90%{opacity:.9}100%{transform:translate(var(--dx),110vh);opacity:0}}
+.lgc{position:relative;z-index:3;width:430px;padding:32px 34px 26px;text-align:center;border-radius:30px;background:rgba(18,13,30,.68);backdrop-filter:blur(22px) saturate(1.3);border:1px solid #ffffff26;box-shadow:0 30px 100px #000b,0 0 80px color-mix(in srgb,var(--ac) 22%,transparent);opacity:0;transform:scale(.94) translateY(24px);transition:opacity .8s var(--e),transform .9s var(--e)}
+#lg.lgin .lgc{opacity:1;transform:none}.lgc>*:not(.lgok){opacity:0;transform:translateY(16px)}#lg.lgin .lgc>*:not(.lgok){animation:lgup .7s var(--e) forwards;animation-delay:calc(var(--i,0)*.09s + .25s)}@keyframes lgup{to{opacity:1;transform:none}}
+.lgc.shake{animation:shake .45s}@keyframes shake{20%,60%{transform:translateX(-9px)}40%,80%{transform:translateX(9px)}}
+.lgl{position:relative;width:128px;height:128px;margin:0 auto 6px;display:flex;align-items:center;justify-content:center}.lgl img{width:96px;animation:flo 5s ease-in-out infinite;filter:drop-shadow(0 0 20px var(--ac))}@keyframes flo{50%{transform:translateY(-7px) scale(1.04)}}
+.lgl i{position:absolute;border-radius:50%;border:2px solid var(--ac);opacity:0;inset:0;animation:halo 3s ease-out infinite}.lgl i:nth-child(2){animation-delay:1s}.lgl i:nth-child(3){animation-delay:2s}
+.lgt{font-size:36px;font-weight:800;letter-spacing:1px;margin:4px 0 2px;display:flex;justify-content:center}.lgt span{display:inline-block;opacity:0;transform:translateY(20px) rotateX(60deg);background:linear-gradient(#fff,#b9b0d8);-webkit-background-clip:text;background-clip:text;color:transparent}
+#lg.lgin .lgt span{animation:lgl .7s var(--e) forwards;animation-delay:calc(.45s + var(--k)*.045s)}@keyframes lgl{to{opacity:1;transform:none}}.lgs{color:#bbb;margin-bottom:4px}
+.lgtabs{position:relative;display:flex;background:#ffffff12;border-radius:16px;padding:4px;margin:18px 0 16px}.lgtabs button{flex:1;border:0;background:transparent;padding:11px;border-radius:12px;position:relative;z-index:1;font-weight:600;color:#bbb;transition:color .3s}.lgtabs button.on{color:#000}.lgtabs button:hover{transform:none}
+.lgtabs i{position:absolute;top:4px;bottom:4px;left:4px;width:calc(50% - 4px);border-radius:12px;background:var(--ac);transition:transform .45s var(--e);box-shadow:0 4px 20px color-mix(in srgb,var(--ac) 50%,transparent)}.lgtabs.off i{transform:translateX(100%)}
+.lgp{display:grid}.lgpane{grid-area:1/1;opacity:0;transform:translateY(12px);pointer-events:none;transition:opacity .35s,transform .45s var(--e)}.lgpane.on{opacity:1;transform:none;pointer-events:auto}
+.lgbtn{width:100%;padding:15px;font-size:16px;border-radius:16px;position:relative;overflow:hidden}.lgbtn::before{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(90deg,transparent,#ffffff70,transparent);transform:skewX(-20deg);animation:shim 3s ease-in-out infinite}@keyframes shim{0%,60%{left:-60%}100%{left:130%}}
+.lgerr{min-height:22px;color:#ff7a8d;font-size:14px;margin-top:10px}.lgrec{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-bottom:12px}.lgrec button{padding:6px 14px;border-radius:20px;font-size:13px;background:#ffffff12}
+.fl{position:relative;margin:4px 0 12px;text-align:left}.fl input{width:100%;padding:21px 46px 8px 14px;font-size:17px;border-radius:14px}.fl label{position:absolute;left:15px;top:15px;color:#aaa;pointer-events:none;transition:all .2s var(--e)}.fl input:focus+label,.fl input:not(:placeholder-shown)+label{top:6px;font-size:11px;color:var(--ac)}
+.dice{position:absolute;right:8px;top:50%;margin-top:-18px;width:36px;height:36px;padding:0;border-radius:10px}
+.lgok{position:absolute;inset:0;border-radius:30px;background:rgba(14,10,24,.97);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;opacity:0;pointer-events:none;transition:opacity .45s;z-index:5}.lgok.on{opacity:1}.lgok svg{width:92px;height:92px}
+.lgok circle{fill:none;stroke:var(--ac);stroke-width:4;stroke-dasharray:176;stroke-dashoffset:176}.lgok path{fill:none;stroke:#fff;stroke-width:5;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:40;stroke-dashoffset:40}
+.lgok.on circle{animation:draw .7s var(--e) forwards}.lgok.on path{animation:draw .5s .5s var(--e) forwards}@keyframes draw{to{stroke-dashoffset:0}}.lgok img{width:60px;height:60px;border-radius:16px;image-rendering:pixelated;box-shadow:0 0 0 3px var(--ac)}
+.wz{max-width:920px}.stp{position:relative;display:flex;justify-content:space-between;margin:0 0 18px;padding:0 50px}.stl{position:absolute;left:68px;right:68px;top:17px;height:3px;background:#ffffff1f;border-radius:3px}.stl i{display:block;height:100%;background:linear-gradient(90deg,var(--ac),#d946ef);border-radius:3px;transition:width .6s var(--e)}
+.sti{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;gap:6px;cursor:pointer;color:#999;transition:color .3s}.sti b{width:36px;height:36px;border-radius:50%;background:#1a1626;border:2px solid #ffffff2a;display:flex;align-items:center;justify-content:center;transition:all .45s var(--e)}
+.sti.on{color:#fff}.sti.on b{background:var(--ac);color:#000;border-color:var(--ac);box-shadow:0 0 22px color-mix(in srgb,var(--ac) 60%,transparent);transform:scale(1.12)}.sti.done b{background:color-mix(in srgb,var(--ac) 30%,#0b0912);border-color:var(--ac);color:var(--ac)}
+.wzc{min-height:350px;overflow:hidden}.wzb{transition:opacity .13s}.wzb.in{animation:wzin .4s var(--e)}@keyframes wzin{from{opacity:0;transform:translateX(calc(var(--d,1)*34px))}}.wzf{display:flex;align-items:center;margin-top:16px}
+.lts2{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}.lt2{position:relative;display:flex;gap:16px;align-items:center;padding:22px 20px;border-radius:20px;border:2px solid #ffffff1a;background:#ffffff08;cursor:pointer;transition:transform .3s var(--e),border-color .3s,box-shadow .3s,background .3s;animation:up .5s var(--e) backwards}
+.lt2:nth-child(2){animation-delay:.06s}.lt2:nth-child(3){animation-delay:.12s}.lt2:nth-child(4){animation-delay:.18s}.lt2:hover{transform:translateY(-4px);border-color:#ffffff40}.lt2.on{border-color:var(--ac);background:#ffffff12;box-shadow:0 0 28px color-mix(in srgb,var(--ac) 45%,transparent)}
+.lt2 .lgo{width:54px;height:54px}.lt2 b{font-size:20px;display:block}.lt2 small{color:#aaa}.rec{position:absolute;top:10px;right:12px;font-size:11px;background:var(--ac);color:#000;border-radius:20px;padding:2px 10px;font-weight:700}
+.vlat{display:flex;align-items:center;gap:16px;padding:18px 20px;border-radius:20px;border:2px solid #ffffff1a;cursor:pointer;background:linear-gradient(120deg,#ffffff0a,color-mix(in srgb,var(--ac) 18%,transparent));transition:all .3s var(--e);margin:10px 0 14px}.vlat:hover{transform:translateY(-2px)}.vlat.on{border-color:var(--ac);box-shadow:0 0 28px color-mix(in srgb,var(--ac) 45%,transparent)}.vlat b{font-size:28px;display:block}
+.vch{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0}.vc{padding:10px 18px;border-radius:30px;background:#ffffff0f;border:2px solid #ffffff18;cursor:pointer;transition:all .25s var(--e);animation:pop .4s var(--e) backwards}.vc:hover{transform:translateY(-2px);border-color:#ffffff44}.vc.on{background:var(--ac);color:#000;font-weight:700;border-color:var(--ac)}.vc small{opacity:.7;margin-left:6px}
+.sumc{display:flex;gap:18px;align-items:center;padding:18px;border-radius:20px;background:linear-gradient(120deg,#ffffff0a,color-mix(in srgb,var(--ac) 16%,transparent));margin-bottom:16px}.sumc .bi{width:64px;height:64px;border-radius:18px}.sumc .lgo{width:40px;height:40px}.qk{display:flex;gap:16px;align-items:center;margin-top:18px;padding:16px 18px}.qk>div{flex:1}.qk svg{color:var(--ac)}
+#ins{position:fixed;inset:0;z-index:60;background:#05030acc;backdrop-filter:blur(8px);display:none;align-items:center;justify-content:center;opacity:0;transition:opacity .35s}#ins.on{opacity:1}
+.isl{text-align:left;margin:14px 0}.isr{display:flex;gap:12px;align-items:center;padding:8px 4px;color:#888;transition:color .3s}.isr.act{color:#fff}.isr.dn{color:#bbb}.isi{width:22px;height:22px;border-radius:50%;border:2px solid #ffffff30;flex:none;position:relative;transition:all .3s}
+.isr.act .isi{border-color:var(--ac) transparent var(--ac) var(--ac);animation:spin .8s linear infinite}.isr.dn .isi{background:var(--ac);border-color:var(--ac)}.isr.dn .isi::after{content:"✓";position:absolute;inset:0;color:#000;font-size:13px;display:flex;align-items:center;justify-content:center;font-weight:700}
+.cf{position:absolute;left:50%;top:38%;width:8px;height:12px;background:var(--c);opacity:0;animation:cfx 1.5s ease-out forwards}@keyframes cfx{0%{transform:translate(0,0) rotate(0);opacity:1}100%{transform:translate(var(--x),var(--y)) rotate(var(--r));opacity:0}}
+.fav{width:18px;height:18px;border-radius:4px;margin-right:2px}.cat{padding:18px}.srow{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.bsel{display:flex;align-items:center;gap:8px;background:#ffffff10;border:1px solid #ffffff25;border-radius:12px;padding:0 6px 0 12px}.bsel select{border:0;background:transparent;padding:10px 6px}
+.sbox{flex:1;min-width:200px;display:flex;align-items:center;gap:10px;background:#ffffff0d;border:1px solid #ffffff22;border-radius:14px;padding:0 14px;transition:border-color .3s,box-shadow .3s}.sbox:focus-within{border-color:var(--ac);box-shadow:0 0 18px color-mix(in srgb,var(--ac) 35%,transparent)}.sbox input{background:transparent;border:0;flex:1;padding:12px 0;min-width:0}.clr{cursor:pointer;color:#999;font-style:normal}.clr:hover{color:#fff}
+.fchips{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 6px}.fc{display:inline-flex;align-items:center;gap:7px;padding:7px 14px;border-radius:30px;font-size:13px;background:#ffffff0d}.fc .ci{width:16px;height:16px;display:inline-flex;color:var(--ac)}.fc .ci svg{width:100%;height:100%}.fc.on{background:var(--ac);color:#000;font-weight:700;border-color:var(--ac)}.fc.on .ci{color:#000}
+.rmeta{color:#aaa;font-size:13px;margin:6px 2px 10px;min-height:18px}.mrow{display:flex;gap:14px;align-items:center;padding:12px;border-radius:16px;background:#ffffff08;margin-bottom:10px;transition:background .25s,transform .25s var(--e);animation:up .4s var(--e) backwards}.mrow:hover{background:#ffffff14;transform:translateX(3px)}
+.mic{position:relative;width:60px;height:60px;border-radius:14px;overflow:hidden;background:linear-gradient(135deg,color-mix(in srgb,var(--ac) 40%,#000),#222);flex:none;display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:700}.mic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.mrow .t{flex:1;min-width:0}.mt b{font-size:16px}.mt small{color:#999}.md2{color:#bbb;font-size:13px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;margin:2px 0 6px}
+.mtg{display:flex;gap:6px;flex-wrap:wrap;align-items:center}.tg{font-size:11px;padding:2px 10px;border-radius:20px;background:color-mix(in srgb,var(--ac) 20%,#0008);color:#ddd}.tl .lgo{width:16px;height:16px}.tl{display:inline-flex}.st2{font-size:12px;color:#aaa}
+.mrow button.ib.dn{background:#4ade80;color:#000;border:0}.mrow button.ib.dn svg{color:#000}
+</style></head><body data-theme="night" class="pre">
 <aside><img class="lg" src="assets/logo.png"><div class="nm">MKLauncher</div><div class="bt"><span id="vb">Beta</span></div>
 <div class="usr" onclick="go('profile')" title="Профиль"><div id="av"></div><div class="un" id="un">—</div><span id="ed" onclick="event.stopPropagation();showLogin()" title="Сменить ник"></span></div><div id="nav"></div><div class="sp"></div><div id="nav2"></div></aside>
 <main><div class="top"><b onclick="api.invoke('win','min')">—</b><b onclick="api.invoke('win','max')">▢</b><b onclick="api.invoke('win','close')">✕</b></div><div id="ub"></div><div id="pg"></div></main>
+<canvas id="snow"></canvas>
 <div id="sb"><svg class="ring" id="rg" viewBox="0 0 24 24"><circle class="bg" cx="12" cy="12" r="8"/><circle class="fg" id="fg" cx="12" cy="12" r="8"/></svg><span id="st">Готов</span><div id="pb"></div></div>
 <div id="ts"></div><div id="pop"></div>
-<div id="lg"><div class="card"><img src="assets/logo.png"><h2>MKLauncher</h2>
-<button class="p" style="width:100%" onclick="act(this,ms)">Войти через Microsoft (лицензия)</button><p><a href="#" style="color:#aaa" onclick="off.style.display='block';return false">Нет лицензии? Офлайн-режим</a></p>
-<div id="off" style="display:none"><input id="nick" placeholder="Ник" style="width:100%;margin-bottom:8px" onkeydown="if(event.key=='Enter')offl()"><button style="width:100%" onclick="offl()">Играть офлайн</button></div><p><a id="cx" href="#" style="color:#aaa;display:none" onclick="hideLg();return false">Отмена</a></p></div></div>
+<div id="lg"><div class="lgbg"></div><div class="lgaur"><i></i><i></i><i></i></div><canvas id="lgsnow"></canvas><div class="lgpt" id="lgpt"></div>
+<div class="lgc" id="lgc">
+<div class="lgl" style="--i:0"><i></i><i></i><i></i><img src="assets/logo.png"></div>
+<h2 class="lgt" id="lgt" style="--i:1">MKLauncher</h2>
+<div class="lgs" style="--i:2">Запускай Minecraft по-новому</div>
+<div class="lgtabs" id="lgtabs" style="--i:3"><i></i><button class="on" data-t="ms" onclick="lgTab('ms')">Лицензия</button><button data-t="off" onclick="lgTab('off')">Офлайн</button></div>
+<div class="lgp" style="--i:4"><div class="lgpane on" id="pms"><button class="p lgbtn" onclick="act(this,ms)"><svg width="20" height="20" viewBox="0 0 21 21"><rect x="1" y="1" width="9" height="9" fill="#f25022"/><rect x="11" y="1" width="9" height="9" fill="#7fba00"/><rect x="1" y="11" width="9" height="9" fill="#00a4ef"/><rect x="11" y="11" width="9" height="9" fill="#ffb900"/></svg>Войти через Microsoft</button><div class="tip" style="margin-top:12px">Нужна лицензионная копия Minecraft</div></div>
+<div class="lgpane" id="poff"><div class="lgrec" id="lgrec"></div><div class="fl"><input id="nick" placeholder=" " maxlength="16" autocomplete="off" onkeydown="if(event.key=='Enter')offl()"><label>Ник игрока</label><button class="dice" onclick="lgDice()" title="Случайный ник">🎲</button></div><button class="p lgbtn" onclick="offl()">Играть</button></div></div>
+<div class="lgerr" id="lgerr" style="--i:5"></div>
+<a id="cx" href="#" style="--i:6;color:#aaa;display:none" onclick="hideLg();return false">Отмена</a>
+<div class="lgok" id="lgok"><svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="28"/><path d="M19 33l9 9 17-19"/></svg><img id="lgokimg" alt=""><b id="lgokt" style="font-size:22px"></b></div>
+</div></div>
 <div id="gl"><div class="glc"><svg class="glr ind" id="glr" viewBox="0 0 80 80"><circle class="bg" cx="40" cy="40" r="34"/><circle class="fg" id="glf" cx="40" cy="40" r="34"/></svg><h2 id="glt">Запуск игры</h2><div class="gls" id="gls">Подготовка…</div><div class="glb"><i id="glp"></i></div><div class="glh" id="glh"></div><button onclick="glHide()">Скрыть</button></div></div>
 <div id="uo"><div class="uoc"><div class="uol"><i></i><i></i><i></i><img src="assets/logo.png"></div><h2>Обновление MKLauncher</h2><div class="uov" id="uov"></div><div class="uon" id="uon"></div><div class="uob"><i id="uop"></i></div><div class="uos" id="uos">Подготовка…</div></div></div>
+<div id="ins"><div class="glc"><svg class="glr ind" id="insr" viewBox="0 0 80 80"><circle class="bg" cx="40" cy="40" r="34"/><circle class="fg" id="insf" cx="40" cy="40" r="34"/></svg><h2 id="inst">Создаю сборку</h2><div class="isl" id="insl"></div><div class="glb"><i id="insp"></i></div><div class="gls" id="inss"></div><div class="btns" id="insb" style="justify-content:center;display:none"><button class="p big" onclick="insPlay()">▶ Играть</button><button onclick="insClose(true)">К сборкам</button></div></div></div>
 <div id="pal"></div>
 <div id="splash"><div class="spc"><div class="splogo"><i></i><i></i><img src="assets/logo.png"></div><div class="spn2">MKLauncher</div><div class="spbar"><i id="spi"></i></div><div class="sps" id="sps">Запуск…</div></div></div>
 <script>
@@ -175,12 +237,12 @@ check:'<path d="m5 12 5 5 9-10"/>',share:'<circle cx="6" cy="12" r="2.5"/><circl
 const ic=(n,s=22)=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${IC[n]}</svg>`;
 const TOP={vanilla:'#62b34a'};
 const blk=(l,s=52)=>`<svg width="${s}" height="${s}" viewBox="0 0 48 48"><path d="M24 5 41 14 24 23 7 14z" fill="${TOP[l]||'#62b34a'}"/><path d="M7 14 24 23v20L7 34z" fill="#7a5230"/><path d="M41 14 24 23v20l17-9z" fill="#5c3d22"/></svg>`;
-const COL={fabric:'#dbb69b',forge:'#959eef',neoforge:'#f99e5a'},LN={vanilla:'Vanilla',fabric:'Fabric',forge:'Forge',neoforge:'NeoForge'};
-const FBI={fabric:'<path d="M5 8h14M5 12h14M5 16h14M8 5v14M12 5v14M16 5v14"/>',forge:'<path d="M4 7h14a3 3 0 0 1-3 4h-2l1 3h2v3H7v-3h2l1-3H8a4 4 0 0 1-4-4z"/>',neoforge:'<path d="M12 3 5 8v8l7 5 7-5V8z"/><path d="M12 8v8M8.5 10v4M15.5 10v4"/>'};
+const COL={fabric:'#dbb69b',forge:'#959eef',neoforge:'#f99e5a',quilt:'#c69df8'},LN={vanilla:'Vanilla',fabric:'Fabric',forge:'Forge',neoforge:'NeoForge',quilt:'Quilt'};
+const FBI={fabric:'<path d="M5 8h14M5 12h14M5 16h14M8 5v14M12 5v14M16 5v14"/>',forge:'<path d="M4 7h14a3 3 0 0 1-3 4h-2l1 3h2v3H7v-3h2l1-3H8a4 4 0 0 1-4-4z"/>',neoforge:'<path d="M12 3 5 8v8l7 5 7-5V8z"/><path d="M12 8v8M8.5 10v4M15.5 10v4"/>',quilt:'<path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"/>'};
 let LI={};
 const logo=(l,s=30)=>l=='vanilla'?blk(l,s):`<span class="lgo" data-lg="${l}" style="color:${COL[l]||'#fff'}">${LI[l]||`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${FBI[l]||''}</svg>`}</span>`;
 const bIcon=l=>`<div class="bi">${logo(l)}</div>`;
-let logged=false,who={name:'',mode:''},HITS=[],cfg,vers=[],vok=true,page='home',sel=0,REC={},HW=null,CAT={src:'mr'},NW={l:'fabric',n:'',v:'',perf:true},SK={f:'all',src:'players',q:'',list:[],sel:null,loading:false},SKD={},BUSYP={};
+let logged=false,who={name:'',mode:''},HITS=[],cfg,vers=[],vok=true,page='home',sel=0,REC={},HW=null,CAT={src:'mr',sort:'auto',cats:[],q:'',offset:0,total:0,hits:[]},NW={step:1,tk:0,l:'fabric',n:'',v:'',perf:true},SK={f:'all',src:'players',q:'',list:[],sel:null,loading:false},SKD={},BUSYP={};
 const NAV=[['home','home','Главная'],['builds','builds','Мои сборки'],['new','plus','Создать сборку'],['mods','mods','Каталог'],['skins','skin','Скины']];
 const save=()=>api.invoke('cfg:set',cfg),st=t=>$('#st').textContent=t;
 const ce=e=>String(e&&e.message||e).replace(/^Error invoking remote method '[^']+': (Error: )?/,'');
@@ -196,16 +258,26 @@ async function refAv(){if(who.mode=='offline'&&cfg.skinFile){try{const d=await a
 function setPlay(name,on){if(on)BUSYP[name]=1;else delete BUSYP[name];document.querySelectorAll('[data-pl]').forEach(e=>{if(e.dataset.pl==name)e.classList.toggle('ld',on)})}
 api.on('prog',st);api.on('task',setTask);api.on('note',m=>toast(m,'er'));api.on('info',m=>toast(m));api.on('upd:new',showUb);
 api.on('game',g=>{setPlay(g.name,false);if(g.s=='start'){toast('Игра запущена ✔');glDone()}else glHide()});
-function buildNav(){const d=(k,i,n)=>`<div class="nav" data-k="${k}" onclick="go('${k}')">${ic(i)}${n}</div>`;$('#nav').innerHTML=NAV.map(([k,i,n])=>d(k,i,n)).join('');$('#nav2').innerHTML=d('set','set','Настройки')}
+function buildNav(){const d=(k,i,n,j)=>`<div class="nav" data-k="${k}" style="--i:${j||0}" onclick="go('${k}')">${ic(i)}${n}</div>`;$('#nav').innerHTML=NAV.map(([k,i,n],j)=>d(k,i,n,j)).join('');$('#nav2').innerHTML=d('set','set','Настройки',NAV.length)}
 function nav(){document.querySelectorAll('.nav').forEach(n=>n.classList.toggle('on',n.dataset.k==page));const u=document.querySelector('.usr');if(u)u.classList.toggle('on',page=='profile')}
 function go(p){const same=p===page;page=p;nav();$('main').classList.toggle('skp',p=='skins');const pg=$('#pg');if(same){R[p]();return}pg.classList.add('out');setTimeout(()=>{R[p]();pg.classList.remove('out')},120)}
-function showLogin(){const l=$('#lg');l.style.display='flex';l.style.pointerEvents='';$('#cx').style.display=logged?'inline':'none';if(cfg.mode=='offline'){$('#off').style.display='block';$('#nick').value=cfg.nick||''}setTimeout(()=>{l.style.opacity=1;if(cfg.mode=='offline'){$('#nick').focus();$('#nick').select()}},20)}
-function hideLg(){const l=$('#lg');l.style.opacity=0;l.style.pointerEvents='none';setTimeout(()=>l.style.display='none',350)}
+function showLogin(){const l=$('#lg');l.style.display='flex';l.classList.remove('hide','lgin');lgErr('');$('#lgok').classList.remove('on');$('#cx').style.display=logged?'inline':'none';lgRec();lgTab(cfg.mode=='offline'?'off':'ms');if(cfg.nick)$('#nick').value=cfg.nick;if(SNL&&cfg.snow!==false)SNL.start();void l.offsetWidth;requestAnimationFrame(()=>l.classList.add('lgin'))}
+function hideLg(){const l=$('#lg');l.classList.add('hide');setTimeout(()=>{if(l.classList.contains('hide')){l.style.display='none';if(SNL)SNL.stop()}},800)}
 document.addEventListener('mousedown',e=>{const b=e.target.closest&&e.target.closest('button,.nav');if(!b)return;const r=b.getBoundingClientRect(),s=Math.max(r.width,r.height)*2,d=document.createElement('span');d.className='rip';d.style.cssText=`width:${s}px;height:${s}px;left:${e.clientX-r.left-s/2}px;top:${e.clientY-r.top-s/2}px`;b.appendChild(d);setTimeout(()=>d.remove(),600)});
-async function login(f){try{const u=await f();$('#un').textContent=u.name+(u.mode=='ms'?'':' (офлайн)');
+const SPL={gone:false};
+function appIn(){if(SPL.gone)document.body.classList.remove('pre')}
+function lgTab(t){const tb=$('#lgtabs');tb.classList.toggle('off',t=='off');tb.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.t==t));$('#pms').classList.toggle('on',t=='ms');$('#poff').classList.toggle('on',t=='off');lgErr('');if(t=='off')setTimeout(()=>{const n=$('#nick');if(n)n.focus()},260)}
+function lgErr(m){const e=$('#lgerr');if(e)e.textContent=m||'';if(m){const c=$('#lgc');c.classList.remove('shake');void c.offsetWidth;c.classList.add('shake')}}
+function lgRec(){const r=$('#lgrec');if(r)r.innerHTML=(cfg.nicks||[]).map(n=>`<button data-n="${E(n)}" onclick="lgPick(this.dataset.n)">${E(n)}</button>`).join('')}
+function lgPick(n){$('#nick').value=n;offl()}
+function lgDice(){const A=['Cool','Dark','Fast','Epic','Pro','Mega','Ender','Pixel','Lucky','Shadow','Frost','Turbo'],B=['Wolf','Miner','Creeper','Fox','Knight','Panda','Ghost','Dragon','Ninja','Steve','Golem','Bee'];let n=A[Math.floor(Math.random()*A.length)]+B[Math.floor(Math.random()*B.length)]+(10+Math.floor(Math.random()*90));$('#nick').value=n.slice(0,16)}
+function initLogin(){$('#lgt').innerHTML=[...'MKLauncher'].map((c,k)=>'<span style="--k:'+k+'">'+c+'</span>').join('');let h='';for(let i=0;i<22;i++)h+='<i class="fs" style="--x:'+(Math.random()*100).toFixed(1)+'%;--s:'+(3+Math.random()*7).toFixed(1)+'px;--d:'+(6+Math.random()*8).toFixed(1)+'s;--l:-'+(Math.random()*12).toFixed(1)+'s;--dx:'+Math.round(-40+Math.random()*80)+'px"></i>';$('#lgpt').innerHTML=h}
+async function lgSuccess(name){$('#lgokt').textContent='Привет, '+name+'!';headURL(96).then(u=>{const im=$('#lgokimg');if(im&&u)im.src=u});$('#lgok').classList.add('on');await sleep(1500)}
+async function login(f,quiet){try{const u=await f();$('#un').textContent=u.name+(u.mode=='ms'?'':' (офлайн)');
  who={name:u.name,mode:u.mode};logged=true;refAv();$('#ed').innerHTML=ic('edit',18);
- cfg.mode=u.mode;if(u.mode=='offline')cfg.nick=u.name;save();hideLg()}catch(e){alert('Ошибка входа: '+ce(e))}}
-const ms=()=>login(()=>api.invoke('auth:ms')),offl=()=>login(()=>{const n=$('#nick').value.trim();if(!n)throw Error('Введите ник');return api.invoke('auth:off',n)});
+ cfg.mode=u.mode;if(u.mode=='offline'){cfg.nick=u.name;cfg.nicks=[u.name,...(cfg.nicks||[]).filter(x=>x!=u.name)].slice(0,5)}save();
+ if(!quiet)await lgSuccess(u.name);hideLg();appIn()}catch(e){lgErr(ce(e))}}
+const ms=()=>login(()=>api.invoke('auth:ms')),offl=()=>login(()=>{const n=$('#nick').value.trim();if(!n)throw Error('Введи ник');return api.invoke('auth:off',n)});
 const bRow=(b,i)=>`<div class="row">${bIcon(b.loader)}<div class="t"><b>${E(b.name)}</b><br><small>Minecraft ${E(b.mc)} • ${LN[b.loader]||E(b.loader)}</small></div><button class="ib p ${BUSYP[b.name]?'ld':''}" data-pl="${E(b.name)}" title="Играть" onclick="play(${i})">${ic('play')}</button><button class="ib" onclick="menu(event,${i})">${ic('more')}</button></div>`;
 async function play(i){const b=cfg.builds[i];if(!b||BUSYP[b.name])return;cfg.last=b.name;save();setPlay(b.name,true);setTimeout(()=>setPlay(b.name,false),180000);glShow(b.name);
  try{await api.invoke('launch',b)}catch(e){setPlay(b.name,false);glHide();er(ce(e))}}
@@ -223,20 +295,8 @@ home(){const b=cfg.builds.map((x,i)=>[x,i]).slice(-3).reverse(),lb=cfg.builds.fi
  <div class="grid"><div class="card"><h3>${ic('clock',26)}Последние сборки</h3>${b.map(([x,i])=>bRow(x,i)).join('')||'<small>Пока пусто — создай сборку</small>'}</div>
  <div class="card"><h3>${ic('mods',26)}Последние скачанные моды</h3>${cfg.recent.slice(-3).reverse().map(m=>`<div class="row">${m.icon?`<img src="${E(m.icon)}">`:''}<div class="t"><b>${E(m.title)}</b><br><small>Версия: ${E(m.ver||m.file)}</small></div></div>`).join('')||'<small>Пока пусто</small>'}</div></div>`},
 builds(){$('#pg').innerHTML=`<h1 class="h2">Мои сборки</h1><div class="card">${cfg.builds.map((x,i)=>bRow(x,i)).join('')||'Нет сборок. Создай свою или скачай готовую в «Каталоге».'}</div>`},
-new(){const mc=NW.v||vers[0];
- $('#pg').innerHTML=`<h1 class="h2">Создать сборку</h1><div class="grid"><div class="card f"><input id="n" placeholder="Название (необязательно)" value="${E(NW.n)}" oninput="NW.n=this.value">
- <select onchange="NW.v=this.value">${vers.map(v=>`<option ${v==mc?'selected':''}>${v}</option>`).join('')}</select>
- ${vok?'':`<small>Не удалось обновить список версий — показан сохранённый.</small>`}
- <div class="lts">${['vanilla','fabric','forge','neoforge'].map(l=>`<div class="lt ${NW.l==l?'on':''}" onclick="NW.l='${l}';go('new')">${logo(l,40)}<b>${LN[l]}</b></div>`).join('')}</div>
- ${NW.l!='vanilla'?`<label class="chk"><input type="checkbox" ${NW.perf?'checked':''} onchange="NW.perf=this.checked"> Поставить моды ускорения под моё железо</label>`:''}
- <button class="p" onclick="act(this,mk)">Создать</button></div>
- <div class="card f"><h3>${ic('bolt',26)}Быстрый старт</h3><div class="tip">Одна кнопка: последняя версия Minecraft + Fabric + моды ускорения (Sodium, Lithium и др.), подобранные под твой ПК. Java и всё нужное лаунчер скачает сам.</div><button class="p" onclick="act(this,quick)">Создать авто-сборку</button>
- <div class="tip">Хочешь готовую сборку с модами? Загляни в «Каталог» → «Сборки».</div></div></div>`},
-mods(){if(sel>=cfg.builds.length)sel=0;const S=CAT.src,o=cfg.builds.filter(b=>b.loader!='vanilla').length?cfg.builds.map((b,i)=>b.loader=='vanilla'?'':`<option value="${i}" ${i==sel?'selected':''}>${E(b.name)} (${b.mc} ${LN[b.loader]})</option>`).join(''):'';
- const tab=(k,n)=>`<button class="${S==k?'on':''}" onclick="CAT.src='${k}';HITS=[];go('mods')">${n}</button>`;
- $('#pg').innerHTML=`<h1 class="h2">Каталог</h1><div class="tabs">${tab('mr','Моды · Modrinth')}${tab('cf','Моды · CurseForge')}${tab('pk','Сборки · Modrinth')}</div>
- <div class="card">${S!='pk'&&!o?'Сначала создай сборку Fabric / Forge / NeoForge':`<div style="display:flex;gap:10px">${S!='pk'?`<select onchange="sel=+this.value;sm()">${o}</select>`:''}<input id="q" placeholder="${S=='pk'?'Поиск сборки…':'Поиск мода…'}" style="flex:1" onkeydown="if(event.key=='Enter')sm()"><button class="p" onclick="sm()">${ic('search',18)}Найти</button></div><div id="res" style="margin-top:14px"></div>`}</div>`;
- if(S=='pk'||o){if(S!='pk'&&cfg.builds[sel]&&cfg.builds[sel].loader=='vanilla')sel=cfg.builds.findIndex(b=>b.loader!='vanilla');sm()}},
+new(){nwPage()},
+mods(){catPage()},
 skins(){skinsPage()},
 profile(){profilePage()},
 async set(){const jm=cfg.javaMode||'auto';
@@ -248,8 +308,21 @@ async set(){const jm=cfg.javaMode||'auto';
  ${cfg.ramAuto!==false?'':`<b>Память: <span id="rv">${cfg.ram}</span> МБ</b><input type="range" min="1024" max="16384" step="512" value="${cfg.ram}" oninput="cfg.ram=+this.value;rv.textContent=this.value;save()">`}
  <label class="chk"><input type="checkbox" ${cfg.gpuAuto!==false?'checked':''} onchange="cfg.gpuAuto=this.checked;save()"> Ноутбук: запускать игру на мощной видеокарте</label></div>
  <div class="card f"><h3>${ic('mods')}CurseForge</h3><div class="tip">CurseForge работает сразу — ключ уже встроен. Если хочешь использовать свой (необязательно): console.curseforge.com → API Keys.</div><input type="password" placeholder="Свой API-ключ (необязательно)" value="${E(cfg.cfKey||'')}" onchange="cfg.cfKey=this.value.trim();save();toast('Ключ сохранён')"></div>
- <div class="card f"><h3>Тема и цвет</h3><div class="th">${[['night','#a78bfa'],['pink','#ff4fa3'],['green','#4ade80'],['ice','#7dd3fc']].map(([t,c])=>`<i style="background:${c}" onclick="theme('${t}')"></i>`).join('')}</div><button class="palb" onclick="palette(event)">🎨 Свой цвет (палитра)</button></div></div></div>`;
+ <div class="card f"><h3>Тема и цвет</h3><div class="th">${[['night','#a78bfa'],['pink','#ff4fa3'],['green','#4ade80'],['ice','#7dd3fc']].map(([t,c])=>`<i style="background:${c}" onclick="theme('${t}')"></i>`).join('')}</div><button class="palb" onclick="palette(event)">🎨 Свой цвет (палитра)</button><label class="chk"><input type="checkbox" ${cfg.snow!==false?'checked':''} onchange="snowSet(this.checked)"> Снег на фоне</label></div></div></div>`;
  api.invoke('ver').then(v=>$('#vv').textContent=v);hwFill()}};
+
+
+/* ----- снег ----- */
+function Snow(cv,n){let x=null,W=0,H=0,fl=[],raf=0,on=false,d=1;
+ const rs=()=>{d=Math.min(2,window.devicePixelRatio||1);W=cv.width=Math.floor(innerWidth*d);H=cv.height=Math.floor(innerHeight*d)};
+ const mkf=t=>({x:Math.random()*W,y:t?-20:Math.random()*H,r:(Math.random()*2.4+.7)*d,v:(Math.random()*.8+.35)*d,w:Math.random()*6.28,s:(Math.random()*.5+.15)*d,a:Math.random()*.5+.35});
+ const tick=()=>{if(!on)return;if(document.hidden){raf=requestAnimationFrame(tick);return}x.clearRect(0,0,W,H);
+  for(const f of fl){f.y+=f.v;f.w+=.012;f.x+=Math.sin(f.w)*f.s+.15*d;if(f.y>H+10||f.x>W+10){const o=mkf(true);f.y=o.y;f.x=Math.random()*W;f.r=o.r;f.v=o.v;f.a=o.a}x.beginPath();x.fillStyle='rgba(255,255,255,'+f.a+')';x.arc(f.x,f.y,f.r,0,6.283);x.fill()}raf=requestAnimationFrame(tick)};
+ return {start(){if(on)return;try{x=cv.getContext('2d');rs();fl=Array.from({length:n},()=>mkf(false));on=true;cv.style.display='block';tick()}catch{}},
+  stop(){on=false;try{cancelAnimationFrame(raf);x&&x.clearRect(0,0,W,H)}catch{}cv.style.display='none'},resize(){if(on)rs()}}}
+let SN=null,SNL=null;
+function snowSet(v){cfg.snow=v;save();if(v){SN&&SN.start()}else{SN&&SN.stop()}}
+window.addEventListener&&window.addEventListener('resize',()=>{SN&&SN.resize();SNL&&SNL.resize()});
 
 /* ----- цвет оформления ----- */
 const h2hsl=h=>{const n=parseInt(h.slice(1),16),r=(n>>16&255)/255,g=(n>>8&255)/255,b=(n&255)/255,mx=Math.max(r,g,b),mn=Math.min(r,g,b),d=mx-mn;let H=0;if(d){H=mx==r?((g-b)/d)%6:mx==g?(b-r)/d+2:(r-g)/d+4;H*=60;if(H<0)H+=360}const L=(mx+mn)/2,S=d?d/(1-Math.abs(2*L-1)):0;return [H,S*100,L*100]};
@@ -276,7 +349,7 @@ api.on('upd:state',st2=>{const o=$('#uo');
  else if(st2.stage=='error'){UO.on=false;o.classList.remove('on');setTimeout(()=>o.style.display='none',500)}});
 /* ----- профиль ----- */
 async function headURL(sz){if(who.mode=='offline'&&cfg.skinFile){try{const d=await api.invoke('skin:get');if(d)return await new Promise(res=>{const im=new Image();im.onload=()=>{const c=document.createElement('canvas');c.width=c.height=8;const x=c.getContext('2d');x.imageSmoothingEnabled=false;x.drawImage(im,8,8,8,8,0,0,8,8);x.drawImage(im,40,8,8,8,0,0,8,8);res(c.toDataURL())};im.onerror=()=>res(null);im.src=d})}catch{}}return 'https://mc-heads.net/avatar/'+encodeURIComponent(who.name||'Steve')+'/'+(sz||128)}
-async function logout(){await api.invoke('auth:out');cfg.mode='';cfg.nick='';save();logged=false;who={name:'',mode:''};$('#un').textContent='—';$('#av').innerHTML=ic('user',40);$('#off').style.display='none';showLogin()}
+async function logout(){await api.invoke('auth:out');cfg.mode='';cfg.nick='';save();logged=false;who={name:'',mode:''};$('#un').textContent='—';$('#av').innerHTML=ic('user',40);document.body.classList.add('pre');showLogin()}
 async function profilePage(){const S=await api.invoke('stats:get'),T=S.total||0,hs=Math.floor(T/3600),mi=Math.floor((T%3600)/60);
  const bl=Object.entries(S.builds||{}).sort((a,b)=>b[1].sec-a[1].sec),fav=bl[0],since=new Date(S.first||Date.now()).toLocaleDateString('ru-RU',{day:'numeric',month:'long',year:'numeric'});
  const Hh=T/3600,RK=[[0,'Новичок'],[2,'Игрок'],[10,'Опытный'],[50,'Мастер'],[150,'Легенда']];let ri=0;RK.forEach((r,i)=>{if(Hh>=r[0])ri=i});const nx=RK[ri+1],pct=nx?Math.min(100,(Hh-RK[ri][0])/(nx[0]-RK[ri][0])*100):100;
@@ -419,30 +492,104 @@ async function upd(){try{await api.invoke('upd:run')}catch(e){er('Ошибка �
 function theme(t){document.body.dataset.theme=cfg.theme=t;clearAccent()}
 async function pj(){const p=await api.invoke('java:pick');if(p){cfg.java=p;save();go('set')}}
 /* ----- сборки, каталог ----- */
-async function mk(){const mc=NW.v||vers[0];if(!mc)throw Error('Выбери версию');const re=/[^\w\- а-яА-ЯёЁ]/g;
+/* ----- мастер создания сборки ----- */
+const LDESC={vanilla:'Чистая игра без модов',fabric:'Лёгкие и быстрые моды',forge:'Классические моды и сборки',neoforge:'Новое поколение Forge (1.20.2+)'},POPV=['1.21.1','1.20.1','1.19.4','1.18.2','1.16.5','1.12.2','1.8.9'],VHINT={'1.21.1':'свежая','1.20.1':'самая модовая','1.19.4':'стабильная','1.18.2':'классика','1.16.5':'много модов','1.12.2':'ретро-моды','1.8.9':'PvP'};
+let LVS={};
+async function nwVersions(l){if(LVS[l])return LVS[l];let sup=null;try{if(l!='vanilla')sup=await api.invoke('loader:versions',l)}catch{}
+ const set=sup&&sup.length?new Set(sup):null;let list=set?vers.filter(v=>set.has(v)):vers.slice();if(!list.length)list=vers.slice();LVS[l]=list;return list}
+function nwPage(){$('#pg').innerHTML=`<h1 class="h2">Создать сборку</h1><div class="wz"><div class="stp" id="stp"></div><div class="card wzc"><div class="wzb" id="wzb"></div></div>
+ <div class="wzf"><button id="wzp" onclick="nwBack()">← Назад</button><span class="sp"></span><button class="p big" id="wzn" onclick="nwNext()">Далее →</button></div>
+ <div class="card qk">${ic('bolt',30)}<div><b>Не хочется выбирать?</b><div class="tip">Быстрый старт: последняя версия + Fabric + моды ускорения под твой ПК.</div></div><button class="p" onclick="act(this,quick)">Быстрый старт</button></div></div>`;nwDraw(0)}
+function nwStp(){const S=['Загрузчик','Версия','Готово'],e=$('#stp');if(e)e.innerHTML='<div class="stl"><i style="width:'+(NW.step-1)/2*100+'%"></i></div>'+S.map((n,i)=>`<div class="sti ${NW.step==i+1?'on':NW.step>i+1?'done':''}" onclick="nwGo(${i+1})"><b>${NW.step>i+1?'✓':i+1}</b><span>${n}</span></div>`).join('')}
+async function nwDraw(dir){const b=$('#wzb');if(!b)return;const my=++NW.tk;nwStp();$('#wzp').style.visibility=NW.step>1?'visible':'hidden';$('#wzn').innerHTML=NW.step==3?ic('check',20)+'Создать сборку':'Далее →';
+ if(dir){b.style.opacity=0;await sleep(130);if(my!==NW.tk)return}
+ if(NW.step==1)nw1(b);else if(NW.step==2){await nw2(b);if(my!==NW.tk)return}else nw3(b);
+ b.style.setProperty('--d',dir||1);b.style.opacity=1;b.classList.remove('in');void b.offsetWidth;b.classList.add('in')}
+function nw1(b){b.innerHTML=`<h3>${ic('builds')}С чем будем играть?</h3><div class="lts2">${['fabric','forge','neoforge','vanilla'].map(l=>`<div class="lt2 ${NW.l==l?'on':''}" data-l="${l}" onclick="nwPick('${l}')">${l=='fabric'?'<span class="rec">Рекомендуем</span>':''}${logo(l,54)}<div><b>${LN[l]}</b><small>${LDESC[l]}</small></div></div>`).join('')}</div>`}
+async function nw2(b){b.innerHTML='<div class="sk" style="height:96px"></div><div class="vch">'+Array(6).fill('<div class="sk" style="width:100px;height:42px;border-radius:30px;margin:0"></div>').join('')+'</div>';
+ const list=await nwVersions(NW.l);if(NW.step!=2)return;if(!list.includes(NW.v))NW.v=list[0];
+ const pop=POPV.filter(v=>list.includes(v)&&v!=list[0]);
+ b.innerHTML=`<h3>${ic('mods')}Выбери версию Minecraft <small class="tip">· ${LN[NW.l]}</small></h3>
+ <div class="vlat ${NW.v==list[0]?'on':''}" onclick="nwVer('${list[0]}')">${logo(NW.l,44)}<div style="flex:1"><small class="tip">Последняя версия</small><b>${E(list[0])}</b></div><span class="rec" style="position:static">Свежая</span></div>
+ ${pop.length?`<div class="tip">Популярные</div><div class="vch">${pop.map((v,i)=>`<div class="vc ${NW.v==v?'on':''}" style="animation-delay:${i*.04}s" onclick="nwVer('${v}')">${v}${VHINT[v]?`<small>${VHINT[v]}</small>`:''}</div>`).join('')}</div>`:''}
+ <div class="tip" style="margin-bottom:6px">Все версии</div><select style="width:100%" onchange="nwVer(this.value)">${list.map(v=>`<option ${v==NW.v?'selected':''}>${v}</option>`).join('')}</select>`}
+function nw3(b){const mod=NW.l!='vanilla';
+ b.innerHTML=`<div class="sumc"><div class="bi">${logo(NW.l,40)}</div><div style="flex:1"><b style="font-size:24px">${LN[NW.l]} ${E(NW.v)}</b><div class="tip">${LDESC[NW.l]}</div></div></div>
+ <div class="fl"><input id="nwn" placeholder=" " maxlength="32" value="${E(NW.n)}" oninput="NW.n=this.value" onkeydown="if(event.key=='Enter')nwNext()"><label>Название (необязательно)</label></div><div class="tip">Если оставить пустым — «${LN[NW.l]} ${E(NW.v)}»</div>
+ ${mod?`<label class="chk" style="margin-top:16px"><input type="checkbox" ${NW.perf?'checked':''} onchange="NW.perf=this.checked"> Поставить моды ускорения под моё железо <span class="tip">(Sodium, Lithium и др.)</span></label>`:''}
+ <div class="tip" style="margin-top:14px">Java, игра и загрузчик скачаются сами при первом запуске.</div>`}
+function nwPick(l){NW.l=l;NW.v='';document.querySelectorAll('.lt2').forEach(e=>e.classList.toggle('on',e.dataset.l==l));setTimeout(()=>{if(NW.step==1&&NW.l==l)nwNext()},340)}
+function nwVer(v){NW.v=v;document.querySelectorAll('.vc,.vlat').forEach(e=>e.classList.remove('on'));setTimeout(()=>{if(NW.step==2&&NW.v==v)nwNext()},340)}
+function nwNext(){if(NW.step==1){if(!NW.l)return;NW.step=2;nwDraw(1)}else if(NW.step==2){if(!NW.v)return;NW.step=3;nwDraw(1)}else act($('#wzn'),mk)}
+function nwBack(){if(NW.step>1){NW.step--;nwDraw(-1)}}
+function nwGo(i){if(i<NW.step){NW.step=i;nwDraw(-1)}}
+/* окно установки */
+const INS={on:false,b:null};
+function insRows(c){const r=INS.steps.map((t,i)=>`<div class="isr ${i<c?'dn':i==c?'act':''}"><span class="isi"></span><span>${t}</span></div>`).join('');$('#insl').innerHTML=r}
+function insStep(i){INS.cur=i;insRows(i)}
+function insShow(name,steps){INS.on=true;INS.steps=steps;const o=$('#ins');o.querySelector('.glc').classList.remove('done');$('#inst').textContent='Создаю «'+name+'»';$('#inss').textContent='';$('#insp').style.width='6%';$('#insb').style.display='none';$('#insr').classList.add('ind');$('#insf').style.strokeDashoffset=160;insStep(0);o.style.display='flex';requestAnimationFrame(()=>o.classList.add('on'))}
+function insFinish(b,note){INS.b=b;insStep(INS.steps.length);const o=$('#ins');o.querySelector('.glc').classList.add('done');$('#inst').textContent='Готово!';$('#inss').textContent=note||'Сборка создана';$('#insr').classList.remove('ind');$('#insf').style.strokeDashoffset=0;$('#insp').style.width='100%';$('#insb').style.display='flex';
+ const c=o.querySelector('.glc');for(let i=0;i<26;i++){const e=document.createElement('i');e.className='cf';const a=Math.random()*6.283,r=90+Math.random()*130;e.style.cssText='--c:'+['#a78bfa','#ff4fa3','#4ade80','#7dd3fc','#fbbf24'][i%5]+';--x:'+Math.round(Math.cos(a)*r)+'px;--y:'+Math.round(Math.sin(a)*r-40)+'px;--r:'+Math.round(Math.random()*540)+'deg';c.appendChild(e);setTimeout(()=>e.remove&&e.remove(),1600)}}
+function insClose(toBuilds){INS.on=false;const o=$('#ins');o.classList.remove('on');setTimeout(()=>{if(!INS.on)o.style.display='none'},350);if(toBuilds)go('builds')}
+function insPlay(){const i=cfg.builds.indexOf(INS.b);insClose(false);go('builds');if(i>=0)play(i)}
+async function mk(){const list=await nwVersions(NW.l),mc=NW.v||list[0];if(!mc)throw Error('Выбери версию');const re=/[^\w\- а-яА-ЯёЁ]/g;
  const base=(NW.n||'').trim().replace(re,'').trim()||`${LN[NW.l]} ${mc}`;let n=base,i=2;while(cfg.builds.some(b=>b.name==n))n=base+' '+i++;
- const b={name:n,mc,loader:NW.l};cfg.builds.push(b);save();NW.n='';
- if(NW.l!='vanilla'&&NW.perf){try{const r=await api.invoke('perf:install',b,HW?HW.tier:1);ok(`Сборка создана, моды ускорения: ${r.ok.length}`)}catch(e){er(ce(e))}}else ok('Сборка «'+n+'» создана');go('builds')}
-async function quick(){const mc=vers[0],b={name:'Fabric '+mc,loader:'fabric',mc};let n=b.name,i=2;while(cfg.builds.some(x=>x.name==n))n=b.name+' '+i++;b.name=n;cfg.builds.push(b);save();
- try{const r=await api.invoke('perf:install',b,HW?HW.tier:1);ok(`Авто-сборка «${n}» готова, моды ускорения: ${r.ok.length}`)}catch(e){er(ce(e))}go('builds')}
-async function sm(){const S=CAT.src,b=cfg.builds[sel];if(S!='pk'&&!b)return;$('#res').innerHTML=skel(4);
- try{const q=$('#q').value;HITS=S=='pk'?await api.invoke('pack:search',q):S=='cf'?await api.invoke('cf:search',q,b):await api.invoke('mod:search',q,b);
-  $('#res').innerHTML=HITS.map((m,i)=>`<div class="row">${m.icon_url?`<img src="${E(m.icon_url)}">`:''}<div class="t"><b>${E(m.title)}</b> <small>↓ ${fmt(m.downloads)}</small><br><small>${E(m.description)}</small></div><button class="ib ${S=='pk'?'p':''}" title="${S=='pk'?'Установить сборку':'Скачать'}" onclick="act(this,()=>${S=='pk'?'ip':'im'}(${i}))">${ic('download')}</button></div>`).join('')||'Ничего не найдено'}
- catch(e){const nk=S=='cf'&&/ключ/.test(ce(e));$('#res').innerHTML=nk?`<div class="f"><div>Для CurseForge нужен бесплатный API-ключ (console.curseforge.com → API Keys). Вставь его:</div><div style="display:flex;gap:8px"><input id="ck" type="password" placeholder="API-ключ" style="flex:1"><button class="p" onclick="cfg.cfKey=$('#ck').value.trim();save();sm()">Сохранить</button></div></div>`:'Ошибка: '+E(ce(e))}}
-async function im(i){const m=HITS[i],f=await api.invoke(CAT.src=='cf'?'cf:install':'mod:install',m.project_id,cfg.builds[sel]);cfg.recent.push({title:m.title,icon:m.icon_url,ver:f.ver,file:f.file});save();ok('Установлен: '+f.file+(f.deps&&f.deps.length?' (+ зависимости: '+f.deps.join(', ')+')':''))}
-async function ip(i){const m=HITS[i];if(!confirm('Установить сборку «'+m.title+'»? Скачается много файлов, это может занять несколько минут.'))return;const b=await api.invoke('pack:install',m.project_id,m.title);cfg.builds.push(b);save();ok('Сборка «'+b.name+'» установлена — жми «Играть»');go('builds')}
-async function loadV(){const r=await api.invoke('mc:versions');vers=r.list;vok=r.ok}
+ const b={name:n,mc,loader:NW.l};cfg.builds.push(b);save();NW.n='';NW.step=1;
+ const perf=NW.l!='vanilla'&&NW.perf;insShow(n,perf?['Создаю сборку','Ставлю моды ускорения','Готово']:['Создаю сборку','Готово']);await sleep(700);
+ let note='Java, игра и загрузчик скачаются при первом запуске';
+ if(perf){insStep(1);try{const r=await api.invoke('perf:install',b,HW?HW.tier:1);note='Установлено модов ускорения: '+r.ok.length}catch(e){note='Моды ускорения не поставились: '+ce(e)}}
+ insFinish(b,note)}
+async function quick(){const list=await nwVersions('fabric'),mc=list[0],b={name:'Fabric '+mc,loader:'fabric',mc};let n=b.name,i=2;while(cfg.builds.some(x=>x.name==n))n=b.name+' '+i++;b.name=n;cfg.builds.push(b);save();
+ insShow(n,['Создаю сборку','Ставлю моды ускорения','Готово']);await sleep(700);insStep(1);let note;try{const r=await api.invoke('perf:install',b,HW?HW.tier:1);note='Установлено модов ускорения: '+r.ok.length}catch(e){note='Моды ускорения не поставились: '+ce(e)}insFinish(b,note)}
+/* ----- каталог ----- */
+const CATRU={adventure:'Приключения',cursed:'Странное',decoration:'Декор',economy:'Экономика',equipment:'Снаряжение',food:'Еда','game-mechanics':'Механики',library:'Библиотеки',magic:'Магия',management:'Управление',minigame:'Миниигры',mobs:'Мобы',optimization:'Оптимизация',social:'Общение',storage:'Хранение',technology:'Технологии',transportation:'Транспорт',utility:'Утилиты',worldgen:'Генерация мира',challenging:'Сложные',combat:'Бои','kitchen-sink':'Всё и сразу',lightweight:'Лёгкие',multiplayer:'Мультиплеер',quests:'Квесты'};
+const SORTS=[['auto','Лучшие'],['downloads','По скачиваниям'],['follows','По лайкам'],['updated','Обновлённые'],['newest','Новые']];
+const FAV={mr:'https://modrinth.com/favicon.ico',cf:'https://www.curseforge.com/favicon.ico',pk:'https://modrinth.com/favicon.ico',ls:'https://littleskin.cn/favicon.ico'};
+const fav=k=>`<img class="fav" src="${FAV[k]}" onerror="this.style.display='none'">`;
+let CATI={mod:[],modpack:[]},DONE=new Set(),QCT=0,CQ=0;
+function catPage(){const S=CAT.src,nb=cfg.builds.map((b,i)=>[b,i]).filter(([b])=>b.loader!='vanilla');
+ const tab=(k,n)=>`<button class="${S==k?'on':''}" onclick="catSrc('${k}')">${fav(k)}${n}</button>`,head=`<h1 class="h2">Каталог</h1><div class="tabs">${tab('mr','Моды · Modrinth')}${tab('cf','Моды · CurseForge')}${tab('pk','Сборки · Modrinth')}</div>`;
+ if(S!='pk'&&!nb.length){$('#pg').innerHTML=head+`<div class="card" style="text-align:center;padding:40px"><p>Чтобы ставить моды, нужна сборка с Fabric, Forge или NeoForge.</p><button class="p big" onclick="go('new')">${ic('plus',20)}Создать сборку</button></div>`;return}
+ if(S!='pk'&&(!cfg.builds[sel]||cfg.builds[sel].loader=='vanilla'))sel=nb[0][1];
+ $('#pg').innerHTML=head+`<div class="card cat"><div class="srow">${S!='pk'?`<div class="bsel">${logo(cfg.builds[sel].loader,22)}<select onchange="sel=+this.value;catLoad(true)">${nb.map(([b,i])=>`<option value="${i}" ${i==sel?'selected':''}>${E(b.name)} · ${b.mc}</option>`).join('')}</select></div>`:''}
+ <div class="sbox">${ic('search',18)}<input id="q" placeholder="${S=='pk'?'Найти сборку…':'Найти мод…'}" value="${E(CAT.q)}" oninput="catQ(this.value)" onkeydown="if(event.key=='Enter')catLoad(true)"><i class="clr" onclick="catClr()">✕</i></div>
+ <select class="srt" onchange="CAT.sort=this.value;catLoad(true)">${SORTS.map(([k,n])=>`<option value="${k}" ${CAT.sort==k?'selected':''}>${n}</option>`).join('')}</select></div>
+ <div class="fchips" id="fch"></div><div class="rmeta" id="rmeta"></div><div id="res"></div><div style="text-align:center;margin-top:10px"><button id="more" style="display:none" onclick="act(this,catMore)">Показать ещё</button></div></div>`;
+ catChips();catLoad(true);if(!CATI.mod.length)api.invoke('tag:cats').then(o=>{CATI=o;if(page=='mods')catChips()}).catch(()=>{})}
+function catSrc(k){CAT.src=k;CAT.cats=[];CAT.q='';CAT.hits=[];go('mods')}
+function catQ(v){CAT.q=v;clearTimeout(QCT);QCT=setTimeout(()=>catLoad(true),420)}
+function catClr(){CAT.q='';const q=$('#q');if(q)q.value='';catLoad(true)}
+function catChips(){const c=$('#fch');if(!c)return;if(CAT.src=='cf'){c.innerHTML='<span class="tip">Фильтры по категориям доступны на Modrinth. Здесь — поиск и сортировка.</span>';return}
+ const L=CATI[CAT.src=='pk'?'modpack':'mod']||[];c.innerHTML=L.map(x=>`<button class="fc ${CAT.cats.includes(x.name)?'on':''}" onclick="catTog('${x.name}')">${x.icon?`<span class="ci">${x.icon}</span>`:''}${CATRU[x.name]||x.name}</button>`).join('')+(CAT.cats.length?`<button class="fc" onclick="CAT.cats=[];catChips();catLoad(true)">✕ Сбросить (${CAT.cats.length})</button>`:'')}
+function catTog(n){const i=CAT.cats.indexOf(n);if(i>=0)CAT.cats.splice(i,1);else CAT.cats.push(n);catChips();catLoad(true)}
+async function catLoad(reset){const my=++CQ,S=CAT.src,b=cfg.builds[sel];if(S!='pk'&&!b)return;
+ if(reset){CAT.offset=0;CAT.hits=[];const r=$('#res');if(r)r.innerHTML=skel(5);const m=$('#more');if(m)m.style.display='none';const mt=$('#rmeta');if(mt)mt.textContent=''}
+ const o={sort:CAT.sort,cats:CAT.cats,offset:CAT.offset};
+ try{const r=S=='pk'?await api.invoke('pack:search',CAT.q,o):S=='cf'?await api.invoke('cf:search',CAT.q,b,o):await api.invoke('mod:search',CAT.q,b,o);if(my!==CQ||page!='mods')return;CAT.hits=CAT.hits.concat(r.hits);CAT.total=r.total;catRender()}
+ catch(e){if(my!==CQ||!$('#res'))return;const nk=S=='cf'&&/ключ/.test(ce(e));$('#res').innerHTML=nk?`<div class="f"><div>Для CurseForge нужен API-ключ (console.curseforge.com → API Keys). Вставь его:</div><div style="display:flex;gap:8px"><input id="ck" type="password" placeholder="API-ключ" style="flex:1"><button class="p" onclick="cfg.cfKey=$('#ck').value.trim();save();catLoad(true)">Сохранить</button></div></div>`:'<div class="tip" style="padding:14px">Ошибка: '+E(ce(e))+'</div>'}}
+const catDone=(m)=>CAT.src+':'+(CAT.src=='pk'?'':cfg.builds[sel].name)+':'+m.project_id;
+function catRender(){const S=CAT.src,r=$('#res');if(!r)return;HITS=CAT.hits;
+ r.innerHTML=CAT.hits.map((m,i)=>{const dn=DONE.has(catDone(m)),ls=['fabric','forge','neoforge','quilt'].filter(x=>(m.categories||[]).includes(x));
+  return `<div class="mrow" style="animation-delay:${Math.min(i%20,10)*.03}s"><div class="mic">${m.icon_url?`<img src="${E(m.icon_url)}" loading="lazy" onerror="this.remove()">`:''}<span>${E((m.title||'?')[0])}</span></div>
+  <div class="t"><div class="mt"><b>${E(m.title)}</b>${m.author?`<small> от ${E(m.author)}</small>`:''}</div><div class="md2">${E(m.description)}</div>
+  <div class="mtg">${(m.categories||[]).filter(c=>CATRU[c]).slice(0,3).map(c=>`<span class="tg">${CATRU[c]}</span>`).join('')}${ls.map(l=>`<span class="tl" title="${LN[l]}">${logo(l,16)}</span>`).join('')}<span class="st2">⬇ ${fmt(m.downloads)}</span>${m.follows?`<span class="st2">♥ ${fmt(m.follows)}</span>`:''}</div></div>
+  <button class="ib ${S=='pk'?'p':''} ${dn?'dn':''}" title="${S=='pk'?'Установить сборку':'Скачать'}" onclick="act(this,()=>${S=='pk'?'ip':'im'}(${i},this))">${ic(dn?'check':'download')}</button></div>`}).join('')||'<div class="tip" style="padding:20px;text-align:center">Ничего не найдено — попробуй другие слова или сбрось фильтры</div>';
+ const mt=$('#rmeta');if(mt)mt.textContent=CAT.total?'Найдено: '+CAT.total.toLocaleString('ru-RU'):'';const mb=$('#more');if(mb)mb.style.display=CAT.hits.length<CAT.total?'inline-flex':'none'}
+async function catMore(){CAT.offset=CAT.hits.length;await catLoad(false)}
+async function im(i,btn){const m=CAT.hits[i],b=cfg.builds[sel],f=await api.invoke(CAT.src=='cf'?'cf:install':'mod:install',m.project_id,b);cfg.recent.push({title:m.title,icon:m.icon_url,ver:f.ver,file:f.file});save();DONE.add(catDone(m));if(btn){btn.classList.add('dn');btn.innerHTML=ic('check')}ok('Установлен: '+f.file+(f.deps&&f.deps.length?' (+ зависимости: '+f.deps.join(', ')+')':''))}
+async function ip(i,btn){const m=CAT.hits[i];if(!confirm('Установить сборку «'+m.title+'»? Скачается много файлов, это может занять несколько минут.'))return;const b=await api.invoke('pack:install',m.project_id,m.title);cfg.builds.push(b);save();DONE.add(catDone(m));ok('Сборка «'+b.name+'» установлена — жми «Играть»');go('builds')}
+async function loadV(){const r=await api.invoke('mc:versions');vers=r.list;vok=r.ok;LVS={}}
 const spStep=(t,p)=>{const x=$('#sps');if(x)x.textContent=t;const b=$('#spi');if(b)b.style.width=p+'%'},sleep=ms=>new Promise(r=>setTimeout(r,ms));
-(async()=>{const t0=Date.now();spStep('Читаю настройки…',14);
+(async()=>{const t0=Date.now();spStep('Читаю настройки…',14);initLogin();
  cfg=await api.invoke('cfg:get');cfg.builds=cfg.builds.filter(b=>b.mc);cfg.skins=cfg.skins||[];if((cfg.cfgv||0)<3){if((cfg.cfgv||0)<2)cfg.javaMode='auto';cfg.ramAuto=true;cfg.cfgv=3;save()}document.body.dataset.theme=cfg.theme;if(cfg.accent)setAccent(cfg.accent);
  spStep('Загружаю версии Minecraft…',42);const f=await api.invoke('mc:versions',true);vers=f.list;vok=f.ok;
  spStep('Готовлю интерфейс…',68);
  api.invoke('ver').then(v=>$('#vb').textContent='Beta '+v);$('#nick').value=cfg.nick||'';buildNav();go('home');api.invoke('upd:done').then(d=>d&&toast('Лаунчер обновлён до версии '+d.to+' ✔'));
  for(let i=0;i<16;i++){const p=document.createElement('i');p.className='pt';p.style.cssText='--x:'+Math.round(Math.random()*95)+'%;--d:'+(9+Math.random()*9).toFixed(1)+'s;--l:-'+(Math.random()*12).toFixed(1)+'s';$('main').appendChild(p)}
  for(let i=0;i<20;i++){const p=document.createElement('i');p.className='spk';p.style.cssText='--x:'+Math.round(Math.random()*100)+'%;--d:'+(6+Math.random()*7).toFixed(1)+'s;--l:-'+(Math.random()*9).toFixed(1)+'s';$('#uo').appendChild(p)}
- if(cfg.mode=='offline'&&cfg.nick)login(()=>api.invoke('auth:off',cfg.nick));
+ if(cfg.mode=='offline'&&cfg.nick)login(()=>api.invoke('auth:off',cfg.nick),true);try{SN=Snow($('#snow'),110);SNL=Snow($('#lgsnow'),90);if(cfg.snow!==false){SN.start();SNL.start()}}catch{}
  loadV().then(()=>{if(page=='new')go('new')});api.invoke('hw').then(h=>HW=h);
  api.invoke('loaders').then(o=>{LI=o;document.querySelectorAll('[data-lg]').forEach(e=>e.outerHTML=logo(e.dataset.lg))});
  spStep('Почти готово…',92);const left=1100-(Date.now()-t0);if(left>0)await sleep(left);spStep('Готово!',100);await sleep(250);
- const sp=$('#splash');if(sp){sp.classList.add('out');setTimeout(()=>sp.remove&&sp.remove(),700)}})();
+ const sp=$('#splash');SPL.gone=true;const lg=$('#lg');if(lg&&!lg.classList.contains('hide'))lg.classList.add('lgin');if(logged)appIn();if(sp){sp.classList.add('out');setTimeout(()=>sp.remove&&sp.remove(),700)}})();
 </script></body></html>

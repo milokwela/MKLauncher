@@ -125,17 +125,18 @@ ipcMain.handle('loader:versions',async(_,loader)=>{
   return c[loader]?c[loader].list:null});
 
 /* ---------- моды: Modrinth ---------- */
+const KPT={mods:'mod',resourcepacks:'resourcepack',shaders:'shader'},KDIR={mods:'mods',resourcepacks:'resourcepacks',shaders:'shaderpacks'};
 const MRI=(o,q)=>({downloads:'downloads',follows:'follows',newest:'newest',updated:'updated',relevance:'relevance'}[o&&o.sort])||(q?'relevance':'downloads');
 const catFacets=o=>((o&&o.cats)||[]).filter(c=>/^[\w-]+$/.test(c)).map(c=>['categories:'+c]);
 ipcMain.handle('mod:search',async(_,q,b,opt)=>{opt=opt||{};
-  const f=[['project_type:mod'],['versions:'+b.mc],['categories:'+b.loader],...catFacets(opt)];
+  const kind=opt.kind||'mods',f=[['project_type:'+(KPT[kind]||'mod')],['versions:'+b.mc],...(kind==='mods'?[['categories:'+b.loader]]:[]),...catFacets(opt)];
   const r=await J('https://api.modrinth.com/v2/search?limit=20&offset='+(+opt.offset||0)+'&index='+MRI(opt,q)+'&query='+encodeURIComponent(q)+'&facets='+encodeURIComponent(JSON.stringify(f)));
   return {hits:r.hits,total:r.total_hits||r.hits.length}});
 const CTC=path.join(ROOT,'cats.json');
 ipcMain.handle('tag:cats',async()=>{let c=null;try{c=JSON.parse(fs.readFileSync(CTC,'utf8'))}catch{}
-  if(c&&c.t&&Date.now()-c.t<7*864e5&&c.mod&&c.mod.length)return {mod:c.mod,modpack:c.modpack||[]};
+  if(c&&c.t&&Date.now()-c.t<7*864e5&&c.mod&&c.mod.length&&c.shader)return {mod:c.mod,modpack:c.modpack||[],resourcepack:c.resourcepack||[],shader:c.shader||[]};
   try{const a=await J('https://api.modrinth.com/v2/tag/category',10000),safe=x=>/^<svg[\s\S]*<\/svg>\s*$/.test(x||'')&&!/<script|\son\w+\s*=/i.test(x),pick=t=>a.filter(x=>x.project_type===t&&x.header==='categories').map(x=>({name:x.name,icon:safe(x.icon)?x.icon:''}));
-    const o={t:Date.now(),mod:pick('mod'),modpack:pick('modpack')};if(o.mod.length)fs.writeFileSync(CTC,JSON.stringify(o));return {mod:o.mod,modpack:o.modpack}}catch{return {mod:[],modpack:[]}}});
+    const o={t:Date.now(),mod:pick('mod'),modpack:pick('modpack'),resourcepack:pick('resourcepack'),shader:pick('shader')};if(o.mod.length)fs.writeFileSync(CTC,JSON.stringify(o));return {mod:o.mod,modpack:o.modpack,resourcepack:o.resourcepack,shader:o.shader}}catch{return {mod:[],modpack:[],resourcepack:[],shader:[]}}});
 const modGet=async(id,b)=>(await J(`https://api.modrinth.com/v2/project/${id}/version?game_versions=${encodeURIComponent(JSON.stringify([b.mc]))}&loaders=${encodeURIComponent(JSON.stringify([b.loader]))}`))[0];
 async function modPut(id,b,seen,depth){
   if(seen.has(id))return null;seen.add(id);
@@ -158,10 +159,10 @@ function cfKey(){try{const b=Buffer.from(CFB,'base64'),d=crypto.createDecipheriv
 async function CF(p){const c=load(),k=(c.cfKey||'').trim()||cfKey(),px=(c.cfProxy||'').trim().replace(/\/+$/,'');if(!k&&!px)throw new Error('нужен API-ключ CurseForge (бесплатный, console.curseforge.com)');
   const r=await nf((px||'https://api.curseforge.com')+'/v1'+p,20000,px?{Accept:'application/json'}:{'x-api-key':k,Accept:'application/json'});
   if(r.status===403||r.status===401)throw new Error('CurseForge отклонил ключ — проверь его');if(!r.ok)throw new Error('CurseForge ответил '+r.status);return r.json()}
-const CFS={auto:2,relevance:2,follows:2,downloads:6,updated:3,newest:11};
-ipcMain.handle('cf:search',async(_,q,b,opt)=>{opt=opt||{};
-  const d=await CF(`/mods/search?gameId=432&classId=6&pageSize=20&index=${+opt.offset||0}&sortField=${CFS[opt.sort]||2}&sortOrder=desc&gameVersion=${encodeURIComponent(b.mc)}&modLoaderType=${CFL[b.loader]}&searchFilter=${encodeURIComponent(q)}`);
-  return {hits:d.data.map(m=>({project_id:m.id,title:m.name,description:m.summary,icon_url:m.logo&&m.logo.thumbnailUrl,downloads:m.downloadCount,author:(m.authors&&m.authors[0]&&m.authors[0].name)||'',categories:(m.categories||[]).map(c=>c.slug).concat([b.loader])})),total:(d.pagination&&d.pagination.totalCount)||d.data.length}});
+const CFS={auto:2,relevance:2,follows:2,downloads:6,updated:3,newest:11},CFC={mods:6,resourcepacks:12,shaders:6552,worlds:17};
+ipcMain.handle('cf:search',async(_,q,b,opt)=>{opt=opt||{};const kind=opt.kind||'mods';
+  const d=await CF(`/mods/search?gameId=432&classId=${CFC[kind]||6}&pageSize=20&index=${+opt.offset||0}&sortField=${CFS[opt.sort]||2}&sortOrder=desc&gameVersion=${encodeURIComponent(b.mc)}${kind==='mods'?'&modLoaderType='+CFL[b.loader]:''}&searchFilter=${encodeURIComponent(q)}`);
+  return {hits:d.data.map(m=>({project_id:m.id,title:m.name,description:m.summary,icon_url:m.logo&&m.logo.thumbnailUrl,downloads:m.downloadCount,author:(m.authors&&m.authors[0]&&m.authors[0].name)||'',categories:(m.categories||[]).map(c=>c.slug).concat(kind==='mods'?[b.loader]:[])})),total:(d.pagination&&d.pagination.totalCount)||d.data.length}});
 async function cfPut(id,b,seen,depth){
   if(seen.has(id))return null;seen.add(id);
   const d=await CF(`/mods/${id}/files?gameVersion=${encodeURIComponent(b.mc)}&modLoaderType=${CFL[b.loader]}&pageSize=10`);
@@ -171,7 +172,54 @@ async function cfPut(id,b,seen,depth){
   if(!fs.existsSync(out))await dl(url,out,300000,'Мод '+f.fileName);
   const deps=[];if(depth<3)for(const x of f.dependencies||[])if(x.relationType===3){try{const r=await cfPut(x.modId,b,seen,depth+1);if(r)deps.push(r.file)}catch{}}
   return {file:f.fileName,ver:f.displayName||f.fileName,deps};}
-ipcMain.handle('cf:install',async(_,id,b)=>{try{const r=await cfPut(id,b,new Set(),0);if(!r)throw new Error('Нет файла мода для этой сборки');return r}finally{taskEnd()}});
+async function cfPutKind(id,b,kind){const d=await CF(`/mods/${id}/files?gameVersion=${encodeURIComponent(b.mc)}&pageSize=10`),f=(d.data||[]).find(x=>x.isAvailable!==false);if(!f)return null;
+  const url=f.downloadUrl||`https://edge.forgecdn.net/files/${Math.floor(f.id/1000)}/${f.id%1000}/${encodeURIComponent(f.fileName)}`;
+  if(kind==='worlds'){const tmp=path.join(ROOT,'tmp','world');fs.rmSync(tmp,{recursive:true,force:true});const z=path.join(tmp,'w.zip');await dl(url,z,600000,'Скачиваю карту');task('Распаковываю карту…',null);const x=path.join(tmp,'x');await unzip(z,x);
+    const find=(dir,dep)=>{if(fs.existsSync(path.join(dir,'level.dat')))return dir;if(dep>2)return null;for(const e of fs.readdirSync(dir,{withFileTypes:true}))if(e.isDirectory()){const r=find(path.join(dir,e.name),dep+1);if(r)return r}return null};
+    const root=find(x,0);if(!root)throw new Error('в архиве не найден мир (level.dat)');
+    let nm=(root===x?(f.displayName||'World'):path.basename(root)).replace(/[<>:"/\\|?*]/g,'').trim().slice(0,40)||'World';const saves=path.join(instDir(b.name),'saves');fs.mkdirSync(saves,{recursive:true});let n=nm,i=2;while(fs.existsSync(path.join(saves,n)))n=nm+' '+i++;
+    fs.cpSync(root,path.join(saves,n),{recursive:true});fs.rmSync(tmp,{recursive:true,force:true});return {file:n,ver:f.displayName||'',deps:[]}}
+  const out=path.join(instDir(b.name),KDIR[kind],f.fileName);if(!fs.existsSync(out))await dl(url,out,300000,'Скачиваю '+f.fileName);return {file:f.fileName,ver:f.displayName||f.fileName,deps:[]}}
+ipcMain.handle('cf:install',async(_,id,b,kind)=>{try{const r=(kind&&kind!=='mods')?await cfPutKind(id,b,kind):await cfPut(id,b,new Set(),0);if(!r)throw new Error('Нет файла для этой сборки');return r}finally{taskEnd()}});
+
+/* ---------- содержимое сборки ---------- */
+const instDir=name=>path.join(ROOT,'instances',path.basename(String(name)));
+function listKind(name,kind){const d=path.join(instDir(name),KDIR[kind]||'mods'),out=[];
+  try{for(const e of fs.readdirSync(d,{withFileTypes:true})){
+    if(kind==='mods'){if(!e.isFile()||!/\.jar(\.disabled)?$/i.test(e.name))continue}
+    else{if(e.name==='MKSkin'||e.name.startsWith('.'))continue;if(e.isFile()&&!/\.zip$/i.test(e.name))continue}
+    const st=fs.statSync(path.join(d,e.name));out.push({file:e.name,size:e.isFile()?st.size:0,mtime:st.mtimeMs,dir:e.isDirectory(),enabled:!/\.disabled$/i.test(e.name)})}}catch{}
+  return out.sort((a,b)=>a.file.localeCompare(b.file,'en',{sensitivity:'base'}))}
+function listWorlds(name){const d=path.join(instDir(name),'saves'),out=[];
+  try{for(const e of fs.readdirSync(d,{withFileTypes:true})){if(!e.isDirectory())continue;const lv=path.join(d,e.name,'level.dat');if(fs.existsSync(lv))out.push({file:e.name,size:0,mtime:fs.statSync(lv).mtimeMs,dir:true,enabled:true})}}catch{}
+  return out.sort((a,b)=>b.mtime-a.mtime)}
+ipcMain.handle('inst:list',(_,name,kind)=>kind==='worlds'?listWorlds(name):listKind(name,kind));
+async function mrPost(u,body){const r=await net.fetch(u,{method:'POST',headers:{...H,'Content-Type':'application/json'},body:JSON.stringify(body),signal:AbortSignal.timeout(20000)}).catch(()=>{throw new Error('Нет связи с '+new URL(u).host)});if(!r.ok)throw new Error('Modrinth ответил '+r.status);return r.json()}
+const sha1f=f=>new Promise((res,rej)=>{const h=crypto.createHash('sha1');fs.createReadStream(f).on('data',d=>h.update(d)).on('end',()=>res(h.digest('hex'))).on('error',rej)});
+const KLDF=(b,kind)=>kind==='mods'?[b.loader]:kind==='resourcepacks'?['minecraft']:['iris','optifine','canvas','vanilla'];
+ipcMain.handle('inst:meta',async(_,name,kind,b)=>{
+  const items=listKind(name,kind).filter(x=>!x.dir),d=path.join(instDir(name),KDIR[kind]||'mods'),hs={};
+  await Promise.all(items.map(async x=>{try{hs[x.file]=await sha1f(path.join(d,x.file))}catch{}}));
+  const hashes=Object.values(hs);if(!hashes.length)return {};
+  let vm={};try{vm=await mrPost('https://api.modrinth.com/v2/version_files',{hashes,algorithm:'sha1'})}catch{return {}}
+  const pids=[...new Set(Object.values(vm).map(v=>v.project_id))],pm={};
+  if(pids.length){try{for(const p of await J('https://api.modrinth.com/v2/projects?ids='+encodeURIComponent(JSON.stringify(pids)),15000))pm[p.id]=p}catch{}}
+  const out={};for(const [file,h] of Object.entries(hs)){const v=vm[h];if(!v)continue;const p=pm[v.project_id]||{};out[file]={project_id:v.project_id,slug:p.slug||'',title:p.title||v.name,icon:p.icon_url||'',desc:p.description||'',version:v.version_number,vid:v.id}}
+  if(b){try{const up=await mrPost('https://api.modrinth.com/v2/version_files/update',{hashes,algorithm:'sha1',loaders:KLDF(b,kind),game_versions:[b.mc]});
+    for(const [file,h] of Object.entries(hs)){const u=up[h],o=out[file];if(u&&o&&u.id!==o.vid){const f=u.files.find(x=>x.primary)||u.files[0];o.update={vid:u.id,version:u.version_number,url:f.url,filename:f.filename}}}}catch{}}
+  return out});
+ipcMain.handle('inst:update',async(_,name,kind,items)=>{try{const d=path.join(instDir(name),KDIR[kind]||'mods');let n=0;
+  for(const it of items||[]){if(!/^https:\/\/cdn\.modrinth\.com\//.test(it.url||''))continue;const old=path.join(d,path.basename(it.file)),dis=/\.disabled$/i.test(it.file),nw=path.join(d,path.basename(it.filename)+(dis?'.disabled':''));
+    task('Обновляю '+it.filename,n/items.length);await dl(it.url,nw);if(old!==nw)fs.rmSync(old,{force:true});n++}return n}finally{taskEnd()}});
+ipcMain.handle('inst:toggle',(_,name,file)=>{const f=path.join(instDir(name),'mods',path.basename(String(file))),en=!/\.disabled$/i.test(f);fs.renameSync(f,en?f+'.disabled':f.replace(/\.disabled$/i,''));return true});
+ipcMain.handle('inst:remove',async(_,name,kind,file)=>{const f=path.join(instDir(name),kind==='worlds'?'saves':(KDIR[kind]||'mods'),path.basename(String(file)));try{await shell.trashItem(f)}catch{fs.rmSync(f,{recursive:true,force:true})}return true});
+ipcMain.handle('inst:folder',(_,name,kind)=>{const d=path.join(instDir(name),kind==='worlds'?'saves':(KDIR[kind]||''));fs.mkdirSync(d,{recursive:true});return shell.openPath(d)});
+ipcMain.handle('build:rename',(_,a,b)=>{const from=instDir(a),to=instDir(b);if(from===to)return true;if(fs.existsSync(to))throw new Error('Сборка с таким названием уже есть');if(fs.existsSync(from))fs.renameSync(from,to);return true});
+async function putKind(id,b,kind){const v=(await J(`https://api.modrinth.com/v2/project/${id}/version?game_versions=${encodeURIComponent(JSON.stringify([b.mc]))}&loaders=${encodeURIComponent(JSON.stringify(KLDF(b,kind)))}`))[0];if(!v)return null;
+  const f=v.files.find(x=>x.primary)||v.files[0],out=path.join(instDir(b.name),KDIR[kind],f.filename);if(!fs.existsSync(out))await dl(f.url,out,300000,'Скачиваю '+f.filename);return {file:f.filename,ver:v.version_number,deps:[]}}
+ipcMain.handle('inst:add',async(_,id,b,kind)=>{try{const r=kind==='mods'?await modPut(id,b,new Set(),0):await putKind(id,b,kind);if(!r)throw new Error('Нет версии для этой сборки');return r}finally{taskEnd()}});
+ipcMain.handle('perf:info',async(_,b)=>{const slugs=PERF[b.loader]||[];if(!slugs.length)return [];let ps=[];try{ps=await J('https://api.modrinth.com/v2/projects?ids='+encodeURIComponent(JSON.stringify(slugs)),15000)}catch{}
+  const by={};for(const p of ps)by[p.slug]=p;return slugs.map(sl=>({slug:sl,title:(by[sl]&&by[sl].title)||sl,icon:(by[sl]&&by[sl].icon_url)||'',desc:(by[sl]&&by[sl].description)||''}))});
 
 /* ---------- сборки Modrinth (.mrpack) ---------- */
 ipcMain.handle('pack:search',async(_,q,opt)=>{opt=opt||{};

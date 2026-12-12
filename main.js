@@ -152,13 +152,13 @@ const PERF={fabric:['sodium','lithium','ferrite-core','modernfix','immediatelyfa
 ipcMain.handle('perf:install',async(_,b,tier)=>{try{const list=(PERF[b.loader]||[]).filter(s=>tier>=2?!['entityculling','ferrite-core'].includes(s):true),ok=[],skip=[];let i=0;
   for(const s of list){task('Оптимизация: '+s,i/list.length);try{(await modPut(s,b,new Set(),0))?ok.push(s):skip.push(s)}catch{skip.push(s)}i++}return {ok,skip}}finally{taskEnd()}});
 
-/* ---------- моды: CurseForge (нужен бесплатный API-ключ) ---------- */
+/* ---------- моды: CurseForge ---------- */
 const CFL={forge:1,fabric:4,quilt:5,neoforge:6};
 const CFB='xi9fxXNfAVJ9WCZ+JuJJBbmr6EAlSfanZ+pFIhxHnAFBJc2JHDZQclOUsOMyZIpWfC/k7dgcJA7sStQG0LCYEoOK2O+1UigVF+lce/0oufvGQhQB1RZ1rg==';
 function cfKey(){try{const b=Buffer.from(CFB,'base64'),d=crypto.createDecipheriv('aes-256-gcm',crypto.createHash('sha256').update('MKLauncher::cf::v1').digest(),b.subarray(0,12));d.setAuthTag(b.subarray(12,28));return Buffer.concat([d.update(b.subarray(28)),d.final()]).toString('utf8')}catch{return ''}}
-async function CF(p){const c=load(),k=(c.cfKey||'').trim()||cfKey(),px=(c.cfProxy||'').trim().replace(/\/+$/,'');if(!k&&!px)throw new Error('нужен API-ключ CurseForge (бесплатный, console.curseforge.com)');
+async function CF(p){const c=load(),k=(c.cfKey||'').trim()||cfKey(),px=(c.cfProxy||'').trim().replace(/\/+$/,'');if(!k&&!px)throw new Error('CurseForge сейчас недоступен');
   const r=await nf((px||'https://api.curseforge.com')+'/v1'+p,20000,px?{Accept:'application/json'}:{'x-api-key':k,Accept:'application/json'});
-  if(r.status===403||r.status===401)throw new Error('CurseForge отклонил ключ — проверь его');if(!r.ok)throw new Error('CurseForge ответил '+r.status);return r.json()}
+  if(r.status===403||r.status===401)throw new Error('CurseForge сейчас недоступен (код '+r.status+')');if(!r.ok)throw new Error('CurseForge ответил '+r.status);return r.json()}
 const CFS={auto:2,relevance:2,follows:2,downloads:6,updated:3,newest:11},CFC={mods:6,resourcepacks:12,shaders:6552,worlds:17};
 ipcMain.handle('cf:search',async(_,q,b,opt)=>{opt=opt||{};const kind=opt.kind||'mods';
   const d=await CF(`/mods/search?gameId=432&classId=${CFC[kind]||6}&pageSize=20&index=${+opt.offset||0}&sortField=${CFS[opt.sort]||2}&sortOrder=desc&gameVersion=${encodeURIComponent(b.mc)}${kind==='mods'?'&modLoaderType='+CFL[b.loader]:''}&searchFilter=${encodeURIComponent(q)}`);
@@ -331,16 +331,18 @@ ipcMain.handle('launch',async(_,b)=>{
     let ram=c.ram||4096;if(c.ramAuto!==false)ram=Math.max(2048,Math.min(mods>150?8192:mods>60?6144:mods>0?4096:3072,Math.floor(os.totalmem()/2**20*.6)));
     if(c.gpuAuto!==false)await gpuPref(jp);
     jvm=JVM(ram);
+    {const sa=t=>String(t||'').split(/\s+/).filter(x=>/^-/.test(x)&&x.length<200);jvm=(c.jvmMode==='min'?['-XX:+IgnoreUnrecognizedVMOptions','-XX:+UseG1GC']:jvm).concat(sa(c.jvmArgs))}
+    const ga=String(c.gameArgs||'').trim().split(/\s+/).filter(Boolean),wnd=c.fullscreen?{fullscreen:true}:(+c.resW>0&&+c.resH>0?{width:+c.resW,height:+c.resH}:null);
     if(wantSkin&&!flags().noInj){try{task('Подготавливаю скин…',null);const jar=await injectorJar();
       if(jar){const port=await skinServer(fs.readFileSync(SKIN),c.skinModel,auth.uuid,auth.name);jvm=['-javaagent:'+safeJar(jar)+'=http://127.0.0.1:'+port,'-Dauthlibinjector.noShowServerName',...jvm];inj=true;wl('skin server on port '+port)}
       else wl('authlib-injector недоступен, скин только через ресурспак')}catch(e){wl('skin injector error: '+e.message)}}
     const {Client}=require('minecraft-launcher-core'),cl=new Client();
     cl.on('progress',e=>task(`Загрузка файлов игры: ${e.task}/${e.total}`,e.total?e.task/e.total:null));
     cl.on('debug',wl);
-    cl.on('data',d=>{wl(d);if(/authlib-injector/i.test(String(d)))wl('>>> модуль скинов подключён');if(!started){started=true;startPlay();taskEnd();send('prog','Игра запущена ✔');send('game',{s:'start',name:b.name})}});
-    cl.on('close',k=>{endPlay();fin();setTimeout(bgCheck,4000);stopSS();if(inj&&k&&Date.now()-t0<30000){try{fs.writeFileSync(FLG,JSON.stringify({...flags(),noInj:true}))}catch{}send('note','Игра не запустилась с модулем скинов — отключил его. Скин останется через ресурспак. Запусти ещё раз.')}taskEnd();send('prog','Игра закрыта (код '+k+')'+(k?' — лог: '+LOG:''));send('game',{s:'stop',name:b.name})});
+    cl.on('data',d=>{wl(d);if(/authlib-injector/i.test(String(d)))wl('>>> модуль скинов подключён');if(!started){started=true;startPlay();taskEnd();send('prog','Игра запущена ✔');send('game',{s:'start',name:b.name});try{if(c.afterLaunch==='minimize'&&win)win.minimize();else if(c.afterLaunch==='close')setTimeout(()=>app.quit(),2500)}catch{}}});
+    cl.on('close',k=>{endPlay();fin();try{if(c.afterLaunch==='minimize'&&win){win.restore();win.show()}}catch{}setTimeout(bgCheck,4000);stopSS();if(inj&&k&&Date.now()-t0<30000){try{fs.writeFileSync(FLG,JSON.stringify({...flags(),noInj:true}))}catch{}send('note','Игра не запустилась с модулем скинов — отключил его. Скин останется через ресурспак. Запусти ещё раз.')}taskEnd();send('prog','Игра закрыта (код '+k+')'+(k?' — лог: '+LOG:''));send('game',{s:'stop',name:b.name})});
     task('Запускаю игру…',null);t0=Date.now();
-    const p=await cl.launch({authorization:auth,root:ROOT,javaPath:jp,version,memory:{max:ram+'M',min:Math.max(1024,Math.floor(ram/2))+'M'},customArgs:jvm,overrides:{gameDirectory:dir}});
+    const p=await cl.launch({authorization:auth,root:ROOT,javaPath:jp,version,memory:{max:ram+'M',min:Math.max(1024,Math.floor(ram/2))+'M'},customArgs:jvm,customLaunchArgs:ga,detached:true,...(wnd?{window:wnd}:{}),overrides:{gameDirectory:dir}});
     if(!p)throw new Error('Не удалось запустить (проверь путь к Java)');
   }catch(e){endPlay();fin();stopSS();taskEnd();send('game',{s:'stop',name:b.name});throw e}
 });
@@ -463,6 +465,13 @@ ipcMain.handle('skin:apply',async(_,id,model)=>{const f=skinFile(id);try{fs.unli
 ipcMain.handle('skin:get',()=>fs.existsSync(SKIN)?'data:image/png;base64,'+fs.readFileSync(SKIN).toString('base64'):null);
 
 /* ---------- прочее ---------- */
+ipcMain.handle('app:info',()=>({root:ROOT,version:app.getVersion()}));
+ipcMain.handle('app:dir',()=>shell.openPath(ROOT));
+ipcMain.handle('log:open',()=>{try{if(!fs.existsSync(LOG))fs.writeFileSync(LOG,'Лог появится после первого запуска игры\n')}catch{}return shell.openPath(LOG)});
+ipcMain.handle('app:autostart:get',()=>{try{return !!app.getLoginItemSettings().openAtLogin}catch{return false}});
+ipcMain.handle('app:autostart',(_,v)=>{try{app.setLoginItemSettings({openAtLogin:!!v});return true}catch{return false}});
+ipcMain.handle('open:url',(_,u)=>{if(typeof u==='string'&&/^https:\/\/github\.com\/milokwela\/MKLauncher\/?$/.test(u))return shell.openExternal(u);return false});
+
 function mkShortcut(){try{return shell.writeShortcutLink(path.join(app.getPath('desktop'),'MKLauncher.lnk'),'create',{target:process.execPath,args:`"${__dirname}"`,cwd:__dirname,icon:path.join(__dirname,'assets','icon.ico'),description:'MKLauncher',iconIndex:0,appUserModelId:'com.mkw.mklauncher'})}catch{return false}}
 ipcMain.handle('shortcut',()=>mkShortcut());
 ipcMain.handle('open:dir',(_,n)=>{const d=path.join(ROOT,'instances',path.basename(String(n)));fs.mkdirSync(d,{recursive:true});return shell.openPath(d)});

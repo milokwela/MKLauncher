@@ -214,6 +214,14 @@ body:not(.pre) .nav{animation:navin .7s var(--e) backwards;animation-delay:calc(
 .bfix,.bpick{display:flex;align-items:center;gap:10px;padding:8px 14px;border-radius:12px;background:#ffffff10;border:1px solid #ffffff25}.bfix small,.bpick small{display:block;color:#aaa}.bpick{cursor:pointer;transition:border-color .2s}.bpick:hover{border-color:var(--ac)}.lockn{font-size:11px;color:var(--ac);margin-left:6px}
 .optc{padding:18px}.opr{display:flex;gap:14px;align-items:center;padding:10px 4px;border-bottom:1px solid #ffffff10}.opr:last-child{border:0}.opr .t{flex:1;min-width:0}.opr .md2{margin:2px 0 0}.okb{color:#4ade80;font-weight:700}
 .row.clk{cursor:pointer}
+
+.setl{display:grid;grid-template-columns:210px 1fr;gap:18px;align-items:start}.setn{display:flex;flex-direction:column;gap:6px;position:sticky;top:0}
+.stab{justify-content:flex-start;padding:12px 16px;border-radius:14px;background:transparent;border:1px solid transparent;font-size:15px}.stab svg{color:var(--ac)}.stab.on{background:#ffffff14;border-color:var(--ac)}
+.setc{padding:6px 22px}.setc.in{animation:wzin .35s var(--e)}.sr{display:flex;align-items:center;gap:20px;padding:16px 0;border-bottom:1px solid #ffffff10}.sr:last-child{border:0}.sd{flex:1;min-width:0}.sd b{font-size:15px}.sd .tip{margin-top:2px}
+.sc{display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:flex-end;max-width:56%}.num{width:92px;padding:8px 10px}.wide{width:250px}.sc input[type=range]{width:190px;accent-color:var(--ac);padding:0}
+.spt{color:#999;font-size:13px;margin-top:6px;min-height:36px}.spv{color:#777;font-size:12px}
+body.noanim *,body.noanim *::before,body.noanim *::after{animation:none!important;transition:none!important}
+body.nofx .pt,body.nofx .fs,body.nofx .shoot,body.nofx .spk,body.nofx .lgpt{display:none!important}
 </style></head><body data-theme="night" class="pre">
 <aside><img class="lg" src="assets/logo.png"><div class="nm">MKLauncher</div><div class="bt"><span id="vb">Beta</span></div>
 <div class="usr" onclick="go('profile')" title="Профиль"><div id="av"></div><div class="un" id="un">—</div><span id="ed" onclick="event.stopPropagation();showLogin()" title="Сменить ник"></span></div><div id="nav"></div><div class="sp"></div><div id="nav2"></div></aside>
@@ -237,7 +245,7 @@ body:not(.pre) .nav{animation:navin .7s var(--e) backwards;animation-delay:calc(
 <div id="uo"><div class="uoc"><div class="uol"><i></i><i></i><i></i><img src="assets/logo.png"></div><h2>Обновление MKLauncher</h2><div class="uov" id="uov"></div><div class="uon" id="uon"></div><div class="uob"><i id="uop"></i></div><div class="uos" id="uos">Подготовка…</div></div></div>
 <div id="ins"><div class="glc"><svg class="glr ind" id="insr" viewBox="0 0 80 80"><circle class="bg" cx="40" cy="40" r="34"/><circle class="fg" id="insf" cx="40" cy="40" r="34"/></svg><h2 id="inst">Создаю сборку</h2><div class="isl" id="insl"></div><div class="glb"><i id="insp"></i></div><div class="gls" id="inss"></div><div class="btns" id="insb" style="justify-content:center;display:none"><button class="p big" onclick="insPlay()">▶ Играть</button><button onclick="insOpen()">Настроить сборку</button></div></div></div>
 <div id="pal"></div>
-<div id="splash"><div class="spc"><div class="splogo"><i></i><i></i><img src="assets/logo.png"></div><div class="spn2">MKLauncher</div><div class="spbar"><i id="spi"></i></div><div class="sps" id="sps">Запуск…</div></div></div>
+<div id="splash"><div class="spc"><div class="splogo"><i></i><i></i><img src="assets/logo.png"></div><div class="spn2">MKLauncher</div><div class="spbar"><i id="spi"></i></div><div class="sps" id="sps">Запуск…</div><div class="spt" id="spt"></div><div class="spv" id="spv"></div></div></div>
 <script>
 if(!window.api){document.body.innerHTML='<h2 style="padding:40px">Это приложение для ПК. Запусти файл MKLauncher.bat, а не index.html</h2>';throw 0}
 const $=s=>document.querySelector(s),E=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -313,17 +321,8 @@ mods(){catPage()},
 skins(){skinsPage()},
 profile(){profilePage()},
 build(){buildPage()},
-async set(){const jm=cfg.javaMode||'auto';
- $('#pg').innerHTML=`<h1 class="h2">Настройки</h1><div class="grid"><div class="card"><h3>${ic('cpu')}Ваше железо</h3><div id="hw">${skel(3)}</div></div>
- <div class="f"><div class="card"><h3>${ic('refresh')}Обновления</h3><p>Версия лаунчера: <b id="vv"></b></p><label class="chk" style="margin-bottom:12px"><input type="checkbox" ${cfg.autoUpd!==false?'checked':''} onchange="cfg.autoUpd=this.checked;save()"> Обновляться автоматически (когда игра не запущена)</label><div class="btns"><button class="p" onclick="act(this,()=>chk(true))">Проверить обновления</button><button onclick="mkSc()">Ярлык на рабочий стол</button></div></div>
- <div class="card f"><h3>${ic('set')}Java и память</h3><select onchange="cfg.javaMode=this.value;save();go('set')">${[['auto','Java: авто по версии игры (рекомендуется)'],['21','Java 21'],['17','Java 17'],['8','Java 8'],['custom','Свой путь']].map(([v,n])=>`<option value="${v}" ${v==jm?'selected':''}>${n}</option>`).join('')}</select>
- ${jm=='custom'?`<div style="display:flex;gap:8px"><input value="${E(cfg.java)}" style="flex:1" onchange="cfg.java=this.value;save()"><button onclick="pj()">Обзор</button></div>`:''}
- <label class="chk"><input type="checkbox" ${cfg.ramAuto!==false?'checked':''} onchange="cfg.ramAuto=this.checked;save();go('set')"> Подбирать память автоматически (по числу модов и ОЗУ)</label>
- ${cfg.ramAuto!==false?'':`<b>Память: <span id="rv">${cfg.ram}</span> МБ</b><input type="range" min="1024" max="16384" step="512" value="${cfg.ram}" oninput="cfg.ram=+this.value;rv.textContent=this.value;save()">`}
- <label class="chk"><input type="checkbox" ${cfg.gpuAuto!==false?'checked':''} onchange="cfg.gpuAuto=this.checked;save()"> Ноутбук: запускать игру на мощной видеокарте</label></div>
- <div class="card f"><h3>${ic('mods')}CurseForge</h3><div class="tip">CurseForge работает сразу — ключ уже встроен. Если хочешь использовать свой (необязательно): console.curseforge.com → API Keys.</div><input type="password" placeholder="Свой API-ключ (необязательно)" value="${E(cfg.cfKey||'')}" onchange="cfg.cfKey=this.value.trim();save();toast('Ключ сохранён')"></div>
- <div class="card f"><h3>Тема и цвет</h3><div class="th">${[['night','#a78bfa'],['pink','#ff4fa3'],['green','#4ade80'],['ice','#7dd3fc']].map(([t,c])=>`<i style="background:${c}" onclick="theme('${t}')"></i>`).join('')}</div><button class="palb" onclick="palette(event)">🎨 Свой цвет (палитра)</button><label class="chk"><input type="checkbox" ${cfg.snow!==false?'checked':''} onchange="snowSet(this.checked)"> Снег на фоне</label></div></div></div>`;
- api.invoke('ver').then(v=>$('#vv').textContent=v);hwFill()}};
+set(){settingsPage()}
+};
 
 
 /* ----- снег ----- */
@@ -337,6 +336,52 @@ function Snow(cv,n){let x=null,W=0,H=0,fl=[],raf=0,on=false,d=1;
 let SN=null,SNL=null;
 function snowSet(v){cfg.snow=v;save();if(v){SN&&SN.start()}else{SN&&SN.stop()}}
 window.addEventListener&&window.addEventListener('resize',()=>{SN&&SN.resize();SNL&&SNL.resize()});
+
+
+/* ----- настройки ----- */
+const ST={tab:'main'},STABS=[['main','Основные','set'],['game','Игра','play'],['java','Java и память','cpu'],['look','Внешний вид','skin'],['upd','Обновления','refresh'],['about','О программе','bolt']];
+const sr=(t,d,c)=>`<div class="sr"><div class="sd"><b>${t}</b>${d?`<div class="tip">${d}</div>`:''}</div><div class="sc">${c}</div></div>`;
+const tgl=(k,def,x)=>`<label class="tgl"><input type="checkbox" ${(cfg[k]===undefined?def:cfg[k])?'checked':''} onchange="cfg.${k}=this.checked;save();${x||''}"><i></i></label>`;
+const segc=(k,o,def)=>`<div class="seg">${o.map(([v,n])=>`<button class="${(cfg[k]||def)==v?'on':''}" onclick="cfg.${k}='${v}';save();stTab(ST.tab)">${n}</button>`).join('')}</div>`;
+function applyFx(){document.body.classList.toggle('noanim',cfg.anim===false);document.body.classList.toggle('nofx',cfg.fx===false)}
+function settingsPage(){$('#pg').innerHTML=`<h1 class="h2">Настройки</h1><div class="setl"><div class="setn" id="setn"></div><div class="setc card" id="setc"></div></div>`;stTab(ST.tab||'main')}
+function stTab(t){ST.tab=t;$('#setn').innerHTML=STABS.map(([k,n,i])=>`<button class="stab ${k==t?'on':''}" onclick="stTab('${k}')">${ic(i,20)}${n}</button>`).join('');
+ const c=$('#setc');c.classList.remove('in');void c.offsetWidth;c.classList.add('in');c.innerHTML=({main:stMain,game:stGame,java:stJava,look:stLook,upd:stUpd,about:stAbout}[t])();
+ if(t=='java')hwFill();if(t=='main')stAuto();if(t=='upd'||t=='about')api.invoke('ver').then(v=>{const e=$('#vv');if(e)e.textContent=v})}
+const stMain=()=>sr('После запуска игры','Что делать лаунчеру, когда игра открылась',segc('afterLaunch',[['keep','Оставить'],['minimize','Свернуть'],['close','Закрыть']],'keep'))
+ +sr('Запускать вместе с Windows','Лаунчер откроется при входе в систему',`<label class="tgl"><input type="checkbox" id="atg" onchange="api.invoke('app:autostart',this.checked)"><i></i></label>`)
+ +sr('Заставка при запуске','Анимация загрузки при открытии лаунчера',tgl('splash',true))
+ +sr('Ярлык на рабочем столе','Быстрый запуск лаунчера',`<button onclick="mkSc()">Создать</button>`)
+ +sr('Журнал запуска игры','Если игра не запускается — пришли этот файл',`<button onclick="api.invoke('log:open')">Открыть</button>`)
+ +sr('Папка лаунчера','<span id="adir"></span>',`<button onclick="api.invoke('app:dir')">Открыть папку</button>`);
+function stAuto(){api.invoke('app:autostart:get').then(v=>{const e=$('#atg');if(e)e.checked=!!v});api.invoke('app:info').then(i=>{const e=$('#adir');if(e&&i)e.textContent=i.root})}
+const stGame=()=>{const rec=HW?HW.rec:{rd:12,fps:120,gm:1};
+ return sr('Размер окна игры','Пусто — как решит игра',`<input type="number" class="num" min="0" placeholder="ширина" value="${cfg.resW||''}" onchange="cfg.resW=+this.value||0;save()"> × <input type="number" class="num" min="0" placeholder="высота" value="${cfg.resH||''}" onchange="cfg.resH=+this.value||0;save()">`)
+ +sr('На весь экран','Игра запустится в полноэкранном режиме',tgl('fullscreen',false))
+ +sr('Дальность прорисовки','Для новых сборок: <b id="rdv">'+(cfg.rd||rec.rd)+'</b> чанков',`<input type="range" min="2" max="32" value="${cfg.rd||rec.rd}" oninput="cfg.rd=+this.value;$('#rdv').textContent=this.value;save()">`)
+ +sr('Лимит FPS','Для новых сборок: <b id="fpv">'+(cfg.fps||rec.fps)+'</b>',`<input type="range" min="30" max="260" step="10" value="${cfg.fps||rec.fps}" oninput="cfg.fps=+this.value;$('#fpv').textContent=this.value;save()">`)
+ +sr('Графика','Для новых сборок',`<select onchange="cfg.gm=+this.value;save()">${[[0,'Быстрая'],[1,'Красивая'],[2,'Сверхкрасивая']].map(([v,n])=>`<option value="${v}" ${(cfg.gm===undefined?rec.gm:cfg.gm)==v?'selected':''}>${n}</option>`).join('')}</select>`)
+ +sr('Свои аргументы игры','Например: --quickPlayMultiplayer адрес',`<input class="wide" value="${E(cfg.gameArgs||'')}" placeholder="необязательно" onchange="cfg.gameArgs=this.value.trim();save()">`)
+ +sr('Рекомендации под мой ПК','Подставит значения по мощности железа',`<button class="p" onclick="applyRec();stTab('game')">Применить</button>`)};
+const stJava=()=>{const jm=cfg.javaMode||'auto',auto=cfg.ramAuto!==false,tot=HW?HW.ram:16,gb=(cfg.ram||4096)/1024;
+ return `<div class="sr" style="display:block"><b>Твоё железо</b><div id="hw" style="margin-top:8px">${skel(3)}</div></div>`
+ +sr('Java','Авто — подберёт нужную версию под игру',`<select onchange="cfg.javaMode=this.value;save();stTab('java')">${[['auto','Авто (рекомендуется)'],['8','Java 8'],['17','Java 17'],['21','Java 21'],['25','Java 25'],['custom','Свой путь']].map(([v,n])=>`<option value="${v}" ${v==jm?'selected':''}>${n}</option>`).join('')}</select>`)
+ +(jm=='custom'?sr('Путь к Java','Файл java.exe',`<input class="wide" value="${E(cfg.java||'')}" onchange="cfg.java=this.value;save()"><button onclick="pj()">Обзор</button>`):'')
+ +sr('Память автоматически','Подберёт по числу модов и объёму ОЗУ',tgl('ramAuto',true,"stTab('java')"))
+ +(auto?'':sr('Память для игры','<b id="rv">'+gb.toFixed(1)+'</b> ГБ из '+tot,`<input type="range" min="1" max="${Math.max(4,Math.floor(tot))}" step=".5" value="${gb}" oninput="cfg.ram=Math.round(this.value*1024);$('#rv').textContent=(+this.value).toFixed(1);save()">`))
+ +sr('Набор флагов JVM','Влияет на плавность и расход памяти',`<select onchange="cfg.jvmMode=this.value;save()"><option value="opt" ${(cfg.jvmMode||'opt')=='opt'?'selected':''}>Оптимизированные</option><option value="min" ${cfg.jvmMode=='min'?'selected':''}>Минимальные</option></select>`)
+ +sr('Свои аргументы JVM','Добавятся к набору, например -Dfoo=1',`<input class="wide" value="${E(cfg.jvmArgs||'')}" placeholder="необязательно" onchange="cfg.jvmArgs=this.value.trim();save()">`)
+ +sr('Ноутбук: мощная видеокарта','Игра пойдёт на дискретной видеокарте',tgl('gpuAuto',true))};
+const stLook=()=>sr('Тема','Готовые цвета',`<div class="th">${[['night','#a78bfa'],['pink','#ff4fa3'],['green','#4ade80'],['ice','#7dd3fc']].map(([t,c])=>`<i style="background:${c}" onclick="theme('${t}')"></i>`).join('')}</div>`)
+ +sr('Свой цвет','Палитра с любым оттенком',`<button class="palb" onclick="palette(event)">🎨 Выбрать</button>`)
+ +sr('Снег на фоне','',tgl('snow',true,'snowSet(this.checked)'))
+ +sr('Звёзды и частицы','Падающие звёзды и светлячки',tgl('fx',true,'applyFx()'))
+ +sr('Анимации','Выключи, если лаунчер тормозит',tgl('anim',true,'applyFx()'));
+const stUpd=()=>sr('Версия лаунчера','<b id="vv"></b>',`<button class="p" onclick="act(this,()=>chk(true))">Проверить обновления</button>`)+sr('Обновляться автоматически','Когда игра не запущена',tgl('autoUpd',true));
+const stAbout=()=>sr('MKLauncher','Версия <b id="vv"></b>',`<button onclick="api.invoke('open:url','https://github.com/milokwela/MKLauncher')">GitHub</button>`)
+ +sr('Сбросить статистику','Время в игре и число запусков',`<button onclick="if(confirm('Сбросить статистику игры?'))api.invoke('stats:reset').then(()=>toast('Статистика сброшена'))">Сбросить</button>`)
+ +sr('Сбросить настройки','Сборки и скины останутся',`<button onclick="stReset()">Сбросить</button>`);
+function stReset(){if(!confirm('Сбросить все настройки? Сборки и скины останутся.'))return;for(const k of ['afterLaunch','splash','resW','resH','fullscreen','rd','fps','gm','gameArgs','java','ram','jvmMode','jvmArgs','gpuAuto','snow','fx','anim','autoUpd','theme'])delete cfg[k];cfg.javaMode='auto';cfg.ramAuto=true;document.body.dataset.theme='night';clearAccent();applyFx();toast('Настройки сброшены');stTab(ST.tab)}
 
 /* ----- цвет оформления ----- */
 const h2hsl=h=>{const n=parseInt(h.slice(1),16),r=(n>>16&255)/255,g=(n>>8&255)/255,b=(n&255)/255,mx=Math.max(r,g,b),mn=Math.min(r,g,b),d=mx-mn;let H=0;if(d){H=mx==r?((g-b)/d)%6:mx==g?(b-r)/d+2:(r-g)/d+4;H*=60;if(H<0)H+=360}const L=(mx+mn)/2,S=d?d/(1-Math.abs(2*L-1)):0;return [H,S*100,L*100]};
@@ -499,7 +544,7 @@ async function hwFill(){const h=HW||(HW=await api.invoke('hw'));REC=h.rec;const 
  if(!$('#hw'))return;$('#hw').innerHTML=`<div class="kv"><span>Процессор</span><b>${E(h.cpu)} (${h.cores} потоков)</b></div><div class="kv"><span>Память</span><b>${h.ram} ГБ</b></div><div class="kv"><span>Видеокарта</span><b>${E(h.gpu.join(', ')||'не определена')}</b></div>
  <div class="tier">Уровень: ${['Слабый','Средний','Мощный'][t]}</div><div class="kv"><span>Память для игры</span><b>${cfg.ramAuto!==false?'авто':REC.ram+' МБ'}</b></div><div class="kv"><span>Прорисовка</span><b>${REC.rd} чанков</b></div><div class="kv"><span>Лимит FPS</span><b>${REC.fps}</b></div>
  <p class="tip">${TIP[t]}${h.hybrid?' Найдена встроенная и мощная видеокарта — игра будет запускаться на мощной.':''} Графика применится к новым сборкам.</p><button class="p" onclick="applyRec()">Применить рекомендации</button>`}
-function applyRec(){Object.assign(cfg,{ram:REC.ram,rd:REC.rd,fps:REC.fps,gm:REC.gm});save();ok('Рекомендации применены')}
+function applyRec(){const r=REC.rd?REC:(HW?HW.rec:null);if(!r)return;Object.assign(cfg,{ram:r.ram,rd:r.rd,fps:r.fps,gm:r.gm});save();ok('Рекомендации применены')}
 const mkSc=()=>api.invoke('shortcut').then(r=>ok(r?'Ярлык создан на рабочем столе':'Не удалось создать ярлык'));
 async function chk(m){try{const u=await api.invoke('upd:check');if(u.new)showUb(u);else if(m)ok('У вас последняя версия '+u.cur)}catch(e){if(m)er('Не удалось проверить обновления: '+ce(e))}}
 async function upd(){try{await api.invoke('upd:run')}catch(e){er('Ошибка обновления: '+ce(e))}}
@@ -593,7 +638,7 @@ async function catLoad(reset){const my=++CQ,S=CAT.src,K=CAT.kind||'mods',b=cfg.b
  if(reset){CAT.offset=0;CAT.hits=[];const r=$('#res');if(r)r.innerHTML=skel(5);const m=$('#more');if(m)m.style.display='none';const mt=$('#rmeta');if(mt)mt.textContent=''}
  const o={sort:CAT.sort,cats:CAT.cats,offset:CAT.offset,kind:K};
  try{const r=S=='pk'?await api.invoke('pack:search',CAT.q,o):S=='cf'?await api.invoke('cf:search',CAT.q,b,o):await api.invoke('mod:search',CAT.q,b,o);if(my!==CQ||page!='mods')return;CAT.hits=CAT.hits.concat(r.hits);CAT.total=r.total;catRender()}
- catch(e){if(my!==CQ||!$('#res'))return;const nk=S=='cf'&&/ключ/.test(ce(e));$('#res').innerHTML=nk?`<div class="f"><div>Для CurseForge нужен API-ключ (console.curseforge.com → API Keys). Вставь его:</div><div style="display:flex;gap:8px"><input id="ck" type="password" placeholder="API-ключ" style="flex:1"><button class="p" onclick="cfg.cfKey=$('#ck').value.trim();save();catLoad(true)">Сохранить</button></div></div>`:'<div class="tip" style="padding:14px">Ошибка: '+E(ce(e))+'</div>'}}
+ catch(e){if(my!==CQ||!$('#res'))return;$('#res').innerHTML='<div class="tip" style="padding:14px">'+(S=='cf'?'CurseForge сейчас недоступен — попробуй позже или открой Modrinth. ':'Ошибка: ')+E(ce(e))+'</div>'}}
 const catDone=m=>CAT.src+':'+(CAT.kind||'mods')+':'+(CAT.src=='pk'?'':cfg.builds[sel].name)+':'+m.project_id;
 function catRender(){const S=CAT.src,r=$('#res');if(!r)return;HITS=CAT.hits;
  r.innerHTML=CAT.hits.map((m,i)=>{const dn=DONE.has(catDone(m)),ls=['fabric','forge','neoforge','quilt'].filter(x=>(m.categories||[]).includes(x));
@@ -659,15 +704,15 @@ function bRename(){const n=$('#bhn'),b=cfg.builds[BP.i];if(!n||!b)return;n.inner
 async function loadV(){const r=await api.invoke('mc:versions');vers=r.list;vok=r.ok;LVS={}}
 const spStep=(t,p)=>{const x=$('#sps');if(x)x.textContent=t;const b=$('#spi');if(b)b.style.width=p+'%'},sleep=ms=>new Promise(r=>setTimeout(r,ms));
 (async()=>{const t0=Date.now();spStep('Читаю настройки…',14);initLogin();
- cfg=await api.invoke('cfg:get');cfg.builds=cfg.builds.filter(b=>b.mc);cfg.skins=cfg.skins||[];if((cfg.cfgv||0)<3){if((cfg.cfgv||0)<2)cfg.javaMode='auto';cfg.ramAuto=true;cfg.cfgv=3;save()}document.body.dataset.theme=cfg.theme;if(cfg.accent)setAccent(cfg.accent);
+ cfg=await api.invoke('cfg:get');cfg.builds=cfg.builds.filter(b=>b.mc);cfg.skins=cfg.skins||[];if((cfg.cfgv||0)<3){if((cfg.cfgv||0)<2)cfg.javaMode='auto';cfg.ramAuto=true;cfg.cfgv=3;save()}document.body.dataset.theme=cfg.theme;if(cfg.accent)setAccent(cfg.accent);applyFx();{const t=$('#spt');if(t)t.textContent=TIPS[Math.floor(Math.random()*TIPS.length)]}
  spStep('Загружаю версии Minecraft…',42);const f=await api.invoke('mc:versions',true);vers=f.list;vok=f.ok;
  spStep('Готовлю интерфейс…',68);
- api.invoke('ver').then(v=>$('#vb').textContent='Beta '+v);$('#nick').value=cfg.nick||'';buildNav();go('home');api.invoke('upd:done').then(d=>d&&toast('Лаунчер обновлён до версии '+d.to+' ✔'));
+ api.invoke('ver').then(v=>{$('#vb').textContent='Beta '+v;const e=$('#spv');if(e)e.textContent='версия '+v});$('#nick').value=cfg.nick||'';buildNav();go('home');api.invoke('upd:done').then(d=>d&&toast('Лаунчер обновлён до версии '+d.to+' ✔'));
  for(let i=0;i<16;i++){const p=document.createElement('i');p.className='pt';p.style.cssText='--x:'+Math.round(Math.random()*95)+'%;--d:'+(9+Math.random()*9).toFixed(1)+'s;--l:-'+(Math.random()*12).toFixed(1)+'s';$('main').appendChild(p)}
  for(let i=0;i<20;i++){const p=document.createElement('i');p.className='spk';p.style.cssText='--x:'+Math.round(Math.random()*100)+'%;--d:'+(6+Math.random()*7).toFixed(1)+'s;--l:-'+(Math.random()*9).toFixed(1)+'s';$('#uo').appendChild(p)}
  if(cfg.mode=='offline'&&cfg.nick)login(()=>api.invoke('auth:off',cfg.nick),true);try{SN=Snow($('#snow'),110);SNL=Snow($('#lgsnow'),90);if(cfg.snow!==false){SN.start();SNL.start()}}catch{}
  loadV().then(()=>{if(page=='new')go('new')});api.invoke('hw').then(h=>HW=h);
  api.invoke('loaders').then(o=>{LI=o;document.querySelectorAll('[data-lg]').forEach(e=>e.outerHTML=logo(e.dataset.lg))});
- spStep('Почти готово…',92);const left=1100-(Date.now()-t0);if(left>0)await sleep(left);spStep('Готово!',100);await sleep(250);
+ spStep('Почти готово…',92);const left=(cfg.splash===false?0:850)-(Date.now()-t0);if(left>0)await sleep(left);spStep('Готово!',100);if(cfg.splash!==false)await sleep(200);
  const sp=$('#splash');SPL.gone=true;const lg=$('#lg');if(lg&&!lg.classList.contains('hide'))lg.classList.add('lgin');if(logged)appIn();if(sp){sp.classList.add('out');setTimeout(()=>sp.remove&&sp.remove(),700)}})();
 </script></body></html>

@@ -1,6 +1,6 @@
 {
   "name": "mklauncher",
-  "version": "0.6.4",
+  "version": "0.6.7",
   "description": "MKLauncher",
   "main": "main.js",
   "scripts": {
@@ -16,5 +16,5 @@
     "electron-builder": "^25.1.8"
   },
   "repository": "github:milokwela/MKLauncher",
-  "changelog": "Установщик с выбором папки, portable-версия, понятные релизы и удаление"
+  "changelog": "Снег по умолчанию, мастер сборки-дорожка, консоль с логом лаунчера и игры"
 }

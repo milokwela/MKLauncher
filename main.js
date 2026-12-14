@@ -8,6 +8,10 @@ const load=()=>{try{return {...def,...JSON.parse(fs.readFileSync(CFG))}}catch{re
 let win,auth=null,amode='',lastT=0;const LOG=path.join(ROOT,'last.log');
 const ps=s=>String(s).replace(/'/g,"''"),rx=s=>String(s).replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
 const send=(c,d)=>win&&!win.isDestroyed()&&win.webContents.send(c,d);
+const LLOG=path.join(ROOT,'launcher.log');
+function llog(lvl,msg){try{fs.appendFileSync(LLOG,'['+new Date().toLocaleTimeString('ru-RU')+'] '+lvl+' '+msg+'\n')}catch{}try{send('log',{lvl,msg})}catch{}}
+process.on('uncaughtException',e=>llog('CRASH',(e&&e.stack)||e));
+process.on('unhandledRejection',e=>llog('ERR','промис: '+((e&&e.stack)||e)));
 const task=(l,p)=>{const n=Date.now();if(p!=null&&p<1&&n-lastT<90)return;lastT=n;send('task',{l,p:p==null?null:Math.min(1,p)})},taskEnd=()=>send('task',null);
 const H={'User-Agent':'MKLauncher/'+app.getVersion()};
 const nf=async(u,t,x={})=>{try{return await net.fetch(u,{headers:{...H,...x},signal:AbortSignal.timeout(t)})}catch(e){throw new Error('Нет связи с '+new URL(u).host+' ('+(e.cause?.code||e.message)+'). Проверь интернет или VPN')}};
@@ -19,6 +23,8 @@ const dl=async(u,f,t=300000,lab)=>{const r=await nf(u,t);if(!r.ok)throw new Erro
   else parts.push(Buffer.from(await r.arrayBuffer()));
   fs.mkdirSync(path.dirname(f),{recursive:true});fs.writeFileSync(f,Buffer.concat(parts))};
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+function recSrc(name,key,src){try{const f=path.join(ROOT,'instances',path.basename(String(name)),'sources.json');let o={};try{o=JSON.parse(fs.readFileSync(f,'utf8'))}catch{}o[key]=src;fs.writeFileSync(f,JSON.stringify(o))}catch{}}
+function readSrc(name){try{return JSON.parse(fs.readFileSync(path.join(ROOT,'instances',path.basename(String(name)),'sources.json'),'utf8'))}catch{return {}}}
 async function unzip(z,dir){fs.mkdirSync(dir,{recursive:true});
   const t=path.join(process.env.SystemRoot||'C:\\Windows','System32','tar.exe');
   try{await run(t,['-xf',z,'-C',dir],{maxBuffer:1e8})}catch{await run('powershell',['-NoProfile','-Command',`Expand-Archive -Force '${ps(z)}' '${ps(dir)}'`])}}
@@ -144,6 +150,7 @@ async function modPut(id,b,seen,depth){
   const f=v.files.find(x=>x.primary)||v.files[0];
   const out=path.join(ROOT,'instances',b.name,'mods',f.filename);
   if(!fs.existsSync(out))await dl(f.url,out,300000,'Мод '+f.filename);
+  recSrc(b.name,'mods/'+f.filename,'mr');
   const deps=[];
   if(depth<3)for(const d of v.dependencies||[])if(d.dependency_type==='required'&&d.project_id){try{const r=await modPut(d.project_id,b,seen,depth+1);if(r){deps.push(r.file)}}catch{}}
   return {file:f.filename,ver:v.version_number,deps};}
@@ -169,7 +176,7 @@ async function cfPut(id,b,seen,depth){
   const f=(d.data||[]).find(x=>x.isAvailable!==false);if(!f)return null;
   const url=f.downloadUrl||`https://edge.forgecdn.net/files/${Math.floor(f.id/1000)}/${f.id%1000}/${encodeURIComponent(f.fileName)}`;
   const out=path.join(ROOT,'instances',b.name,'mods',f.fileName);
-  if(!fs.existsSync(out))await dl(url,out,300000,'Мод '+f.fileName);
+  if(!fs.existsSync(out))await dl(url,out,300000,'Мод '+f.fileName);recSrc(b.name,'mods/'+f.fileName,'cf');
   const deps=[];if(depth<3)for(const x of f.dependencies||[])if(x.relationType===3){try{const r=await cfPut(x.modId,b,seen,depth+1);if(r)deps.push(r.file)}catch{}}
   return {file:f.fileName,ver:f.displayName||f.fileName,deps};}
 async function cfPutKind(id,b,kind){const d=await CF(`/mods/${id}/files?gameVersion=${encodeURIComponent(b.mc)}&pageSize=10`),f=(d.data||[]).find(x=>x.isAvailable!==false);if(!f)return null;
@@ -179,7 +186,7 @@ async function cfPutKind(id,b,kind){const d=await CF(`/mods/${id}/files?gameVers
     const root=find(x,0);if(!root)throw new Error('в архиве не найден мир (level.dat)');
     let nm=(root===x?(f.displayName||'World'):path.basename(root)).replace(/[<>:"/\\|?*]/g,'').trim().slice(0,40)||'World';const saves=path.join(instDir(b.name),'saves');fs.mkdirSync(saves,{recursive:true});let n=nm,i=2;while(fs.existsSync(path.join(saves,n)))n=nm+' '+i++;
     fs.cpSync(root,path.join(saves,n),{recursive:true});fs.rmSync(tmp,{recursive:true,force:true});return {file:n,ver:f.displayName||'',deps:[]}}
-  const out=path.join(instDir(b.name),KDIR[kind],f.fileName);if(!fs.existsSync(out))await dl(url,out,300000,'Скачиваю '+f.fileName);return {file:f.fileName,ver:f.displayName||f.fileName,deps:[]}}
+  const out=path.join(instDir(b.name),KDIR[kind],f.fileName);if(!fs.existsSync(out))await dl(url,out,300000,'Скачиваю '+f.fileName);recSrc(b.name,KDIR[kind]+'/'+f.fileName,'cf');return {file:f.fileName,ver:f.displayName||f.fileName,deps:[]}}
 ipcMain.handle('cf:install',async(_,id,b,kind)=>{try{const r=(kind&&kind!=='mods')?await cfPutKind(id,b,kind):await cfPut(id,b,new Set(),0);if(!r)throw new Error('Нет файла для этой сборки');return r}finally{taskEnd()}});
 
 /* ---------- содержимое сборки ---------- */
@@ -207,6 +214,7 @@ ipcMain.handle('inst:meta',async(_,name,kind,b)=>{
   const out={};for(const [file,h] of Object.entries(hs)){const v=vm[h];if(!v)continue;const p=pm[v.project_id]||{};out[file]={project_id:v.project_id,slug:p.slug||'',title:p.title||v.name,icon:p.icon_url||'',desc:p.description||'',version:v.version_number,vid:v.id}}
   if(b){try{const up=await mrPost('https://api.modrinth.com/v2/version_files/update',{hashes,algorithm:'sha1',loaders:KLDF(b,kind),game_versions:[b.mc]});
     for(const [file,h] of Object.entries(hs)){const u=up[h],o=out[file];if(u&&o&&u.id!==o.vid){const f=u.files.find(x=>x.primary)||u.files[0];o.update={vid:u.id,version:u.version_number,url:f.url,filename:f.filename}}}}catch{}}
+  const srcs=readSrc(name);for(const it of items){const k=(KDIR[kind]||'mods')+'/'+it.file;out[it.file]=Object.assign({},out[it.file]||{},{src:srcs[k]||(out[it.file]?'mr':'')})}
   return out});
 ipcMain.handle('inst:update',async(_,name,kind,items)=>{try{const d=path.join(instDir(name),KDIR[kind]||'mods');let n=0;
   for(const it of items||[]){if(!/^https:\/\/cdn\.modrinth\.com\//.test(it.url||''))continue;const old=path.join(d,path.basename(it.file)),dis=/\.disabled$/i.test(it.file),nw=path.join(d,path.basename(it.filename)+(dis?'.disabled':''));
@@ -216,7 +224,7 @@ ipcMain.handle('inst:remove',async(_,name,kind,file)=>{const f=path.join(instDir
 ipcMain.handle('inst:folder',(_,name,kind)=>{const d=path.join(instDir(name),kind==='worlds'?'saves':(KDIR[kind]||''));fs.mkdirSync(d,{recursive:true});return shell.openPath(d)});
 ipcMain.handle('build:rename',(_,a,b)=>{const from=instDir(a),to=instDir(b);if(from===to)return true;if(fs.existsSync(to))throw new Error('Сборка с таким названием уже есть');if(fs.existsSync(from))fs.renameSync(from,to);return true});
 async function putKind(id,b,kind){const v=(await J(`https://api.modrinth.com/v2/project/${id}/version?game_versions=${encodeURIComponent(JSON.stringify([b.mc]))}&loaders=${encodeURIComponent(JSON.stringify(KLDF(b,kind)))}`))[0];if(!v)return null;
-  const f=v.files.find(x=>x.primary)||v.files[0],out=path.join(instDir(b.name),KDIR[kind],f.filename);if(!fs.existsSync(out))await dl(f.url,out,300000,'Скачиваю '+f.filename);return {file:f.filename,ver:v.version_number,deps:[]}}
+  const f=v.files.find(x=>x.primary)||v.files[0],out=path.join(instDir(b.name),KDIR[kind],f.filename);if(!fs.existsSync(out))await dl(f.url,out,300000,'Скачиваю '+f.filename);recSrc(b.name,KDIR[kind]+'/'+f.filename,'mr');return {file:f.filename,ver:v.version_number,deps:[]}}
 ipcMain.handle('inst:add',async(_,id,b,kind)=>{try{const r=kind==='mods'?await modPut(id,b,new Set(),0):await putKind(id,b,kind);if(!r)throw new Error('Нет версии для этой сборки');return r}finally{taskEnd()}});
 ipcMain.handle('perf:info',async(_,b)=>{const slugs=PERF[b.loader]||[];if(!slugs.length)return [];let ps=[];try{ps=await J('https://api.modrinth.com/v2/projects?ids='+encodeURIComponent(JSON.stringify(slugs)),15000)}catch{}
   const by={};for(const p of ps)by[p.slug]=p;return slugs.map(sl=>({slug:sl,title:(by[sl]&&by[sl].title)||sl,icon:(by[sl]&&by[sl].icon_url)||'',desc:(by[sl]&&by[sl].description)||''}))});
@@ -341,11 +349,11 @@ ipcMain.handle('launch',async(_,b)=>{
     cl.on('progress',e=>task(`Загрузка файлов игры: ${e.task}/${e.total}`,e.total?e.task/e.total:null));
     cl.on('debug',wl);
     cl.on('data',d=>{wl(d);if(/authlib-injector/i.test(String(d)))wl('>>> модуль скинов подключён');if(!started){started=true;startPlay();taskEnd();send('prog','Игра запущена ✔');send('game',{s:'start',name:b.name});try{if(c.afterLaunch==='minimize'&&win)win.minimize();else if(c.afterLaunch==='close')setTimeout(()=>app.quit(),2500)}catch{}}});
-    cl.on('close',k=>{endPlay();fin();try{if(c.afterLaunch==='minimize'&&win){win.restore();win.show()}}catch{}setTimeout(bgCheck,4000);stopSS();if(inj&&k&&Date.now()-t0<30000){try{fs.writeFileSync(FLG,JSON.stringify({...flags(),noInj:true}))}catch{}send('note','Игра не запустилась с модулем скинов — отключил его. Скин останется через ресурспак. Запусти ещё раз.')}taskEnd();send('prog','Игра закрыта (код '+k+')'+(k?' — лог: '+LOG:''));send('game',{s:'stop',name:b.name})});
+    cl.on('close',k=>{endPlay();fin();try{if(c.afterLaunch==='minimize'&&win){win.restore();win.show()}}catch{}setTimeout(bgCheck,4000);stopSS();if(inj&&k&&Date.now()-t0<30000){try{fs.writeFileSync(FLG,JSON.stringify({...flags(),noInj:true}))}catch{}send('note','Игра не запустилась с модулем скинов — отключил его. Скин останется через ресурспак. Запусти ещё раз.')}taskEnd();send('prog','Игра закрыта (код '+k+')'+(k?' — лог: '+LOG:''));if(k)llog('ERR','игра закрылась с кодом '+k+' (лог игры: '+LOG+')');send('game',{s:'stop',name:b.name})});
     task('Запускаю игру…',null);t0=Date.now();
     const p=await cl.launch({authorization:auth,root:ROOT,javaPath:jp,version,memory:{max:ram+'M',min:Math.max(1024,Math.floor(ram/2))+'M'},customArgs:jvm,customLaunchArgs:ga,detached:true,...(wnd?{window:wnd}:{}),overrides:{gameDirectory:dir}});
     if(!p)throw new Error('Не удалось запустить (проверь путь к Java)');
-  }catch(e){endPlay();fin();stopSS();taskEnd();send('game',{s:'stop',name:b.name});throw e}
+  }catch(e){llog('ERR','запуск: '+((e&&e.stack)||(e&&e.message)||e));endPlay();fin();stopSS();taskEnd();send('game',{s:'stop',name:b.name});throw e}
 });
 
 /* ---------- обновления ---------- */
@@ -474,6 +482,11 @@ ipcMain.handle('build:create',(_,n)=>{const base=String(n||'Сборка').repla
 ipcMain.handle('upd:last',()=>{const rd=f=>{try{return JSON.parse(fs.readFileSync(path.join(ROOT,f),'utf8'))}catch{return null}};
   let checked=null;try{checked=+fs.readFileSync(path.join(ROOT,'lastcheck.json'),'utf8')||null}catch{}
   const u=rd('lastupd.json');return {checked,updated:u}});
+/* ---------- консоль ---------- */
+const tailF=(f,n)=>{try{return fs.readFileSync(f,'utf8').split(/\r?\n/).filter(Boolean).slice(-n)}catch{return []}};
+ipcMain.handle('console:get',()=>({launcher:tailF(LLOG,500),game:tailF(LOG,500)}));
+ipcMain.handle('console:dir',()=>shell.openPath(ROOT));
+ipcMain.handle('log:write',(_,lvl,msg)=>{llog(String(lvl).slice(0,8),String(msg).slice(0,2000));return true});
 /* ---------- прочее ---------- */
 ipcMain.handle('app:info',()=>({root:ROOT,version:app.getVersion()}));
 ipcMain.handle('app:dir',()=>shell.openPath(ROOT));

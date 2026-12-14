@@ -10,12 +10,12 @@ aside{width:285px;background:rgba(10,8,16,.95);padding:18px 14px;display:flex;fl
 .usr img{width:42px;height:42px;border-radius:10px;image-rendering:pixelated}.usr .un{flex:1;font-weight:600;overflow:hidden;text-overflow:ellipsis}
 .nav{display:flex;gap:14px;align-items:center;padding:11px 16px;border-radius:14px;cursor:pointer;font-size:16px;color:#cfcfd8}
 .nav svg,.card h3 svg{color:var(--ac)}.nav:hover{background:#ffffff10}.nav.on{background:#ffffff1c;border:1px solid #ffffff30;box-shadow:0 0 14px var(--ac)}.sp{flex:1}
-main{flex:1;position:relative;background:linear-gradient(#0007,#000b),url(assets/bg.png) center/cover;padding:46px 34px 56px;overflow:auto}
+main{flex:1;position:relative;background:linear-gradient(160deg,#0b0912,#15101f 55%,#0b0912);padding:46px 34px 56px;overflow:auto}
 .top{position:absolute;top:0;left:0;right:0;height:38px;-webkit-app-region:drag;text-align:right;z-index:5}
 .top b{-webkit-app-region:no-drag;display:inline-block;width:46px;cursor:pointer;line-height:38px;text-align:center}.top b:hover{background:#ffffff20}
 h1{font-size:54px;margin:40px 0 0;background:linear-gradient(#fff,#999);-webkit-background-clip:text;color:transparent}h1.h2{font-size:38px;margin:30px 0 18px}
 .sub{font-size:20px;color:#ccc;margin-bottom:28px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:start}
-.card{background:rgba(20,16,32,.78);backdrop-filter:blur(10px);border:1px solid #ffffff1c;border-radius:24px;padding:18px}
+.card{background:rgba(20,16,32,.78);border:1px solid #ffffff1c;border-radius:24px;padding:18px}
 .card h3{margin:0 0 12px;display:flex;gap:10px;align-items:center}.row{display:flex;align-items:center;gap:14px;padding:10px;border-radius:14px;background:#ffffff08;margin-bottom:8px}
 .row .t{flex:1;min-width:0}.row small{color:#aaa}.row>img{width:52px;height:52px;border-radius:10px}
 button,select,input{background:#ffffff14;border:1px solid #ffffff25;color:#fff;border-radius:12px;padding:10px 16px;font-size:15px;outline:none}
@@ -39,7 +39,7 @@ button.p.ld::after{border-color:#0004;border-top-color:#000}
 .sk{height:72px;border-radius:14px;background:linear-gradient(90deg,#ffffff08,#ffffff1a,#ffffff08);background-size:200% 100%;animation:sh 1.2s infinite;margin-bottom:8px}@keyframes sh{to{background-position:-200% 0}}
 #ub{display:none;align-items:center;gap:14px;background:var(--ac);color:#000;padding:8px 16px;border-radius:14px;margin-bottom:10px;font-weight:600}#ub *{color:#000}#ub button{background:#0003}
 #pop{display:none;position:fixed;background:#1a1626;border:1px solid #ffffff30;border-radius:12px;z-index:20;padding:4px}#pop div{display:flex;gap:10px;padding:9px 14px;cursor:pointer;border-radius:8px}#pop div:hover{background:#ffffff18}
-#lg{position:fixed;inset:0;background:var(--bg) url(assets/bg.png) center/cover;z-index:9;display:flex;align-items:center;justify-content:center}
+#lg{position:fixed;inset:0;background:var(--bg);z-index:9;display:flex;align-items:center;justify-content:center}
 #lg .card{width:420px;text-align:center;padding:30px}#lg img{width:100px}
 .lgo{display:inline-flex;width:30px;height:30px}.lgo svg{width:100%;height:100%}.bi{width:52px;height:52px;border-radius:14px;background:#ffffff10;display:flex;align-items:center;justify-content:center;flex:none}
 .lts{display:flex;gap:10px;flex-wrap:wrap}.lt{display:flex;flex-direction:column;align-items:center;gap:8px;padding:14px 10px;border-radius:18px;border:2px solid #ffffff1a;background:#ffffff08;cursor:pointer;flex:1;min-width:92px}
@@ -68,7 +68,7 @@ button,.nav{position:relative;overflow:hidden}button:active,.nav:active{transfor
 :root{--e:cubic-bezier(.22,1,.36,1)}
 ::-webkit-scrollbar{width:10px}::-webkit-scrollbar-thumb{background:#ffffff22;border-radius:10px;border:3px solid transparent;background-clip:content-box}::-webkit-scrollbar-thumb:hover{background:#ffffff40;background-clip:content-box;border:3px solid transparent}
 main{scroll-behavior:smooth}#pg{position:relative;z-index:1;transition:opacity .2s var(--e),transform .2s var(--e)}#pg.out{opacity:0;transform:translateY(10px);transition:opacity .12s,transform .12s}
-main::before{content:"";position:fixed;left:285px;top:0;right:0;bottom:0;background:radial-gradient(ellipse at 25% 15%,color-mix(in srgb,var(--ac) 38%,transparent),transparent 58%),radial-gradient(ellipse at 85% 85%,color-mix(in srgb,#d946ef 30%,transparent),transparent 55%);opacity:0;transition:opacity .7s var(--e);pointer-events:none;z-index:0}main.skp::before{opacity:1}
+main::before{content:"";position:fixed;left:285px;top:0;right:0;bottom:0;background:radial-gradient(ellipse at 25% 15%,color-mix(in srgb,var(--ac) 38%,transparent),transparent 58%),radial-gradient(ellipse at 85% 85%,color-mix(in srgb,#d946ef 30%,transparent),transparent 55%);opacity:0;transition:opacity .7s var(--e);pointer-events:none;z-index:0}main.skp::before{opacity:0}
 .pt{display:none;position:fixed;width:5px;height:5px;border-radius:50%;background:var(--ac);opacity:0;pointer-events:none;left:calc(285px + var(--x));bottom:-10px;animation:flt var(--d) linear infinite;animation-delay:var(--l);box-shadow:0 0 8px var(--ac);z-index:0}main.skp .pt{display:block}
 @keyframes flt{0%{transform:translateY(0);opacity:0}12%{opacity:.8}100%{transform:translateY(-105vh) translateX(40px);opacity:0}}
 .skh{display:flex;align-items:center;gap:16px;margin:26px 0 20px}.skh .tip{margin-top:2px}.skic{width:58px;height:58px;border-radius:18px;background:linear-gradient(135deg,color-mix(in srgb,var(--ac) 55%,#000),color-mix(in srgb,var(--ac) 25%,#000));display:flex;align-items:center;justify-content:center;box-shadow:0 0 24px color-mix(in srgb,var(--ac) 45%,transparent)}.skic svg{color:#fff}
@@ -107,7 +107,7 @@ main::before{content:"";position:fixed;left:285px;top:0;right:0;bottom:0;backgro
 @keyframes pulse{50%{transform:scale(1.07)}}.spn2{font-size:30px;font-weight:700;letter-spacing:1px}
 .spbar{height:5px;border-radius:5px;background:#ffffff1c;overflow:hidden;margin:18px 0 10px}.spbar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--ac),#d946ef,var(--ac));background-size:200% 100%;animation:shift 1.4s linear infinite;border-radius:5px;transition:width .45s var(--e)}
 @keyframes shift{to{background-position:-200% 0}}.sps{color:#bbb;font-size:14px;height:20px}
-#gl{position:fixed;inset:0;z-index:60;background:#05030acc;backdrop-filter:blur(8px);display:none;align-items:center;justify-content:center;opacity:0;transition:opacity .35s}#gl.on{opacity:1}
+#gl{position:fixed;inset:0;z-index:60;background:#05030acc;display:none;align-items:center;justify-content:center;opacity:0;transition:opacity .35s}#gl.on{opacity:1}
 .glc{width:380px;text-align:center;background:rgba(22,17,36,.94);border:1px solid #ffffff22;border-radius:28px;padding:30px;box-shadow:0 20px 80px #000a,0 0 60px color-mix(in srgb,var(--ac) 25%,transparent);animation:pop .45s var(--e)}
 .glr{width:96px;height:96px;transform:rotate(-90deg);margin-bottom:8px}.glr circle{fill:none;stroke-width:5}.glr .bg{stroke:#ffffff22}.glr .fg{stroke:var(--ac);stroke-linecap:round;stroke-dasharray:213.6;stroke-dashoffset:160;transition:stroke-dashoffset .25s,stroke .3s}.glr.ind{animation:spin 1.1s linear infinite}
 .glc h2{margin:6px 0}.gls{color:#ccc;min-height:22px}.glb{height:6px;border-radius:6px;background:#ffffff18;margin:16px 0 12px;overflow:hidden}.glb i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--ac),#d946ef);transition:width .25s}
@@ -132,9 +132,9 @@ main::before{content:"";position:fixed;left:285px;top:0;right:0;bottom:0;backgro
 .tb{margin-bottom:14px}.tb .l{display:flex;justify-content:space-between;margin-bottom:5px;gap:10px}.tb .r{height:10px;border-radius:10px;background:#ffffff14;overflow:hidden}.tb .r i{display:block;height:100%;width:0;border-radius:10px;background:linear-gradient(90deg,var(--ac),#d946ef);transition:width 1.1s var(--e)}
 .usr.on{background:#ffffff14;border-radius:14px}
 .stars{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:0;border-radius:inherit}.v3{z-index:1}
-.fs{position:absolute;left:var(--x);top:-14px;width:var(--s);height:var(--s);background:#fff;clip-path:polygon(50% 0,60% 40%,100% 50%,60% 60%,50% 100%,40% 60%,0 50%,40% 40%);opacity:0;animation:fall var(--d) linear infinite,twk 1.8s ease-in-out infinite;animation-delay:var(--l),0s;filter:drop-shadow(0 0 5px #fff)}
+.fs{position:absolute;left:var(--x);top:-14px;width:var(--s);height:var(--s);background:#fff;clip-path:polygon(50% 0,60% 40%,100% 50%,60% 60%,50% 100%,40% 60%,0 50%,40% 40%);opacity:0;animation:fall var(--d) linear infinite;animation-delay:var(--l);}
 .fs:nth-child(3n){background:var(--ac)}.fs:nth-child(5n){background:#f0abfc}
-@keyframes fall{0%{transform:translate(0,0);opacity:0}8%{opacity:.95}90%{opacity:.9}100%{transform:translate(var(--dx),680px);opacity:0}}@keyframes twk{50%{filter:drop-shadow(0 0 10px #fff) brightness(1.6)}}
+@keyframes fall{0%{transform:translate(0,0);opacity:0}8%{opacity:.95}90%{opacity:.9}100%{transform:translate(var(--dx),680px);opacity:0}}
 .shoot{position:absolute;top:var(--t);left:-30%;width:140px;height:2px;background:linear-gradient(90deg,transparent,#fff);opacity:0;animation:sht 7s linear infinite;animation-delay:var(--l)}
 @keyframes sht{0%{transform:translate(0,0) rotate(22deg);opacity:0}3%{opacity:1}13%{transform:translate(720px,290px) rotate(22deg);opacity:0}100%{opacity:0}}
 .pose{position:absolute;top:14px;left:10px;right:10px;display:flex;gap:6px;justify-content:center;z-index:4;flex-wrap:wrap}.pose button{padding:6px 14px;font-size:13px;border-radius:20px;background:#ffffff12}.pose button.on{background:var(--ac);color:#000;font-weight:700;border:0;box-shadow:0 4px 18px color-mix(in srgb,var(--ac) 50%,transparent)}
@@ -155,13 +155,13 @@ body.pre aside{transform:translateX(-60px);opacity:0}body.pre main{opacity:0;tra
 body:not(.pre) .nav{animation:navin .7s var(--e) backwards;animation-delay:calc(var(--i,0)*.07s + .3s)}@keyframes navin{from{opacity:0;transform:translateX(-26px)}}
 #snow{position:fixed;inset:0;z-index:0;pointer-events:none}
 #lg{overflow:hidden;background:var(--bg);transition:opacity .7s var(--e),transform .8s var(--e)}#lg.hide{opacity:0;transform:scale(1.05);pointer-events:none}
-.lgbg{position:absolute;inset:-4%;background:url(assets/bg.png) center/cover;animation:kb 26s ease-in-out infinite alternate}@keyframes kb{from{transform:scale(1.02)}to{transform:scale(1.14) translate(-2%,-1.5%)}}
+.lgbg{position:absolute;inset:-4%;background:radial-gradient(ellipse at 30% 20%,color-mix(in srgb,var(--ac) 22%,transparent),transparent 60%),radial-gradient(ellipse at 80% 90%,#d946ef22,transparent 55%),#0b0912;animation:kb 26s ease-in-out infinite alternate}@keyframes kb{from{transform:scale(1.02)}to{transform:scale(1.14) translate(-2%,-1.5%)}}
 #lg::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 40%,transparent 0,#0009 80%),linear-gradient(#0008,#000c);z-index:1}
 .lgaur{position:absolute;inset:0;z-index:1;pointer-events:none;mix-blend-mode:screen}.lgaur i{position:absolute;border-radius:50%;filter:blur(70px);opacity:.5;animation:aur 14s ease-in-out infinite alternate}
 .lgaur i:nth-child(1){width:520px;height:520px;left:8%;top:5%;background:var(--ac)}.lgaur i:nth-child(2){width:460px;height:460px;right:6%;bottom:2%;background:#d946ef;animation-delay:-5s}.lgaur i:nth-child(3){width:380px;height:380px;left:42%;top:55%;background:#22d3ee;opacity:.28;animation-delay:-9s}
 @keyframes aur{from{transform:translate(0,0) scale(1)}to{transform:translate(60px,-50px) scale(1.25)}}
-#lgsnow{position:absolute;inset:0;z-index:2;pointer-events:none}.lgpt{position:absolute;inset:0;z-index:2;pointer-events:none;overflow:hidden}.lgpt .fs{animation-name:fall2,twk}@keyframes fall2{0%{transform:translate(0,0);opacity:0}8%{opacity:.95}90%{opacity:.9}100%{transform:translate(var(--dx),110vh);opacity:0}}
-.lgc{position:relative;z-index:3;width:430px;padding:32px 34px 26px;text-align:center;border-radius:30px;background:rgba(18,13,30,.68);backdrop-filter:blur(22px) saturate(1.3);border:1px solid #ffffff26;box-shadow:0 30px 100px #000b,0 0 80px color-mix(in srgb,var(--ac) 22%,transparent);opacity:0;transform:scale(.94) translateY(24px);transition:opacity .8s var(--e),transform .9s var(--e)}
+#lgsnow{position:absolute;inset:0;z-index:2;pointer-events:none}.lgpt{position:absolute;inset:0;z-index:2;pointer-events:none;overflow:hidden}.lgpt .fs{animation-name:fall2}@keyframes fall2{0%{transform:translate(0,0);opacity:0}8%{opacity:.95}90%{opacity:.9}100%{transform:translate(var(--dx),110vh);opacity:0}}
+.lgc{position:relative;z-index:3;width:430px;padding:32px 34px 26px;text-align:center;border-radius:30px;background:rgba(18,13,30,.68);border:1px solid #ffffff26;box-shadow:0 30px 100px #000b,0 0 80px color-mix(in srgb,var(--ac) 22%,transparent);opacity:0;transform:scale(.94) translateY(24px);transition:opacity .8s var(--e),transform .9s var(--e)}
 #lg.lgin .lgc{opacity:1;transform:none}.lgc>*:not(.lgok){opacity:0;transform:translateY(16px)}#lg.lgin .lgc>*:not(.lgok){animation:lgup .7s var(--e) forwards;animation-delay:calc(var(--i,0)*.09s + .25s)}@keyframes lgup{to{opacity:1;transform:none}}
 .lgc.shake{animation:shake .45s}@keyframes shake{20%,60%{transform:translateX(-9px)}40%,80%{transform:translateX(9px)}}
 .lgl{position:relative;width:128px;height:128px;margin:0 auto 6px;display:flex;align-items:center;justify-content:center}.lgl img{width:96px;animation:flo 5s ease-in-out infinite;filter:drop-shadow(0 0 20px var(--ac))}@keyframes flo{50%{transform:translateY(-7px) scale(1.04)}}
@@ -188,9 +188,9 @@ body:not(.pre) .nav{animation:navin .7s var(--e) backwards;animation-delay:calc(
 .vlat{display:flex;align-items:center;gap:16px;padding:18px 20px;border-radius:20px;border:2px solid #ffffff1a;cursor:pointer;background:linear-gradient(120deg,#ffffff0a,color-mix(in srgb,var(--ac) 18%,transparent));transition:all .3s var(--e);margin:10px 0 14px}.vlat:hover{transform:translateY(-2px)}.vlat.on{border-color:var(--ac);box-shadow:0 0 28px color-mix(in srgb,var(--ac) 45%,transparent)}.vlat b{font-size:28px;display:block}
 .vch{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0}.vc{padding:10px 18px;border-radius:30px;background:#ffffff0f;border:2px solid #ffffff18;cursor:pointer;transition:all .25s var(--e);animation:pop .4s var(--e) backwards}.vc:hover{transform:translateY(-2px);border-color:#ffffff44}.vc.on{background:var(--ac);color:#000;font-weight:700;border-color:var(--ac)}.vc small{opacity:.7;margin-left:6px}
 .sumc{display:flex;gap:18px;align-items:center;padding:18px;border-radius:20px;background:linear-gradient(120deg,#ffffff0a,color-mix(in srgb,var(--ac) 16%,transparent));margin-bottom:16px}.sumc .bi{width:64px;height:64px;border-radius:18px}.sumc .lgo{width:40px;height:40px}.qk{display:flex;gap:16px;align-items:center;margin-top:18px;padding:16px 18px}.qk>div{flex:1}.qk svg{color:var(--ac)}
-#ins{position:fixed;inset:0;z-index:60;background:#05030acc;backdrop-filter:blur(8px);display:none;align-items:center;justify-content:center;opacity:0;transition:opacity .35s}#ins.on{opacity:1}
+#ins{position:fixed;inset:0;z-index:60;background:#05030acc;display:none;align-items:center;justify-content:center;opacity:0;transition:opacity .35s}#ins.on{opacity:1}
 .isl{text-align:left;margin:14px 0}.isr{display:flex;gap:12px;align-items:center;padding:8px 4px;color:#888;transition:color .3s}.isr.act{color:#fff}.isr.dn{color:#bbb}.isi{width:22px;height:22px;border-radius:50%;border:2px solid #ffffff30;flex:none;position:relative;transition:all .3s}
-.isr.act .isi{border-color:var(--ac) transparent var(--ac) var(--ac);animation:spin .8s linear infinite}.isr.dn .isi{background:var(--ac);border-color:var(--ac)}.isr.dn .isi::after{content:"✓";position:absolute;inset:0;color:#000;font-size:13px;display:flex;align-items:center;justify-content:center;font-weight:700}
+.isr.act .isi{border-color:var(--ac) transparent var(--ac) var(--ac);animation:spin .8s linear infinite}.isr.dn .isi{background:var(--ac);border-color:var(--ac)}.isr.dn .isi::after{content:"";position:absolute;left:8px;top:4px;width:5px;height:10px;border:solid #000;border-width:0 2px 2px 0;transform:rotate(45deg)}
 .cf{position:absolute;left:50%;top:38%;width:8px;height:12px;background:var(--c);opacity:0;animation:cfx 1.5s ease-out forwards}@keyframes cfx{0%{transform:translate(0,0) rotate(0);opacity:1}100%{transform:translate(var(--x),var(--y)) rotate(var(--r));opacity:0}}
 .fav{width:18px;height:18px;border-radius:4px;margin-right:2px}.cat{padding:18px}.srow{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
 .bsel{display:flex;align-items:center;gap:8px;background:#ffffff10;border:1px solid #ffffff25;border-radius:12px;padding:0 6px 0 12px}.bsel select{border:0;background:transparent;padding:10px 6px}
@@ -226,10 +226,36 @@ body.nofx .pt,body.nofx .fs,body.nofx .shoot,body.nofx .spk,body.nofx .lgpt{disp
 .lt2{transition:transform .3s var(--e),border-color .3s,box-shadow .35s,background .3s}.lt2.on{transform:translateY(-2px)}
 .stp .sti b{width:40px;height:40px;font-size:15px}.wzc{padding:6px}.sumc{border:1px solid #ffffff14}
 .accs{margin-bottom:8px}.accs button{flex:1}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+.nav:hover{transform:translateX(3px)}.nav{transition:transform .25s var(--e),background .25s,border-color .25s,box-shadow .3s}
+.wb{display:inline-block;vertical-align:middle}.wmin{width:10px;height:1.5px;background:#ddd}.wmax{width:9px;height:9px;border:1.5px solid #ddd}
+.wx{width:12px;height:12px;background:linear-gradient(45deg,transparent 44%,#ddd 44%,#ddd 56%,transparent 56%),linear-gradient(-45deg,transparent 44%,#ddd 44%,#ddd 56%,transparent 56%)}
+.lgaur{display:none!important}.lgbg{background:#0b0912!important;animation:none!important}.pv{background:#050407!important}
+.sbg{display:inline-flex;align-items:center;gap:6px;font-size:11px;padding:2px 9px;border-radius:12px;background:#ffffff12;color:#ddd;margin-right:6px}.sbg b{display:inline-block;width:8px;height:8px;border-radius:2px}.sbg-mr b{background:#1bd96a}.sbg-cf b{background:#f16436}
+.splogo img{animation:drop 1s cubic-bezier(.3,.9,.4,1) both,pulse 2.4s 1s ease-in-out infinite}
+@keyframes drop{0%{transform:translateY(-340px);opacity:0}65%{transform:translateY(14px);opacity:1}82%{transform:translateY(-7px)}100%{transform:none;opacity:1}}
+.spn2{opacity:0;animation:up .7s var(--e) 1s forwards}
+.wz3{max-width:820px}.wzhd{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
+.wzsp{position:relative;border-radius:26px;padding:22px;overflow:hidden;background:radial-gradient(ellipse at 78% 0%,#2b1d5c66,transparent 60%),radial-gradient(ellipse at 0% 100%,#0d3b4f55,transparent 55%),#04030a;border:1px solid #ffffff12}
+.wzst{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:0}
+.trk{position:relative;z-index:1;display:flex;flex-direction:column;gap:12px}
+.nd{border-radius:20px;background:rgba(14,11,24,.78);border:1px solid #ffffff1a;padding:12px 16px;transition:border-color .45s var(--e),box-shadow .45s,opacity .45s,transform .45s var(--e);animation:up .5s var(--e) backwards;animation-delay:calc(var(--i)*.07s)}
+.nd.todo{opacity:.38;transform:scale(.98)}.nd.todo .ndh{pointer-events:none}
+.nd.done{cursor:pointer}.nd.done:hover{border-color:var(--ac);transform:translateX(4px)}
+.nd.cur{border-color:var(--ac);box-shadow:0 0 34px color-mix(in srgb,var(--ac) 32%,transparent);padding:20px 22px}
+.ndh{display:flex;align-items:center;gap:14px}
+.ndb{width:32px;height:32px;border-radius:50%;background:#ffffff14;display:flex;align-items:center;justify-content:center;font-weight:700;flex:none;transition:background .4s,color .4s}
+.nd.done .ndb,.nd.cur .ndb{background:var(--ac);color:#000}
+.ndt{flex:1;min-width:0}.ndt b{font-size:16px}.ndt small{display:block;color:#aaa;margin-top:2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ndedit{font-size:12px;color:var(--ac)}
+.ndc{margin-top:16px;animation:up .5s var(--e)}
+.cns .cnh{display:flex;align-items:center;gap:10px;margin-bottom:12px;flex-wrap:wrap}
+.cnb{height:64vh;overflow:auto;background:#06050b;border-radius:16px;padding:12px 14px;font:12px/1.55 Consolas,monospace;color:#cfd3dc;user-select:text;cursor:text}
+.cl{white-space:pre-wrap;word-break:break-all}.cl.er{color:#ff7a8d}.cl.wr{color:#fbbf24}
 </style></head><body data-theme="night" class="pre">
 <aside><img class="lg" src="assets/logo.png"><div class="nm">MKLauncher</div><div class="bt"><span id="vb">Beta</span></div>
 <div class="usr" onclick="go('profile')" title="Профиль"><div id="av"></div><div class="un" id="un">—</div><span id="ed" onclick="event.stopPropagation();showLogin()" title="Сменить ник"></span></div><div id="nav"></div><div class="sp"></div><div id="nav2"></div></aside>
-<main><div class="top"><b onclick="api.invoke('win','min')">—</b><b onclick="api.invoke('win','max')">▢</b><b onclick="api.invoke('win','close')">✕</b></div><div id="ub"></div><div id="pg"></div></main>
+<main><div class="top"><b onclick="api.invoke('win','min')"><i class="wb wmin"></i></b><b onclick="api.invoke('win','max')"><i class="wb wmax"></i></b><b onclick="api.invoke('win','close')"><i class="wb wx"></i></b></div><div id="ub"></div><div id="pg"></div></main>
 <canvas id="snow"></canvas>
 <div id="sb"><svg class="ring" id="rg" viewBox="0 0 24 24"><circle class="bg" cx="12" cy="12" r="8"/><circle class="fg" id="fg" cx="12" cy="12" r="8"/></svg><span id="st">Готов</span><div id="pb"></div></div>
 <div id="ts"></div><div id="pop"></div>
@@ -240,20 +266,20 @@ body.nofx .pt,body.nofx .fs,body.nofx .shoot,body.nofx .spk,body.nofx .lgpt{disp
 <div class="lgs" style="--i:2">Запускай Minecraft по-новому</div>
 <div class="lgtabs" id="lgtabs" style="--i:3"><i></i><button class="on" data-t="ms" onclick="lgTab('ms')">Лицензия</button><button data-t="off" onclick="lgTab('off')">Офлайн</button></div>
 <div class="lgp" style="--i:4"><div class="lgpane on" id="pms"><button class="p lgbtn" onclick="act(this,ms)"><svg width="20" height="20" viewBox="0 0 21 21"><rect x="1" y="1" width="9" height="9" fill="#f25022"/><rect x="11" y="1" width="9" height="9" fill="#7fba00"/><rect x="1" y="11" width="9" height="9" fill="#00a4ef"/><rect x="11" y="11" width="9" height="9" fill="#ffb900"/></svg>Войти через Microsoft</button><div class="tip" style="margin-top:12px">Нужна лицензионная копия Minecraft</div></div>
-<div class="lgpane" id="poff"><div class="lgrec" id="lgrec"></div><div class="fl"><input id="nick" placeholder=" " maxlength="16" autocomplete="off" onkeydown="if(event.key=='Enter')offl()"><label>Ник игрока</label><button class="dice" onclick="lgDice()" title="Случайный ник">🎲</button></div><button class="p lgbtn" onclick="offl()">Играть</button></div></div>
+<div class="lgpane" id="poff"><div class="lgrec" id="lgrec"></div><div class="fl"><input id="nick" placeholder=" " maxlength="16" autocomplete="off" onkeydown="if(event.key=='Enter')offl()"><label>Ник игрока</label><button class="dice" onclick="lgDice()" title="Случайный ник"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="3"/><circle cx="9" cy="9" r="1.2" fill="currentColor"/><circle cx="15" cy="15" r="1.2" fill="currentColor"/><circle cx="12" cy="12" r="1.2" fill="currentColor"/></svg></button></div><button class="p lgbtn" onclick="offl()">Играть</button></div></div>
 <div class="lgerr" id="lgerr" style="--i:5"></div>
 <a id="cx" href="#" style="--i:6;color:#aaa;display:none" onclick="hideLg();return false">Отмена</a>
 <div class="lgok" id="lgok"><svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="28"/><path d="M19 33l9 9 17-19"/></svg><img id="lgokimg" alt=""><b id="lgokt" style="font-size:22px"></b></div>
 </div></div>
 <div id="gl"><div class="glc"><svg class="glr ind" id="glr" viewBox="0 0 80 80"><circle class="bg" cx="40" cy="40" r="34"/><circle class="fg" id="glf" cx="40" cy="40" r="34"/></svg><h2 id="glt">Запуск игры</h2><div class="gls" id="gls">Подготовка…</div><div class="glb"><i id="glp"></i></div><div class="glh" id="glh"></div><button onclick="glHide()">Скрыть</button></div></div>
 <div id="uo"><div class="uoc"><div class="uol"><i></i><i></i><i></i><img src="assets/logo.png"></div><h2>Обновление MKLauncher</h2><div class="uov" id="uov"></div><div class="uon" id="uon"></div><div class="uob"><i id="uop"></i></div><div class="uos" id="uos">Подготовка…</div></div></div>
-<div id="ins"><div class="glc"><svg class="glr ind" id="insr" viewBox="0 0 80 80"><circle class="bg" cx="40" cy="40" r="34"/><circle class="fg" id="insf" cx="40" cy="40" r="34"/></svg><h2 id="inst">Создаю сборку</h2><div class="isl" id="insl"></div><div class="glb"><i id="insp"></i></div><div class="gls" id="inss"></div><div class="btns" id="insb" style="justify-content:center;display:none"><button class="p big" onclick="insPlay()">▶ Играть</button><button onclick="insOpen()">Настроить сборку</button></div></div></div>
+<div id="ins"><div class="glc"><svg class="glr ind" id="insr" viewBox="0 0 80 80"><circle class="bg" cx="40" cy="40" r="34"/><circle class="fg" id="insf" cx="40" cy="40" r="34"/></svg><h2 id="inst">Создаю сборку</h2><div class="isl" id="insl"></div><div class="glb"><i id="insp"></i></div><div class="gls" id="inss"></div><div class="btns" id="insb" style="justify-content:center;display:none"><button class="p big" onclick="insPlay()"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 5v14l11-7z" fill="currentColor"/></svg> Играть</button><button onclick="insOpen()">Настроить сборку</button></div></div></div>
 <div id="pal"></div>
 <div id="splash"><div class="spc"><div class="splogo"><i></i><i></i><img src="assets/logo.png"></div><div class="spn2">MKLauncher</div><div class="spbar"><i id="spi"></i></div><div class="sps" id="sps">Запуск…</div><div class="spt" id="spt"></div><div class="spv" id="spv"></div></div></div>
 <script>
 if(!window.api){document.body.innerHTML='<h2 style="padding:40px">Это приложение для ПК. Запусти файл MKLauncher.bat, а не index.html</h2>';throw 0}
 const $=s=>document.querySelector(s),E=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const IC={home:'<path d="M3 11 12 3l9 8M5 9.5V20h5v-6h4v6h5V9.5"/>',mods:'<path d="M12 3 3 8l9 5 9-5zM3 13l9 5 9-5M3 17.5l9 5 9-5"/>',builds:'<rect x="4" y="4" width="16" height="16" rx="4"/><path d="M12 9v6M9 12h6"/>',plus:'<path d="M12 5v14M5 12h14"/>',
+const IC={term:'<path d="M4 6l5 6-5 6M12 18h8"/>',dice:'<rect x="4" y="4" width="16" height="16" rx="3"/><circle cx="9" cy="9" r="1.2" fill="currentColor"/><circle cx="15" cy="15" r="1.2" fill="currentColor"/><circle cx="12" cy="12" r="1.2" fill="currentColor"/>',palette:'<path d="M12 3a9 9 0 1 0 0 18c1 0 1.5-.7 1.5-1.5 0-.4-.2-.7-.4-1-.2-.3-.4-.6-.4-1 0-.8.7-1.5 1.5-1.5H17a4 4 0 0 0 4-4c0-4.4-4-7-9-7z"/><circle cx="7.5" cy="11" r="1" fill="currentColor"/><circle cx="10" cy="7.5" r="1" fill="currentColor"/><circle cx="15" cy="7.5" r="1" fill="currentColor"/>',x:'<path d="M6 6l12 12M18 6L6 18"/>',swap:'<path d="M4 8h14l-3-3M20 16H6l3 3"/>',chevd:'<path d="M6 9l6 6 6-6"/>',chevl:'<path d="M15 6l-6 6 6 6"/>',chevr:'<path d="M9 6l6 6-6 6"/>',home:'<path d="M3 11 12 3l9 8M5 9.5V20h5v-6h4v6h5V9.5"/>',mods:'<path d="M12 3 3 8l9 5 9-5zM3 13l9 5 9-5M3 17.5l9 5 9-5"/>',builds:'<rect x="4" y="4" width="16" height="16" rx="4"/><path d="M12 9v6M9 12h6"/>',plus:'<path d="M12 5v14M5 12h14"/>',
 set:'<path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/>',user:'<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>',clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
 download:'<path d="M12 4v11M7 11l5 5 5-5M5 20h14"/>',more:'<circle cx="12" cy="5" r="1.6" fill="currentColor"/><circle cx="12" cy="12" r="1.6" fill="currentColor"/><circle cx="12" cy="19" r="1.6" fill="currentColor"/>',
 trash:'<path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/>',search:'<circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/>',folder:'<path d="M3 6h6l2 2h10v11H3z"/>',edit:'<path d="M4 20h4L19 9l-4-4L4 16zM13 7l4 4"/>',
@@ -282,8 +308,8 @@ async function refAv(){if(who.mode=='offline'&&cfg.skinFile){try{const d=await a
  av(who.name)}
 function setPlay(name,on){if(on)BUSYP[name]=1;else delete BUSYP[name];document.querySelectorAll('[data-pl]').forEach(e=>{if(e.dataset.pl==name)e.classList.toggle('ld',on)})}
 api.on('prog',st);api.on('task',setTask);api.on('note',m=>toast(m,'er'));api.on('info',m=>toast(m));api.on('upd:new',showUb);
-api.on('game',g=>{setPlay(g.name,false);if(g.s=='start'){toast('Игра запущена ✔');glDone()}else glHide()});
-function buildNav(){const d=(k,i,n,j)=>`<div class="nav" data-k="${k}" style="--i:${j||0}" onclick="go('${k}')">${ic(i)}${n}</div>`;$('#nav').innerHTML=NAV.map(([k,i,n],j)=>d(k,i,n,j)).join('');$('#nav2').innerHTML=d('set','set','Настройки',NAV.length)}
+api.on('game',g=>{setPlay(g.name,false);if(g.s=='start'){toast('Игра запущена');glDone()}else glHide()});
+function buildNav(){const d=(k,i,n,j)=>`<div class="nav" data-k="${k}" style="--i:${j||0}" onclick="go('${k}')">${ic(i)}${n}</div>`;$('#nav').innerHTML=NAV.map(([k,i,n],j)=>d(k,i,n,j)).join('');$('#nav2').innerHTML=d('console','term','Консоль',NAV.length+1)+d('set','set','Настройки',NAV.length)}
 function nav(){document.querySelectorAll('.nav').forEach(n=>n.classList.toggle('on',n.dataset.k==(page=='build'?'builds':page)));const u=document.querySelector('.usr');if(u)u.classList.toggle('on',page=='profile')}
 function go(p){const same=p===page;page=p;nav();$('main').classList.toggle('skp',p=='skins');const pg=$('#pg');if(same){R[p]();return}pg.classList.add('out');setTimeout(()=>{R[p]();pg.classList.remove('out')},120)}
 function showLogin(){const l=$('#lg');l.style.display='flex';l.classList.remove('hide','lgin');lgErr('');$('#lgok').classList.remove('on');$('#cx').style.display=logged?'inline':'none';lgRec();lgTab(cfg.mode=='offline'?'off':'ms');if(cfg.nick)$('#nick').value=cfg.nick;if(SNL&&cfg.snow!==false)SNL.start();void l.offsetWidth;requestAnimationFrame(()=>l.classList.add('lgin'))}
@@ -314,7 +340,7 @@ const skel=n=>Array(n).fill('<div class="sk"></div>').join('');
 const fmt=n=>n>=1e6?(n/1e6).toFixed(1)+'M':n>=1e3?Math.round(n/1e3)+'K':n||0;
 const R={
 home(){const b=cfg.builds.map((x,i)=>[x,i]).slice(-3).reverse(),lb=cfg.builds.findIndex(x=>x.name==cfg.last),h=cfg.builds[lb>=0?lb:cfg.builds.length-1],hi=cfg.builds.indexOf(h);
- $('#pg').innerHTML=`<h1>MKLauncher</h1><div class="sub">Запускай Minecraft по-новому ✦</div>
+ $('#pg').innerHTML=`<h1>MKLauncher</h1><div class="sub">Запускай Minecraft по-новому </div>
  ${h?`<div class="card hero">${bIcon(h.loader)}<div class="t"><small>Продолжить</small><h2>${E(h.name)}</h2><small>Minecraft ${E(h.mc)} • ${LN[h.loader]||''}</small></div><button class="p big ${BUSYP[h.name]?'ld':''}" data-pl="${E(h.name)}" onclick="play(${hi})">${ic('play',20)}Играть</button></div>`
  :`<div class="card hero"><div class="t"><h2>Начнём?</h2><small>Создай сборку за один клик — лаунчер сам подберёт настройки под твой ПК.</small></div><button class="p big" onclick="go('new')">${ic('plus',20)}Создать сборку</button></div>`}
  <div class="grid"><div class="card"><h3>${ic('clock',26)}Последние сборки</h3>${b.map(([x,i])=>bRow(x,i)).join('')||'<small>Пока пусто — создай сборку</small>'}</div>
@@ -325,6 +351,7 @@ mods(){catPage()},
 skins(){skinsPage()},
 profile(){profilePage()},
 build(){buildPage()},
+console(){consolePage()},
 set(){settingsPage()}
 };
 
@@ -375,7 +402,7 @@ const stJava=()=>{const jm=cfg.javaMode||'auto',auto=cfg.ramAuto!==false,tot=HW?
  +sr('Свои аргументы JVM','Добавятся к набору, например -Dfoo=1',`<input class="wide" value="${E(cfg.jvmArgs||'')}" placeholder="необязательно" onchange="cfg.jvmArgs=this.value.trim();save()">`)
  +sr('Ноутбук: мощная видеокарта','Игра пойдёт на дискретной видеокарте',tgl('gpuAuto',true))};
 const stLook=()=>sr('Тема','Готовые цвета',`<div class="th">${[['night','#a78bfa'],['pink','#ff4fa3'],['green','#4ade80'],['ice','#7dd3fc']].map(([t,c])=>`<i style="background:${c}" onclick="theme('${t}')"></i>`).join('')}</div>`)
- +sr('Свой цвет','Палитра с любым оттенком',`<button class="palb" onclick="palette(event)">🎨 Выбрать</button>`)
+ +sr('Свой цвет','Палитра с любым оттенком',`<button class="palb" onclick="palette(event)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 1 0 0 18c1 0 1.5-.7 1.5-1.5 0-.4-.2-.7-.4-1-.2-.3-.4-.6-.4-1 0-.8.7-1.5 1.5-1.5H17a4 4 0 0 0 4-4c0-4.4-4-7-9-7z"/><circle cx="7.5" cy="11" r="1" fill="currentColor"/><circle cx="10" cy="7.5" r="1" fill="currentColor"/><circle cx="15" cy="7.5" r="1" fill="currentColor"/></svg> Выбрать</button>`)
  +sr('Снег на фоне','',tgl('snow',true,'snowSet(this.checked)'))
  +sr('Звёзды и частицы','Падающие звёзды и светлячки',tgl('fx',true,'applyFx()'))
  +sr('Анимации','Выключи, если лаунчер тормозит',tgl('anim',true,'applyFx()'));
@@ -389,6 +416,17 @@ const stAbout=()=>sr('MKLauncher','Версия <b id="vv"></b>',`<button onclic
  +sr('Сбросить настройки','Сборки и скины останутся',`<button onclick="stReset()">Сбросить</button>`);
 function stReset(){if(!confirm('Сбросить все настройки? Сборки и скины останутся.'))return;for(const k of ['afterLaunch','splash','resW','resH','fullscreen','rd','fps','gm','gameArgs','java','ram','jvmMode','jvmArgs','gpuAuto','snow','fx','anim','autoUpd','theme'])delete cfg[k];cfg.javaMode='auto';cfg.ramAuto=true;document.body.dataset.theme='night';clearAccent();applyFx();toast('Настройки сброшены');stTab(ST.tab)}
 
+/* ----- консоль ----- */
+const CNS={tab:'launcher',iv:0};
+function consolePage(){$('#pg').innerHTML=`<h1 class="h2">Консоль</h1><div class="card cns"><div class="cnh"><div class="tabs" style="margin:0"><button class="on" id="ct-l" onclick="cTab('launcher')">Лаунчер</button><button id="ct-g" onclick="cTab('game')">Игра</button></div><span class="sp"></span><button onclick="cCopy()">Копировать</button><button onclick="api.invoke('console:dir')">Папка логов</button></div><div class="cnb" id="cnb"></div></div>`;
+ $('#ct-l').classList.toggle('on',CNS.tab=='launcher');$('#ct-g').classList.toggle('on',CNS.tab=='game');cLoad();clearInterval(CNS.iv);CNS.iv=setInterval(()=>{if(page!='console'){clearInterval(CNS.iv);return}cLoad()},1500)}
+function cTab(t){CNS.tab=t;$('#ct-l').classList.toggle('on',t=='launcher');$('#ct-g').classList.toggle('on',t=='game');cLoad()}
+async function cLoad(){let d;try{d=await api.invoke('console:get')}catch{return}const pre=$('#cnb');if(!pre||!d)return;const L=d[CNS.tab]||[];const bottom=pre.scrollTop+pre.clientHeight>=pre.scrollHeight-24;
+ pre.innerHTML=L.map(x=>{const c=/CRASH|ERR|Exception|Error|crash|failed|Caused by|закрылась с кодом/i.test(x)?'er':/WARN|warn/.test(x)?'wr':'';return '<div class="cl '+c+'">'+E(x)+'</div>'}).join('')||'<div class="tip">Пока пусто — ошибки и лог игры появятся здесь</div>';
+ if(bottom)pre.scrollTop=pre.scrollHeight}
+function cCopy(){const t=[...document.querySelectorAll('#cnb .cl')].map(e=>e.textContent).join('\n');if(!navigator.clipboard)return er('Копирование недоступно');navigator.clipboard.writeText(t).then(()=>ok('Лог скопирован'),()=>er('Не удалось скопировать'))}
+window.addEventListener('error',e=>{try{api.invoke('log:write','ERR','интерфейс: '+(e.message||'')+' ('+(e.filename||'')+':'+(e.lineno||'')+')')}catch{}});
+window.addEventListener('unhandledrejection',e=>{try{const r=e.reason;api.invoke('log:write','ERR','интерфейс, промис: '+((r&&(r.stack||r.message))||r))}catch{}});
 /* ----- цвет оформления ----- */
 const h2hsl=h=>{const n=parseInt(h.slice(1),16),r=(n>>16&255)/255,g=(n>>8&255)/255,b=(n&255)/255,mx=Math.max(r,g,b),mn=Math.min(r,g,b),d=mx-mn;let H=0;if(d){H=mx==r?((g-b)/d)%6:mx==g?(b-r)/d+2:(r-g)/d+4;H*=60;if(H<0)H+=360}const L=(mx+mn)/2,S=d?d/(1-Math.abs(2*L-1)):0;return [H,S*100,L*100]};
 const hsl2h=(h,s,l)=>{s/=100;l/=100;const k=n=>(n+h/30)%12,a=s*Math.min(l,1-l),f=n=>l-a*Math.max(-1,Math.min(k(n)-3,Math.min(9-k(n),1))),x=v=>Math.round(v*255).toString(16).padStart(2,'0');return '#'+x(f(0))+x(f(8))+x(f(4))};
@@ -404,7 +442,7 @@ const TIPS=['Скин можно сменить в разделе «Скины»
 const GL={on:false},UO={on:false};
 function glShow(name){GL.on=true;const g=$('#gl');g.querySelector('.glc').classList.remove('done');$('#glt').textContent='Запуск «'+name+'»';$('#gls').textContent='Подготовка…';$('#glp').style.width='4%';$('#glh').textContent=TIPS[Math.floor(Math.random()*TIPS.length)];$('#glr').classList.add('ind');$('#glf').style.strokeDashoffset=160;g.style.display='flex';requestAnimationFrame(()=>g.classList.add('on'))}
 function glHide(){GL.on=false;const g=$('#gl');g.classList.remove('on');setTimeout(()=>{if(!GL.on)g.style.display='none'},350)}
-function glDone(){if(!GL.on)return;const g=$('#gl');g.querySelector('.glc').classList.add('done');$('#glt').textContent='Игра запущена ✔';$('#gls').textContent='Приятной игры!';$('#glr').classList.remove('ind');$('#glf').style.strokeDashoffset=0;$('#glp').style.width='100%';setTimeout(glHide,1100)}
+function glDone(){if(!GL.on)return;const g=$('#gl');g.querySelector('.glc').classList.add('done');$('#glt').textContent='Игра запущена';$('#gls').textContent='Приятной игры!';$('#glr').classList.remove('ind');$('#glf').style.strokeDashoffset=0;$('#glp').style.width='100%';setTimeout(glHide,1100)}
 function ovTask(t){if(!t)return;if(UO.on){$('#uos').textContent=t.l;if(t.p!=null)$('#uop').style.width=Math.max(6,t.p*100)+'%'}
  if(GL.on){$('#gls').textContent=t.l;const r=$('#glr');if(t.p==null)r.classList.add('ind');else{r.classList.remove('ind');$('#glf').style.strokeDashoffset=213.6*(1-t.p);$('#glp').style.width=Math.max(4,t.p*100)+'%'}}}
 /* ----- анимация обновления ----- */
@@ -484,7 +522,7 @@ function vis(){const L=cfg.skins||[],q=(SK.q||'').toLowerCase();let a=L.filter(s
 function skList(){SK.list=vis();const i=SK.list.findIndex(s=>s.id==SK.sel);CUR=i>=0?i:0;SK.sel=SK.list[CUR]?SK.list[CUR].id:null;skChips();skCar();skInfo();skUpdate()}
 function skChips(){const c=$('#chp');if(!c)return;const F=[['all','Все','grid'],['recent','Недавние','clock'],['fav','Избранные','heart'],['cat','Каталог','mods']];
  const sub=SK.f=='cat'?`<div class="srcs">${[['players','Игроки Minecraft'],['littleskin','LittleSkin']].map(([k,n])=>`<button class="ch s ${SK.src==k?'on':''}" onclick="skSrc('${k}')">${n}</button>`).join('')}<span class="sep"></span>${SK.src=='players'?PCATS.map(([k,n])=>`<button class="ch s ${SK.cat==k?'on':''}" onclick="skCat('${k}')">${n}</button>`).join(''):[['likes','Популярные'],['time','Новые']].map(([k,n])=>`<button class="ch s ${SK.sort==k?'on':''}" onclick="skSort('${k}')">${n}</button>`).join('')}</div>`:'';
- c.innerHTML=F.map(([k,n,i])=>`<button class="ch ${SK.f==k?'on':''}" onclick="skF('${k}')">${ic(i,18)}${n}</button>`).join('')+`<button class="ch" onclick="act(this,skFile)">${ic('plus',18)}Файл</button><button class="ib" title="Рулетка: случайный скин" onclick="skSpin(this)">🎲</button>`+sub}
+ c.innerHTML=F.map(([k,n,i])=>`<button class="ch ${SK.f==k?'on':''}" onclick="skF('${k}')">${ic(i,18)}${n}</button>`).join('')+`<button class="ch" onclick="act(this,skFile)">${ic('plus',18)}Файл</button><button class="ib" title="Рулетка: случайный скин" onclick="skSpin(this)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="3"/><circle cx="9" cy="9" r="1.2" fill="currentColor"/><circle cx="15" cy="15" r="1.2" fill="currentColor"/><circle cx="12" cy="12" r="1.2" fill="currentColor"/></svg></button>`+sub}
 const skPh=()=>{const q=$('#sq');if(q)q.placeholder=SK.f=='cat'?(SK.src=='players'?'Ник игрока…':'Поиск на LittleSkin…'):'Поиск скинов…'};
 function skF(k){if(SK.f==k)return;SK.f=k;SK.q='';const q=$('#sq');if(q)q.value='';skPh();SK.sel=null;if(k=='cat')skCatLoad();else skList()}
 function skSrc(k){if(SK.src==k)return;SK.src=k;SK.q='';const q=$('#sq');if(q)q.value='';skPh();skCatLoad()}
@@ -501,8 +539,8 @@ async function skMore(){if(SK.more||SK.loading||SK.page>=SK.pages)return;SK.more
  try{const r=await api.invoke('skin:cat',SK.src,SK.q,SK.page+1,{cat:SK.cat,sort:SK.sort});if(my!==CT){SK.more=false;return}SK.page++;const ids=new Set(SK.list.map(s=>s.id));for(const it of r.items){const o=mkCat(it);if(!ids.has(o.id))SK.list.push(o)}skCar()}catch{}SK.more=false}
 function skCar(){const w=$('#rlw');if(!w)return;const L=SK.list;
  if(SK.loading){w.innerHTML='<div class="rl"><div class="spn"></div></div>';const c=$('#rc');if(c)c.textContent='';return}
- if(!L.length){w.innerHTML='<div class="rl"><div class="tip" style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;padding:0 40px">'+(SK.err?'Не удалось загрузить каталог: '+E(SK.err):SK.f=='cat'?'Ничего не найдено':SK.f=='fav'?'Нажми ♥ на карточке, чтобы добавить в избранное':'Тут пока пусто — открой «Каталог» или добавь файл')+'</div></div>';const c=$('#rc');if(c)c.textContent='';return}
- w.innerHTML=`<div class="rl" onwheel="rlWheel(event)">${L.map((s,i)=>`<div class="ri" onclick="skGo(${i})"><div class="rim">${s.cat?`<img src="${E(s.thumb)}" onerror="this.style.opacity=.15">`:`<canvas width="16" height="32" data-i="${s.id}"></canvas>`}</div><small>${E(s.name)}</small>${!s.cat&&cfg.skinId==s.id?'<i class="ck">✓</i>':''}${!s.cat?`<i class="fv ${s.fav?'on':''}" onclick="event.stopPropagation();skFav('${s.id}',this)">♥</i>`:''}</div>`).join('')}</div>`;
+ if(!L.length){w.innerHTML='<div class="rl"><div class="tip" style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;padding:0 40px">'+(SK.err?'Не удалось загрузить каталог: '+E(SK.err):SK.f=='cat'?'Ничего не найдено':SK.f=='fav'?'Нажми на сердце на карточке, чтобы добавить в избранное':'Тут пока пусто — открой «Каталог» или добавь файл')+'</div></div>';const c=$('#rc');if(c)c.textContent='';return}
+ w.innerHTML=`<div class="rl" onwheel="rlWheel(event)">${L.map((s,i)=>`<div class="ri" onclick="skGo(${i})"><div class="rim">${s.cat?`<img src="${E(s.thumb)}" onerror="this.style.opacity=.15">`:`<canvas width="16" height="32" data-i="${s.id}"></canvas>`}</div><small>${E(s.name)}</small>${!s.cat&&cfg.skinId==s.id?'<i class="ck">'+ic('check',12)+'</i>':''}${!s.cat?`<i class="fv ${s.fav?'on':''}" onclick="event.stopPropagation();skFav('${s.id}',this)">${ic('heart',15)}</i>`:''}</div>`).join('')}</div>`;
  rlLayout();drawThumbs()}
 async function drawThumbs(){for(const s of SK.list){if(s.cat)continue;try{const im=await loadImg(s.id),c=document.querySelector('.ri canvas[data-i="'+s.id+'"]');if(c)drawFig(c,im,s.model=='slim')}catch{}}}
 function rlLayout(){const L=SK.list;document.querySelectorAll('.ri').forEach((el,i)=>{const k=i-CUR,a=Math.abs(k);el.style.transform='translateX('+k*122+'px) translateY('+(k==0?-8:0)+'px) translateZ('+-a*90+'px) rotateY('+Math.max(-55,Math.min(55,-k*24))+'deg) scale('+(k==0?1.08:1)+')';
@@ -521,7 +559,7 @@ function skUpdate(){clearTimeout(UT);UT=setTimeout(async()=>{const s=cur();if(!s
 function skInfo(){const s=cur(),box=$('#inf');if(!box)return;
  if(!s){box.innerHTML='<div class="tip" style="padding:14px;text-align:center">'+(SK.loading?'Загружаю…':SK.f=='cat'?'Ничего не найдено':'Выбери скин в рулетке')+'</div>';return}
  const lib=!s.cat,on=lib&&cfg.skinId==s.id;
- box.innerHTML=`<div class="ir"><span class="ed" ${lib?'onclick="skRen()" title="Переименовать"':''}>${ic('edit',24)}</span><div style="flex:1;min-width:0"><b id="skn">${E(s.name)}</b><div class="tip md" onclick="skMd()" title="Нажми, чтобы сменить тип">${s.model=='slim'?'Тонкий скин':'Классический скин'} ⇄</div>${on?'<div class="tip" style="color:var(--ac)">✓ Сейчас активен</div>':''}</div>
+ box.innerHTML=`<div class="ir"><span class="ed" ${lib?'onclick="skRen()" title="Переименовать"':''}>${ic('edit',24)}</span><div style="flex:1;min-width:0"><b id="skn">${E(s.name)}</b><div class="tip md" onclick="skMd()" title="Нажми, чтобы сменить тип">${s.model=='slim'?'Тонкий скин':'Классический скин'} ${ic('swap',14)}</div>${on?'<div class="tip" style="color:var(--ac)">'+ic('check',14)+' Сейчас активен</div>':''}</div>
  ${lib?`<button class="p big" onclick="act(this,skApply)">${ic('check',20)}${who.mode=='ms'?'Загрузить':'Применить'}</button>`:`<button class="p big" onclick="act(this,skInstall)">${ic('download',20)}Установить</button>`}</div>
  ${lib?`<div class="ir2"><button onclick="act(this,skCopy)">${ic('share',18)}Поделиться</button><button onclick="act(this,skSave)">${ic('download',18)}Скачать</button><button onclick="skDel()">${ic('trash',18)}Удалить</button></div><div class="tip" style="margin-top:10px">${who.mode=='ms'?'«Загрузить» отправит скин в твой аккаунт Minecraft.':'Скин видишь только ты. Он включается при запуске игры (офлайн).'}</div>`
  :`<div class="tip" style="margin-top:12px">Источник: ${SK.src=='players'?'игроки Minecraft (Mojang)':'LittleSkin'}. «Установить» добавит скин в твою библиотеку.</div>`}`}
@@ -533,16 +571,16 @@ function skAdd(e){const L=cfg.skins=cfg.skins||[];const old=L.filter(s=>s.name.t
  SK.f='all';SK.q='';const q=$('#sq');if(q)q.value='';skPh();SK.sel=e.id;save();skData().then(()=>skList())}
 async function skFile(){const e=await api.invoke('skin:file');if(!e)return;skAdd(e);ok('Скин «'+e.name+'» добавлен')}
 async function skInstall(){const s=cur();if(!s||!s.cat)return;st('Устанавливаю скин…');const e=await api.invoke('skin:cat-install',s.cat);e.model=s.model||e.model;skAdd(e);ok('Скин «'+e.name+'» установлен — нажми «Применить»')}
-async function skApply(){const s=cur();if(!s||s.cat)return;const r=await api.invoke('skin:apply',s.id,s.model);cfg.skinId=s.id;cfg.skinFile=r=='offline';cfg.skinModel=s.model;save();refAv();ok(r=='ms'?'Скин загружен в аккаунт ✔':'Скин выбран ✔ Появится в игре при запуске');skCar();skInfo()}
+async function skApply(){const s=cur();if(!s||s.cat)return;const r=await api.invoke('skin:apply',s.id,s.model);cfg.skinId=s.id;cfg.skinFile=r=='offline';cfg.skinModel=s.model;save();refAv();ok(r=='ms'?'Скин загружен в аккаунт':'Скин выбран Появится в игре при запуске');skCar();skInfo()}
 async function skCopy(){const s=cur();if(!s)return;await api.invoke('skin:copy',s.id);ok('Скин скопирован в буфер обмена')}
 async function skSave(){const s=cur();if(!s)return;if(await api.invoke('skin:save',s.id,s.name))ok('Скин сохранён')}
 function skDel(){const s=cur();if(!s||s.cat||!confirm('Удалить скин «'+s.name+'» из библиотеки?'))return;api.invoke('skin:rm',s.id);cfg.skins=cfg.skins.filter(x=>x.id!=s.id);if(cfg.skinId==s.id){cfg.skinId='';cfg.skinFile=false;refAv()}SK.sel=null;save();skList()}
 async function skinsPage(){SK.f='all';SK.q='';SK.loading=false;SK.src=SK.src||'players';SK.cat=SK.cat||'all';SK.sort=SK.sort||'likes';const L=cfg.skins=cfg.skins||[];SK.sel=cfg.skinId&&L.find(s=>s.id==cfg.skinId)?cfg.skinId:(L[0]&&L[0].id)||null;
- $('#pg').innerHTML=`<div class="skh"><div class="skic">${ic('skin',30)}</div><div><h1 class="h2" style="margin:0">Скины</h1><div class="tip">Настройте свой скин или выберите из библиотеки</div></div><div class="sp"></div><button class="ib palb" title="Цвет оформления" onclick="palette(event)" style="border-radius:50%;width:46px;height:46px;padding:0">🎨</button><div class="srch">${ic('search',18)}<input id="sq" placeholder="Поиск скинов…" oninput="skQ(this.value)" onkeydown="if(event.key=='Enter')skEnter()"></div></div>
- <div class="skg"><div class="card pv"><div class="stars" id="stars"></div><div class="pose" id="pose">${POSES.map(([k,n])=>`<button data-k="${k}" class="${VS.pose==k?'on':''}" onclick="skPose('${k}')">${n}</button>`).join('')}</div><button class="nv l" onclick="skStep(-1)">‹</button><button class="nv r" onclick="skStep(1)">›</button>
- <div class="v3 ${VS.pose=='fly'?'fly':''}" id="v3"><div class="wind">${Array.from({length:9},(_,i)=>'<i style="--y:'+(12+i*9)+'%;--d:'+(1.1+Math.random()*1.2).toFixed(2)+'s;--l:-'+(Math.random()*2).toFixed(2)+'s"></i>').join('')}</div><div class="glow"></div><div class="gnd"></div><div class="sw" id="sw"><div class="st" id="stg"></div></div><div class="pvl" id="pvl"><div class="spn"></div></div></div>
+ $('#pg').innerHTML=`<div class="skh"><div class="skic">${ic('skin',30)}</div><div><h1 class="h2" style="margin:0">Скины</h1><div class="tip">Настройте свой скин или выберите из библиотеки</div></div><div class="sp"></div><button class="ib palb" title="Цвет оформления" onclick="palette(event)" style="border-radius:50%;width:46px;height:46px;padding:0"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 3a9 9 0 1 0 0 18c1 0 1.5-.7 1.5-1.5 0-.4-.2-.7-.4-1-.2-.3-.4-.6-.4-1 0-.8.7-1.5 1.5-1.5H17a4 4 0 0 0 4-4c0-4.4-4-7-9-7z"/><circle cx="7.5" cy="11" r="1" fill="currentColor"/><circle cx="10" cy="7.5" r="1" fill="currentColor"/><circle cx="15" cy="7.5" r="1" fill="currentColor"/></svg></button><div class="srch">${ic('search',18)}<input id="sq" placeholder="Поиск скинов…" oninput="skQ(this.value)" onkeydown="if(event.key=='Enter')skEnter()"></div></div>
+ <div class="skg"><div class="card pv"><div class="stars" id="stars"></div><div class="pose" id="pose">${POSES.map(([k,n])=>`<button data-k="${k}" class="${VS.pose==k?'on':''}" onclick="skPose('${k}')">${n}</button>`).join('')}</div><button class="nv l" onclick="skStep(-1)">${ic('chevl',20)}</button><button class="nv r" onclick="skStep(1)">${ic('chevr',20)}</button>
+ <div class="v3 ${VS.pose=='fly'?'fly':''}" id="v3"><div class="wind">${Array.from({length:9},(_,i)=>'<i style="--y:'+(12+i*9)+'%;--d:'+(1.1+Math.random()*1.2).toFixed(2)+'s;--l:-'+(Math.random()*2).toFixed(2)+'s"></i>').join('')}</div><div class="gnd"></div><div class="sw" id="sw"><div class="st" id="stg"></div></div><div class="pvl" id="pvl"><div class="spn"></div></div></div>
  <div class="tools"><button class="ib ${VS.auto?'on':''}" title="Вращение" onclick="skTool('rot',this)">${ic('refresh',22)}</button><button class="ib" title="Сбросить ракурс" onclick="skTool('reset',this)">${ic('home',22)}</button></div></div>
- <div class="f"><div class="chp" id="chp"></div><div class="card" style="padding:10px 8px 8px"><div class="rlw"><button class="ib ar" onclick="skStep(-1)">‹</button><div id="rlw" style="flex:1;min-width:0"></div><button class="ib ar" onclick="skStep(1)">›</button></div><div class="tip" style="text-align:center" id="rc"></div></div><div class="card inf" id="inf"></div></div></div>`;
+ <div class="f"><div class="chp" id="chp"></div><div class="card" style="padding:10px 8px 8px"><div class="rlw"><button class="ib ar" onclick="skStep(-1)">${ic('chevl',20)}</button><div id="rlw" style="flex:1;min-width:0"></div><button class="ib ar" onclick="skStep(1)">${ic('chevr',20)}</button></div><div class="tip" style="text-align:center" id="rc"></div></div><div class="card inf" id="inf"></div></div></div>`;
  fillStars();try{await skData()}catch{}
  if(page!='skins')return;v3bind();skList()}
 /* ----- железо ----- */
@@ -563,27 +601,27 @@ const LDESC={vanilla:'Чистая игра без модов',fabric:'Лёгк�
 let LVS={};
 async function nwVersions(l){if(LVS[l])return LVS[l];let sup=null;try{if(l!='vanilla')sup=await api.invoke('loader:versions',l)}catch{}
  const set=sup&&sup.length?new Set(sup):null;let list=set?vers.filter(v=>set.has(v)):vers.slice();if(!list.length)list=vers.slice();LVS[l]=list;return list}
-function nwPage(){$('#pg').innerHTML=`<h1 class="h2">Создать сборку</h1><div class="wz"><div class="stp" id="stp"></div><div class="card wzc"><div class="wzb" id="wzb"></div></div>
- <div class="wzf"><button id="wzp" onclick="nwBack()">← Назад</button><span class="sp"></span><button class="p big" id="wzn" onclick="nwNext()">Далее →</button></div>
- <div class="card qk">${ic('bolt',30)}<div><b>Не хочется выбирать?</b><div class="tip">Быстрый старт: последняя версия + Fabric + моды ускорения под твой ПК.</div></div><button class="p" onclick="act(this,quick)">Быстрый старт</button></div></div>`;nwDraw(0)}
-function nwStp(){const S=['Загрузчик','Версия','Готово'],e=$('#stp');if(e)e.innerHTML='<div class="stl"><i style="width:'+(NW.step-1)/2*100+'%"></i></div>'+S.map((n,i)=>`<div class="sti ${NW.step==i+1?'on':NW.step>i+1?'done':''}" onclick="nwGo(${i+1})"><b>${NW.step>i+1?'✓':i+1}</b><span>${n}</span></div>`).join('')}
-async function nwDraw(dir){const b=$('#wzb');if(!b)return;const my=++NW.tk;nwStp();$('#wzp').style.visibility=NW.step>1?'visible':'hidden';$('#wzn').innerHTML=NW.step==3?ic('check',20)+'Создать сборку':'Далее →';
- if(dir){b.style.opacity=0;await sleep(130);if(my!==NW.tk)return}
- if(NW.step==1)nw1(b);else if(NW.step==2){await nw2(b);if(my!==NW.tk)return}else nw3(b);
- b.style.setProperty('--d',dir||1);b.style.opacity=1;b.classList.remove('in');void b.offsetWidth;b.classList.add('in')}
-function nw1(b){b.innerHTML=`<h3>${ic('builds')}С чем будем играть?</h3><div class="lts2">${['fabric','forge','neoforge','vanilla'].map(l=>`<div class="lt2 ${NW.l==l?'on':''}" data-l="${l}" onclick="nwPick('${l}')">${l=='fabric'?'<span class="rec">Рекомендуем</span>':''}${logo(l,54)}<div><b>${LN[l]}</b><small>${LDESC[l]}</small></div></div>`).join('')}</div>`}
-async function nw2(b){b.innerHTML='<div class="sk" style="height:96px"></div><div class="vch">'+Array(6).fill('<div class="sk" style="width:100px;height:42px;border-radius:30px;margin:0"></div>').join('')+'</div>';
- const list=await nwVersions(NW.l);if(NW.step!=2)return;if(!list.includes(NW.v))NW.v=list[0];
+const WZN=['Загрузчик','Версия','Название'];
+function nwPage(){$('#pg').innerHTML=`<div class="wz3"><div class="wzhd"><h1 class="h2" style="margin:0">Создать сборку</h1><button id="wzb" onclick="nwBack()" style="visibility:hidden">${ic('chevl',16)} Назад</button></div>
+ <div class="wzsp"><div class="wzst" id="wzst" style="${cfg.snow===false?'display:none':''}"></div><div class="trk" id="trk"></div></div>
+ <div class="card qk" style="margin-top:14px">${ic('bolt',26)}<div><b>Не хочется выбирать?</b><div class="tip">Быстрый старт: последняя версия + Fabric + моды ускорения под твой ПК.</div></div><button class="p" onclick="act(this,quick)">Быстрый старт</button></div></div>`;wzStars();nwDraw(0)}
+function wzStars(){const e=$('#wzst');if(!e)return;let h='';for(let i=0;i<46;i++)h+='<i class="fs" style="--x:'+(Math.random()*100).toFixed(1)+'%;--s:'+(2+Math.random()*4).toFixed(1)+'px;--d:'+(7+Math.random()*9).toFixed(1)+'s;--l:-'+(Math.random()*12).toFixed(1)+'s;--dx:'+Math.round(-30+Math.random()*60)+'px"></i>';for(let i=0;i<2;i++)h+='<i class="shoot" style="--t:'+(10+i*35)+'%;--l:'+(i*4)+'s"></i>';e.innerHTML=h}
+function nwDraw(dir){const t=$('#trk');if(!t)return;const bk=$('#wzb');if(bk)bk.style.visibility=NW.step>1?'visible':'hidden';
+ t.innerHTML=WZN.map((name,i)=>{const k=i+1,st=k<NW.step?'done':k==NW.step?'cur':'todo',val=k==1?LN[NW.l]:k==2?NW.v:(NW.n||LN[NW.l]+' '+NW.v);
+  return `<div class="nd ${st}" style="--i:${i}"><div class="ndh" ${st=='done'?`onclick="nwGo(${k})"`:''}><span class="ndb">${st=='done'?ic('check',14):k}</span><div class="ndt"><b>${name}</b>${st=='done'?`<small>${E(val)}</small>`:''}</div>${st=='done'?'<span class="ndedit">изменить</span>':''}</div>${st=='cur'?'<div class="ndc" id="ndc"></div>':''}</div>`}).join('');
+ const c=$('#ndc');if(!c)return;
+ if(NW.step==1)nw1(c);else if(NW.step==2)nw2(c);else{nw3(c);c.insertAdjacentHTML('beforeend','<div style="margin-top:18px;text-align:right"><button class="p big" id="wzn" onclick="nwNext()">Создать сборку</button></div>')}}
+function nw1(b){b.innerHTML=`<div class="lts2">${['fabric','forge','neoforge','vanilla'].map(l=>`<div class="lt2 ${NW.l==l?'on':''}" data-l="${l}" onclick="nwPick('${l}')">${l=='fabric'?'<span class="rec">Рекомендуем</span>':''}${logo(l,54)}<div><b>${LN[l]}</b><small>${LDESC[l]}</small></div></div>`).join('')}</div>`}
+async function nw2(b){b.innerHTML='<div class="sk" style="height:96px"></div>';const list=await nwVersions(NW.l);if(NW.step!=2||!b.isConnected)return;if(!list.includes(NW.v))NW.v=list[0];
  const pop=POPV.filter(v=>list.includes(v)&&v!=list[0]);
- b.innerHTML=`<h3>${ic('mods')}Выбери версию Minecraft <small class="tip">· ${LN[NW.l]}</small></h3>
- <div class="vlat ${NW.v==list[0]?'on':''}" onclick="nwVer('${list[0]}')">${logo(NW.l,44)}<div style="flex:1"><small class="tip">Последняя версия</small><b>${E(list[0])}</b></div><span class="rec" style="position:static">Свежая</span></div>
- ${pop.length?`<div class="tip">Популярные</div><div class="vch">${pop.map((v,i)=>`<div class="vc ${NW.v==v?'on':''}" style="animation-delay:${i*.04}s" onclick="nwVer('${v}')">${v}${VHINT[v]?`<small>${VHINT[v]}</small>`:''}</div>`).join('')}</div>`:''}
- <div class="tip" style="margin-bottom:6px">Все версии</div><select style="width:100%" onchange="nwVer(this.value)">${list.map(v=>`<option ${v==NW.v?'selected':''}>${v}</option>`).join('')}</select>`}
+ b.innerHTML=`<div class="tip" style="margin-bottom:8px">Версии, которые поддерживает ${LN[NW.l]}</div><div class="vlat ${NW.v==list[0]?'on':''}" onclick="nwVer('${list[0]}')">${logo(NW.l,44)}<div style="flex:1"><small class="tip">Последняя</small><b>${E(list[0])}</b></div><span class="rec" style="position:static">Свежая</span></div>
+ ${pop.length?`<div class="vch">${pop.map((v,i)=>`<div class="vc ${NW.v==v?'on':''}" style="animation-delay:${i*.04}s" onclick="nwVer('${v}')">${v}${VHINT[v]?`<small>${VHINT[v]}</small>`:''}</div>`).join('')}</div>`:''}
+ <div class="tip" style="margin:10px 0 6px">Все версии</div><select style="width:100%" onchange="nwVer(this.value)">${list.map(v=>`<option ${v==NW.v?'selected':''}>${v}</option>`).join('')}</select>`}
 function nw3(b){const mod=NW.l!='vanilla';
  b.innerHTML=`<div class="sumc"><div class="bi">${logo(NW.l,40)}</div><div style="flex:1"><b style="font-size:24px">${LN[NW.l]} ${E(NW.v)}</b><div class="tip">${LDESC[NW.l]}</div></div></div>
- <div class="fl"><input id="nwn" placeholder=" " maxlength="32" value="${E(NW.n)}" oninput="NW.n=this.value" onkeydown="if(event.key=='Enter')nwNext()"><label>Название (необязательно)</label></div><div class="tip">Если оставить пустым — «${LN[NW.l]} ${E(NW.v)}»</div>
- ${mod?`<label class="chk" style="margin-top:16px"><input type="checkbox" ${NW.perf?'checked':''} onchange="NW.perf=this.checked"> Поставить моды ускорения сразу <span class="tip">(позже — во вкладке «Оптимизация» сборки)</span></label>`:''}
- <div class="tip" style="margin-top:14px">Java, игра и загрузчик скачаются сами при первом запуске.</div><div class="tip" style="margin-top:8px">Для сборки создастся своя папка: моды, ресурспаки, шейдеры и миры — отдельно от других сборок.</div>`}
+ <div class="fl"><input id="nwn" placeholder=" " maxlength="32" value="${E(NW.n)}" oninput="NW.n=this.value" onkeydown="if(event.key=='Enter')nwNext()"><label>Название (необязательно)</label></div>
+ <div class="tip">Пусто — будет «${LN[NW.l]} ${E(NW.v)}». Для сборки создастся своя папка: моды, ресурспаки, шейдеры и миры.</div>
+ ${mod?`<label class="chk" style="margin-top:16px"><input type="checkbox" ${NW.perf?'checked':''} onchange="NW.perf=this.checked"> Поставить моды ускорения сразу</label>`:''}`}
 function nwPick(l){NW.l=l;NW.v='';document.querySelectorAll('.lt2').forEach(e=>e.classList.toggle('on',e.dataset.l==l));setTimeout(()=>{if(NW.step==1&&NW.l==l)nwNext()},340)}
 function nwVer(v){NW.v=v;document.querySelectorAll('.vc,.vlat').forEach(e=>e.classList.remove('on'));setTimeout(()=>{if(NW.step==2&&NW.v==v)nwNext()},340)}
 function nwNext(){if(NW.step==1){if(!NW.l)return;NW.step=2;nwDraw(1)}else if(NW.step==2){if(!NW.v)return;NW.step=3;nwDraw(1)}else act($('#wzn'),mk)}
@@ -601,12 +639,12 @@ function insOpen(){const i=cfg.builds.indexOf(INS.b);insClose(false);if(i>=0)ope
 function insPlay(){const i=cfg.builds.indexOf(INS.b);insClose(false);go('builds');if(i>=0)play(i)}
 async function mk(){const list=await nwVersions(NW.l),mc=NW.v||list[0];if(!mc)throw Error('Выбери версию');const re=/[^\w\- а-яА-ЯёЁ]/g;
  const base=(NW.n||'').trim().replace(re,'').trim()||`${LN[NW.l]} ${mc}`;let n=base,i=2;while(cfg.builds.some(b=>b.name==n))n=base+' '+i++;
- n=await api.invoke('build:create',n);const b={name:n,mc,loader:NW.l};cfg.builds.push(b);save();NW.n='';NW.step=1;
+ n=(await api.invoke('build:create',n))||n;const b={name:n,mc,loader:NW.l};cfg.builds.push(b);save();NW.n='';NW.step=1;
  const perf=NW.l!='vanilla'&&NW.perf;insShow(n,perf?['Создаю сборку','Ставлю моды ускорения','Готово']:['Создаю сборку','Готово']);await sleep(700);
  let note='Java, игра и загрузчик скачаются при первом запуске';
  if(perf){insStep(1);try{const r=await api.invoke('perf:install',b,HW?HW.tier:1);note='Установлено модов ускорения: '+r.ok.length}catch(e){note='Моды ускорения не поставились: '+ce(e)}}
  insFinish(b,note)}
-async function quick(){const list=await nwVersions('fabric'),mc=list[0],b={name:'Fabric '+mc,loader:'fabric',mc};let n=b.name,i=2;while(cfg.builds.some(x=>x.name==n))n=b.name+' '+i++;b.name=n;b.name=await api.invoke('build:create',b.name);cfg.builds.push(b);save();
+async function quick(){const list=await nwVersions('fabric'),mc=list[0],b={name:'Fabric '+mc,loader:'fabric',mc};let n=b.name,i=2;while(cfg.builds.some(x=>x.name==n))n=b.name+' '+i++;b.name=n;b.name=(await api.invoke('build:create',b.name))||b.name;cfg.builds.push(b);save();
  insShow(n,['Создаю сборку','Ставлю моды ускорения','Готово']);await sleep(700);insStep(1);let note;try{const r=await api.invoke('perf:install',b,HW?HW.tier:1);note='Установлено модов ускорения: '+r.ok.length}catch(e){note='Моды ускорения не поставились: '+ce(e)}insFinish(b,note)}
 /* ----- каталог ----- */
 const CATRU={adventure:'Приключения',cursed:'Странное',decoration:'Декор',economy:'Экономика',equipment:'Снаряжение',food:'Еда','game-mechanics':'Механики',library:'Библиотеки',magic:'Магия',management:'Управление',minigame:'Миниигры',mobs:'Мобы',optimization:'Оптимизация',social:'Общение',storage:'Хранение',technology:'Технологии',transportation:'Транспорт',utility:'Утилиты',worldgen:'Генерация мира',challenging:'Сложные',combat:'Бои','kitchen-sink':'Всё и сразу',lightweight:'Лёгкие',multiplayer:'Мультиплеер',quests:'Квесты'};
@@ -625,8 +663,8 @@ function catPage(){const K=CAT.kind||'mods',el=catElig();if(CAT.fromBuild&&!cfg.
  if(S!='pk'&&!el.length){$('#pg').innerHTML=head+kinds+`<div class="card" style="text-align:center;padding:40px"><p>Чтобы ставить моды, нужна сборка с Fabric, Forge или NeoForge.</p><button class="p big" onclick="go('new')">${ic('plus',20)}Создать сборку</button></div>`;return}
  if(S!='pk'&&!el.some(x=>x[1]==sel))sel=el[0][1];
  const cb=cfg.builds[sel],chip=S=='pk'?'':fb?`<div class="bfix">${logo(cb.loader,22)}<div><b>${E(cb.name)}</b><small>${LN[cb.loader]||''} · Minecraft ${E(cb.mc)}</small></div><span class="lockn">только совместимое</span></div>`
-  :`<div class="bpick" onclick="bpOpen(event)">${logo(cb.loader,22)}<div><b>${E(cb.name)}</b><small>${LN[cb.loader]||''} · Minecraft ${E(cb.mc)}</small></div><i>▾</i></div>`;
- $('#pg').innerHTML=head+kinds+srct+`<div class="card cat"><div class="srow">${chip}${S!='pk'?`<select class="srt" title="Версия Minecraft для поиска" onchange="CAT.mc=this.value;catLoad(true)"><option value="">Версия: ${E(cb.mc)}</option>${vers.slice(0,80).map(v=>`<option ${CAT.mc==v?'selected':''}>${v}</option>`).join('')}</select>`:''}<div class="sbox">${ic('search',18)}<input id="q" placeholder="${S=='pk'?'Найти сборку…':KPH[K]}" value="${E(CAT.q)}" oninput="catQ(this.value)" onkeydown="if(event.key=='Enter')catLoad(true)"><i class="clr" onclick="catClr()">✕</i></div>
+  :`<div class="bpick" onclick="bpOpen(event)">${logo(cb.loader,22)}<div><b>${E(cb.name)}</b><small>${LN[cb.loader]||''} · Minecraft ${E(cb.mc)}</small></div><i>${ic('chevd',14)}</i></div>`;
+ $('#pg').innerHTML=head+kinds+srct+`<div class="card cat"><div class="srow">${chip}${S!='pk'?`<select class="srt" title="Версия Minecraft для поиска" onchange="CAT.mc=this.value;catLoad(true)"><option value="">Версия: ${E(cb.mc)}</option>${vers.slice(0,80).map(v=>`<option ${CAT.mc==v?'selected':''}>${v}</option>`).join('')}</select>`:''}<div class="sbox">${ic('search',18)}<input id="q" placeholder="${S=='pk'?'Найти сборку…':KPH[K]}" value="${E(CAT.q)}" oninput="catQ(this.value)" onkeydown="if(event.key=='Enter')catLoad(true)"><i class="clr" onclick="catClr()">${ic('x',14)}</i></div>
  <select class="srt" onchange="CAT.sort=this.value;catLoad(true)">${SORTS.map(([k,n])=>`<option value="${k}" ${CAT.sort==k?'selected':''}>${n}</option>`).join('')}</select></div>
  <div class="fchips" id="fch"></div><div class="rmeta" id="rmeta"></div><div id="res"></div><div style="text-align:center;margin-top:10px"><button id="more" style="display:none" onclick="act(this,catMore)">Показать ещё</button></div></div>`;
  catChips();catLoad(true);if(!CATI.mod.length)api.invoke('tag:cats').then(o=>{CATI=o;if(page=='mods')catChips()}).catch(()=>{})}
@@ -639,7 +677,7 @@ function catQ(v){CAT.q=v;clearTimeout(QCT);QCT=setTimeout(()=>catLoad(true),420)
 function catClr(){CAT.q='';const q=$('#q');if(q)q.value='';catLoad(true)}
 function catChips(){const c=$('#fch');if(!c)return;const K=CAT.kind||'mods';
  if(CAT.src=='cf'){c.innerHTML='<span class="tip">Фильтры по категориям доступны на Modrinth. Здесь — поиск и сортировка.</span>';return}
- const L=CATI[CAT.src=='pk'?'modpack':KCAT[K]]||[];c.innerHTML=L.map(x=>`<button class="fc ${CAT.cats.includes(x.name)?'on':''}" onclick="catTog('${x.name}')">${x.icon?`<span class="ci">${x.icon}</span>`:''}${CATRU[x.name]||x.name}</button>`).join('')+(CAT.cats.length?`<button class="fc" onclick="CAT.cats=[];catChips();catLoad(true)">✕ Сбросить (${CAT.cats.length})</button>`:'')}
+ const L=CATI[CAT.src=='pk'?'modpack':KCAT[K]]||[];c.innerHTML=L.map(x=>`<button class="fc ${CAT.cats.includes(x.name)?'on':''}" onclick="catTog('${x.name}')">${x.icon?`<span class="ci">${x.icon}</span>`:''}${CATRU[x.name]||x.name}</button>`).join('')+(CAT.cats.length?`<button class="fc" onclick="CAT.cats=[];catChips();catLoad(true)"> Сбросить (${CAT.cats.length})</button>`:'')}
 function catTog(n){const i=CAT.cats.indexOf(n);if(i>=0)CAT.cats.splice(i,1);else CAT.cats.push(n);catChips();catLoad(true)}
 async function catLoad(reset){const my=++CQ,S=CAT.src,K=CAT.kind||'mods',b=cfg.builds[sel];if(S!='pk'&&!b)return;const bb=b&&CAT.mc?{...b,mc:CAT.mc}:b;
  if(reset){CAT.offset=0;CAT.hits=[];const r=$('#res');if(r)r.innerHTML=skel(5);const m=$('#more');if(m)m.style.display='none';const mt=$('#rmeta');if(mt)mt.textContent=''}
@@ -651,7 +689,7 @@ function catRender(){const S=CAT.src,r=$('#res');if(!r)return;HITS=CAT.hits;
  r.innerHTML=CAT.hits.map((m,i)=>{const dn=DONE.has(catDone(m)),ls=['fabric','forge','neoforge','quilt'].filter(x=>(m.categories||[]).includes(x));
   return `<div class="mrow" style="animation-delay:${Math.min(i%20,10)*.03}s"><div class="mic">${m.icon_url?`<img src="${E(m.icon_url)}" loading="lazy" onerror="this.remove()">`:''}<span>${E((m.title||'?')[0])}</span></div>
   <div class="t"><div class="mt"><b>${E(m.title)}</b>${m.author?`<small> от ${E(m.author)}</small>`:''}</div><div class="md2">${E(m.description)}</div>
-  <div class="mtg">${(m.categories||[]).filter(c=>CATRU[c]).slice(0,3).map(c=>`<span class="tg">${CATRU[c]}</span>`).join('')}${ls.map(l=>`<span class="tl" title="${LN[l]}">${logo(l,16)}</span>`).join('')}<span class="st2">⬇ ${fmt(m.downloads)}</span>${m.follows?`<span class="st2">♥ ${fmt(m.follows)}</span>`:''}</div></div>
+  <div class="mtg">${SRCB(S=='cf'?'cf':'mr')}${(m.categories||[]).filter(c=>CATRU[c]).slice(0,3).map(c=>`<span class="tg">${CATRU[c]}</span>`).join('')}${ls.map(l=>`<span class="tl" title="${LN[l]}">${logo(l,16)}</span>`).join('')}<span class="st2">${ic('download',12)} ${fmt(m.downloads)}</span>${m.follows?`<span class="st2">${ic('heart',12)} ${fmt(m.follows)}</span>`:''}</div></div>
   <button class="ib ${S=='pk'?'p':''} ${dn?'dn':''}" title="${S=='pk'?'Установить сборку':'Скачать в сборку'}" onclick="act(this,()=>${S=='pk'?'ip':'im'}(${i},this))">${ic(dn?'check':'download')}</button></div>`}).join('')||'<div class="tip" style="padding:20px;text-align:center">Ничего не найдено — попробуй другие слова или сбрось фильтры</div>';
  const mt=$('#rmeta');if(mt)mt.textContent=CAT.total?'Найдено: '+CAT.total.toLocaleString('ru-RU'):'';const mb=$('#more');if(mb)mb.style.display=CAT.hits.length<CAT.total?'inline-flex':'none'}
 async function catMore(){CAT.offset=CAT.hits.length;await catLoad(false)}
@@ -682,8 +720,9 @@ async function bTab(k){BP.tab=k;BP.q='';BP.upd=0;bTabs();const c=$('#bc'),b=cfg.
  if(k=='opt'){bOpt();return}
  const items=await api.invoke('inst:list',b.name,k);if(BP.tab!=k)return;BP.items=items;BP.meta={};BP.cnt[k]=items.length;bTabs();bList();
  if(k!='worlds'&&items.some(x=>!x.dir))api.invoke('inst:meta',b.name,k,{mc:b.mc,loader:b.loader}).then(m=>{if(BP.tab!=k)return;BP.meta=m||{};BP.upd=Object.values(BP.meta).filter(x=>x.update).length;bList()}).catch(()=>{})}
+const SRCB=s=>s=='cf'?'<span class="sbg sbg-cf"><b></b>CurseForge</span>':s=='mr'?'<span class="sbg sbg-mr"><b></b>Modrinth</span>':'';
 function bRowI(it,i){const m=BP.meta[it.file]||{},k=BP.tab,t=m.title||it.file.replace(/\.(jar|zip)(\.disabled)?$/i,'');
- return `<div class="mrow ${it.enabled?'':'off'}"><div class="mic">${m.icon?`<img src="${E(m.icon)}" loading="lazy" onerror="this.remove()">`:''}<span>${E((t[0]||'?').toUpperCase())}</span></div><div class="t"><div class="mt"><b>${E(t)}</b>${m.version?`<span class="vtag">${E(m.version)}</span>`:''}</div><div class="md2">${E(m.desc||it.file)}</div></div>
+ return `<div class="mrow ${it.enabled?'':'off'}"><div class="mic">${m.icon?`<img src="${E(m.icon)}" loading="lazy" onerror="this.remove()">`:''}<span>${E((t[0]||'?').toUpperCase())}</span></div><div class="t"><div class="mt"><b>${E(t)}</b>${m.version?`<span class="vtag">${E(m.version)}</span>`:''}${SRCB(m.src)}</div><div class="md2">${E(m.desc||it.file)}</div></div>
  ${m.update?`<button class="ib p" title="Обновить до ${E(m.update.version)}" onclick="act(this,()=>bUp1(${i}))">${ic('refresh',18)}</button>`:''}
  ${k=='mods'?`<label class="tgl" title="Включить / выключить"><input type="checkbox" ${it.enabled?'checked':''} onchange="bToggle(${i})"><i></i></label>`:''}
  ${k=='worlds'?`<small class="tip">${new Date(it.mtime).toLocaleDateString('ru-RU')}</small>`:''}
@@ -703,7 +742,7 @@ async function bOpt(){const b=cfg.builds[BP.i],c=$('#bc');if(!c)return;
  const have=new Set(files.map(f=>f.file.toLowerCase())),has=sl=>[...have].some(f=>f.includes(sl.replace(/-/g,''))||f.includes(sl));
  const t=HW?HW.tier:1,miss=info.filter(x=>!has(x.slug));
  c.innerHTML=`<div class="card optc"><h3>${ic('bolt')}Оптимизация под твой ПК</h3><div class="tip" style="margin-bottom:12px">Твой ПК: <b>${['слабый','средний','мощный'][t]}</b>. Каждый мод ставится отдельно — ничего не делается втихую.</div>
- ${info.map((x,i)=>`<div class="opr"><div class="mic" style="width:48px;height:48px">${x.icon?`<img src="${E(x.icon)}" onerror="this.remove()">`:''}<span>${E((x.title[0]||'?').toUpperCase())}</span></div><div class="t"><b>${E(x.title)}</b><div class="md2">${E(x.desc)}</div></div>${has(x.slug)?'<span class="okb">✓ Установлено</span>':`<button class="p" onclick="act(this,()=>optOne('${x.slug}'))">Поставить</button>`}</div>`).join('')||'<div class="tip">Список недоступен — нет связи с Modrinth</div>'}
+ ${info.map((x,i)=>`<div class="opr"><div class="mic" style="width:48px;height:48px">${x.icon?`<img src="${E(x.icon)}" onerror="this.remove()">`:''}<span>${E((x.title[0]||'?').toUpperCase())}</span></div><div class="t"><b>${E(x.title)}</b><div class="md2">${E(x.desc)}</div></div>${has(x.slug)?'<span class="okb">'+ic('check',13)+' Установлено</span>':`<button class="p" onclick="act(this,()=>optOne('${x.slug}'))">Поставить</button>`}</div>`).join('')||'<div class="tip">Список недоступен — нет связи с Modrinth</div>'}
  ${miss.length?`<div style="margin-top:14px"><button class="p big" onclick="act(this,optAll)">${ic('download',20)}Поставить недостающие (${miss.length})</button></div>`:''}</div>`}
 async function optOne(sl){const b=cfg.builds[BP.i];await api.invoke('mod:install',sl,b);ok('Установлено: '+sl);bOpt()}
 async function optAll(){const b=cfg.builds[BP.i],info=await api.invoke('perf:info',b),files=(await api.invoke('inst:list',b.name,'mods')).map(f=>f.file.toLowerCase());let n=0;
@@ -715,15 +754,15 @@ function bRename(){const n=$('#bhn'),b=cfg.builds[BP.i];if(!n||!b)return;n.inner
 async function loadV(){const r=await api.invoke('mc:versions');vers=r.list;vok=r.ok;LVS={}}
 const spStep=(t,p)=>{const x=$('#sps');if(x)x.textContent=t;const b=$('#spi');if(b)b.style.width=p+'%'},sleep=ms=>new Promise(r=>setTimeout(r,ms));
 (async()=>{const t0=Date.now();spStep('Читаю настройки…',14);initLogin();
- cfg=await api.invoke('cfg:get');cfg.builds=cfg.builds.filter(b=>b.mc);cfg.skins=cfg.skins||[];if((cfg.cfgv||0)<3){if((cfg.cfgv||0)<2)cfg.javaMode='auto';cfg.ramAuto=true;cfg.cfgv=3;save()}document.body.dataset.theme=cfg.theme;if(cfg.accent)setAccent(cfg.accent);applyFx();{const t=$('#spt');if(t)t.textContent=TIPS[Math.floor(Math.random()*TIPS.length)]}
+ cfg=await api.invoke('cfg:get');cfg.builds=cfg.builds.filter(b=>b.mc);cfg.skins=cfg.skins||[];if((cfg.cfgv||0)<3){if((cfg.cfgv||0)<2)cfg.javaMode='auto';cfg.ramAuto=true;cfg.cfgv=3;save()}if((cfg.cfgv||0)<5){cfg.snow=true;cfg.cfgv=5;save()}document.body.dataset.theme=cfg.theme;if(cfg.accent)setAccent(cfg.accent);applyFx();{const t=$('#spt');if(t)t.textContent=TIPS[Math.floor(Math.random()*TIPS.length)]}
  spStep('Загружаю версии Minecraft…',42);const f=await api.invoke('mc:versions',true);vers=f.list;vok=f.ok;
  spStep('Готовлю интерфейс…',68);
- api.invoke('ver').then(v=>{$('#vb').textContent='Beta '+v;const e=$('#spv');if(e)e.textContent='версия '+v});$('#nick').value=cfg.nick||'';buildNav();go('home');api.invoke('upd:done').then(d=>d&&toast('Лаунчер обновлён до версии '+d.to+' ✔'));
+ api.invoke('ver').then(v=>{$('#vb').textContent='Beta '+v;const e=$('#spv');if(e)e.textContent='версия '+v});$('#nick').value=cfg.nick||'';buildNav();go('home');api.invoke('upd:done').then(d=>d&&toast('Лаунчер обновлён до версии '+d.to+''));
  for(let i=0;i<16;i++){const p=document.createElement('i');p.className='pt';p.style.cssText='--x:'+Math.round(Math.random()*95)+'%;--d:'+(9+Math.random()*9).toFixed(1)+'s;--l:-'+(Math.random()*12).toFixed(1)+'s';$('main').appendChild(p)}
  for(let i=0;i<20;i++){const p=document.createElement('i');p.className='spk';p.style.cssText='--x:'+Math.round(Math.random()*100)+'%;--d:'+(6+Math.random()*7).toFixed(1)+'s;--l:-'+(Math.random()*9).toFixed(1)+'s';$('#uo').appendChild(p)}
  if(cfg.mode=='offline'&&cfg.nick)login(()=>api.invoke('auth:off',cfg.nick),true);try{SN=Snow($('#snow'),110);SNL=Snow($('#lgsnow'),90);if(cfg.snow!==false){SN.start();SNL.start()}}catch{}
  loadV().then(()=>{if(page=='new')go('new')});api.invoke('hw').then(h=>HW=h);
  api.invoke('loaders').then(o=>{LI=o;document.querySelectorAll('[data-lg]').forEach(e=>e.outerHTML=logo(e.dataset.lg))});
- spStep('Почти готово…',92);const left=(cfg.splash===false?0:850)-(Date.now()-t0);if(left>0)await sleep(left);spStep('Готово!',100);if(cfg.splash!==false)await sleep(200);
+ spStep('Почти готово…',92);const left=(cfg.splash===false?0:2000)-(Date.now()-t0);if(left>0)await sleep(left);spStep('Готово!',100);if(cfg.splash!==false)await sleep(200);
  const sp=$('#splash');SPL.gone=true;const lg=$('#lg');if(lg&&!lg.classList.contains('hide'))lg.classList.add('lgin');if(logged)appIn();if(sp){sp.classList.add('out');setTimeout(()=>sp.remove&&sp.remove(),700)}})();
 </script></body></html>

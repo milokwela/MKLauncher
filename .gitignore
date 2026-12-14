@@ -1,0 +1,7 @@
+node/
+node_modules/
+*.zip
+UPLOAD_TO_GITHUB.bat
+.git/
+
+dist/

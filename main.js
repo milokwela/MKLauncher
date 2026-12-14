@@ -101,11 +101,12 @@ ipcMain.handle('cfg:set',(_,c)=>fs.writeFileSync(CFG,JSON.stringify({...c,shortc
 const MANI=['https://piston-meta.mojang.com/mc/game/version_manifest_v2.json','https://launchermeta.mojang.com/mc/game/version_manifest_v2.json','https://bmclapi2.bangbang93.com/mc/game/version_manifest_v2.json'];
 const FB=['1.21.10','1.21.8','1.21.4','1.21.1','1.20.6','1.20.4','1.20.1','1.19.4','1.18.2','1.17.1','1.16.5','1.12.2','1.8.9'],VC=path.join(ROOT,'versions.json');
 ipcMain.handle('mc:versions',async(_,fast)=>{let c=null;try{c=JSON.parse(fs.readFileSync(VC,'utf8'))}catch{}
-  if(fast)return {ok:!!c,list:c?c.list:FB};
-  if(c&&Date.now()-c.t<6*3600e3)return {ok:true,list:c.list};
+  if(fast)return {ok:!!c,list:c?c.list:FB,snaps:c&&c.snaps||[]};
+  if(c&&Date.now()-c.t<6*3600e3&&c.snaps)return {ok:true,list:c.list,snaps:c.snaps};
   try{const r=await Promise.any(MANI.map(u=>J(u,7000)));
-    const rel=r.versions.filter(v=>v.type==='release'),list=rel.map(v=>v.id),urls=Object.fromEntries(rel.map(v=>[v.id,v.url]));fs.writeFileSync(VC,JSON.stringify({t:Date.now(),list,urls}));return {ok:true,list}}
-  catch{return {ok:!!c,list:c?c.list:FB}}});
+    const rel=r.versions.filter(v=>v.type==='release'),list=rel.map(v=>v.id),urls=Object.fromEntries(rel.map(v=>[v.id,v.url])),snaps=r.versions.filter(v=>v.type==='snapshot').slice(0,24).map(v=>v.id);
+    fs.writeFileSync(VC,JSON.stringify({t:Date.now(),list,urls,snaps}));return {ok:true,list,snaps}}
+  catch{return {ok:!!c,list:c?c.list:FB,snaps:c&&c.snaps||[]}}});
 const LIC=path.join(ROOT,'loaders.json');
 ipcMain.handle('loaders',async()=>{let o={};try{o=JSON.parse(fs.readFileSync(LIC,'utf8'))}catch{}
   if(!o.fabric||!o.quilt){try{for(const l of await J('https://api.modrinth.com/v2/tag/loader',8000))if(['fabric','forge','neoforge','quilt'].includes(l.name)&&/^<svg[\s\S]*<\/svg>\s*$/.test(l.icon||'')&&!/<script|\son\w+\s*=/i.test(l.icon))o[l.name]=l.icon;fs.writeFileSync(LIC,JSON.stringify(o))}catch{}}

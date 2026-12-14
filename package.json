@@ -1,6 +1,6 @@
 {
   "name": "mklauncher",
-  "version": "0.6.7",
+  "version": "0.6.8",
   "description": "MKLauncher",
   "main": "main.js",
   "scripts": {
@@ -16,5 +16,5 @@
     "electron-builder": "^25.1.8"
   },
   "repository": "github:milokwela/MKLauncher",
-  "changelog": "Снег по умолчанию, мастер сборки-дорожка, консоль с логом лаунчера и игры"
+  "changelog": "Дорожка мастера мышкой, снимки Minecraft, переключатель лицензия/офлайн"
 }

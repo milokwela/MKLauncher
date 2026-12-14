@@ -1,26 +1,20 @@
 {
   "name": "mklauncher",
-  "version": "0.6.1",
+  "version": "0.6.4",
   "description": "MKLauncher",
   "main": "main.js",
   "scripts": {
     "start": "electron .",
-    "dist": "npx electron-builder --win"
+    "dist": "electron-builder --win --x64 --config electron-builder.json"
   },
   "dependencies": {
     "minecraft-launcher-core": "^3.18.0",
     "msmc": "^5.0.0"
   },
   "devDependencies": {
-    "electron": "^33.0.0"
-  },
-  "build": {
-    "appId": "com.mkw.mklauncher",
-    "productName": "MKLauncher",
-    "win": {
-      "target": "nsis"
-    }
+    "electron": "^33.0.0",
+    "electron-builder": "^25.1.8"
   },
   "repository": "github:milokwela/MKLauncher",
-  "changelog": "Новые настройки как у SKLauncher, быстрая заставка, убраны лишние пункты"
+  "changelog": "Установщик с выбором папки, portable-версия, понятные релизы и удаление"
 }

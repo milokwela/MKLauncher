@@ -148,7 +148,7 @@ async function modPut(id,b,seen,depth){
   if(depth<3)for(const d of v.dependencies||[])if(d.dependency_type==='required'&&d.project_id){try{const r=await modPut(d.project_id,b,seen,depth+1);if(r){deps.push(r.file)}}catch{}}
   return {file:f.filename,ver:v.version_number,deps};}
 ipcMain.handle('mod:install',async(_,id,b)=>{try{const r=await modPut(id,b,new Set(),0);if(!r)throw new Error('Нет версии мода для этой сборки');return r}finally{taskEnd()}});
-const PERF={fabric:['sodium','lithium','ferrite-core','modernfix','immediatelyfast','entityculling'],neoforge:['sodium','ferrite-core','modernfix','immediatelyfast'],forge:['embeddium','ferrite-core','modernfix']};
+const PERF={fabric:['sodium','iris','lithium','ferrite-core','modernfix','immediatelyfast','entityculling'],neoforge:['sodium','ferrite-core','modernfix','immediatelyfast'],forge:['embeddium','ferrite-core','modernfix']};
 ipcMain.handle('perf:install',async(_,b,tier)=>{try{const list=(PERF[b.loader]||[]).filter(s=>tier>=2?!['entityculling','ferrite-core'].includes(s):true),ok=[],skip=[];let i=0;
   for(const s of list){task('Оптимизация: '+s,i/list.length);try{(await modPut(s,b,new Set(),0))?ok.push(s):skip.push(s)}catch{skip.push(s)}i++}return {ok,skip}}finally{taskEnd()}});
 
@@ -272,10 +272,10 @@ const packFmt=mc=>{if(!mc.startsWith('1.'))return 34;const [,mi,pa='0']=mc.split
   if(m<=8)return 1;if(m<=10)return 2;if(m<=12)return 3;if(m<=14)return 4;if(m==15)return 5;if(m==16)return p>=2?6:5;if(m==17)return 7;if(m==18)return 8;
   if(m==19)return p>=4?13:p>=3?12:9;if(m==20)return p>=5?32:p>=3?22:p>=2?18:15;
   if(m==21)return p>=9?69:p>=7?64:p>=6?63:p>=5?55:p>=4?46:p>=2?42:34;return 99};
-function skinPack(dir,mc,on){try{
+function skinPack(dir,mc,on,src=SKIN){try{
   const pk=path.join(dir,'resourcepacks','MKSkin'),id=(mc.startsWith('1.')&&+mc.split('.')[1]<=12)?'MKSkin':'file/MKSkin',op=path.join(dir,'options.txt');
   fs.rmSync(pk,{recursive:true,force:true});
-  if(on){const png=fs.readFileSync(SKIN),w=(n,b)=>{const f=path.join(pk,'assets','minecraft','textures','entity',...n.split('/'));fs.mkdirSync(path.dirname(f),{recursive:true});fs.writeFileSync(f,b)};
+  if(on){const png=fs.readFileSync(src),w=(n,b)=>{const f=path.join(pk,'assets','minecraft','textures','entity',...n.split('/'));fs.mkdirSync(path.dirname(f),{recursive:true});fs.writeFileSync(f,b)};
     fs.mkdirSync(pk,{recursive:true});fs.writeFileSync(path.join(pk,'pack.mcmeta'),JSON.stringify({pack:{description:'MKLauncher skin',pack_format:packFmt(mc),supported_formats:{min_inclusive:1,max_inclusive:1000},min_format:1,max_format:1000}}));
     w('steve.png',png);w('alex.png',png);for(const n of SKN){w('player/wide/'+n+'.png',png);w('player/slim/'+n+'.png',png)}}
   if(!on&&!fs.existsSync(op))return;
@@ -322,9 +322,10 @@ ipcMain.handle('launch',async(_,b)=>{
     const jp=await javaFor(b.mc,c),version=await prep(b,jp),hw=await hwInfo();
     const dir=path.join(ROOT,'instances',b.name);fs.mkdirSync(dir,{recursive:true});
     const op=path.join(dir,'options.txt');
-    if(!fs.existsSync(op)){const r=c.rd?{rd:c.rd,fps:c.fps,gm:c.gm}:hw.rec;let t=`renderDistance:${r.rd}\nmaxFps:${r.fps}\ngraphicsMode:${r.gm}\nfancyGraphics:${r.gm>0}\n`;if(hw.tier===0)t+='particles:2\nentityShadows:false\nbiomeBlendRadius:1\nmipmapLevels:2\n';fs.writeFileSync(op,t)}
-    const wantSkin=amode==='offline'&&!!c.skinFile&&fs.existsSync(SKIN);
-    skinPack(dir,b.mc,wantSkin);
+    if(!fs.existsSync(op)){const r=c.rd?{rd:c.rd,fps:c.fps,gm:c.gm}:hw.rec;let t=`renderDistance:${r.rd}\n`;if(hw.tier===0)t+='particles:2\nentityShadows:false\nbiomeBlendRadius:1\nmipmapLevels:2\n';fs.writeFileSync(op,t)}
+    const bsk=b.skinId?(c.skins||[]).find(x=>x.id===b.skinId):null,skSrc=bsk?skinFile(bsk.id):SKIN;
+    const wantSkin=amode==='offline'&&(!!c.skinFile||!!bsk)&&fs.existsSync(skSrc);
+    skinPack(dir,b.mc,wantSkin,skSrc);
     try{fs.writeFileSync(LOG,'')}catch{}const wl=t=>{try{fs.appendFileSync(LOG,String(t).trim()+'\n')}catch{}};
     let jvm=JVM(0);
     const mods=(()=>{try{return fs.readdirSync(path.join(dir,'mods')).filter(f=>/\.jar$/i.test(f)).length}catch{return 0}})();
@@ -334,7 +335,7 @@ ipcMain.handle('launch',async(_,b)=>{
     {const sa=t=>String(t||'').split(/\s+/).filter(x=>/^-/.test(x)&&x.length<200);jvm=(c.jvmMode==='min'?['-XX:+IgnoreUnrecognizedVMOptions','-XX:+UseG1GC']:jvm).concat(sa(c.jvmArgs))}
     const ga=String(c.gameArgs||'').trim().split(/\s+/).filter(Boolean),wnd=c.fullscreen?{fullscreen:true}:(+c.resW>0&&+c.resH>0?{width:+c.resW,height:+c.resH}:null);
     if(wantSkin&&!flags().noInj){try{task('Подготавливаю скин…',null);const jar=await injectorJar();
-      if(jar){const port=await skinServer(fs.readFileSync(SKIN),c.skinModel,auth.uuid,auth.name);jvm=['-javaagent:'+safeJar(jar)+'=http://127.0.0.1:'+port,'-Dauthlibinjector.noShowServerName',...jvm];inj=true;wl('skin server on port '+port)}
+      if(jar){const port=await skinServer(fs.readFileSync(skSrc),bsk?bsk.model:c.skinModel,auth.uuid,auth.name);jvm=['-javaagent:'+safeJar(jar)+'=http://127.0.0.1:'+port,'-Dauthlibinjector.noShowServerName',...jvm];inj=true;wl('skin server on port '+port)}
       else wl('authlib-injector недоступен, скин только через ресурспак')}catch(e){wl('skin injector error: '+e.message)}}
     const {Client}=require('minecraft-launcher-core'),cl=new Client();
     cl.on('progress',e=>task(`Загрузка файлов игры: ${e.task}/${e.total}`,e.total?e.task/e.total:null));
@@ -359,7 +360,7 @@ async function remotePkg(){
 let pre=null,preP=null,playing=0,UPD=null;const autoTried={};
 function prefetch(v){if(pre&&pre.v===v&&fs.existsSync(pre.z))return preP;if(preP&&preP.v===v)return preP;
   const z=path.join(ROOT,'tmp','upd_pre.zip');pre=null;const pr=(async()=>{try{await dl(`https://codeload.github.com/${REPO}/zip/refs/heads/${BR}`,z);pre={z,v}}catch{}preP=null})();pr.v=v;preP=pr;return pr}
-async function updCheck(){const p=await remotePkg();if(!p.version)throw new Error('в package.json на GitHub нет поля version');const r={cur:app.getVersion(),last:p.version,log:String(p.changelog||'').slice(0,160),new:vcmp(p.version,app.getVersion())>0};if(r.new){UPD={last:r.last,log:r.log};prefetch(r.last)}return r}
+async function updCheck(){const p=await remotePkg();try{fs.writeFileSync(path.join(ROOT,'lastcheck.json'),String(Date.now()))}catch{}if(!p.version)throw new Error('в package.json на GitHub нет поля version');const r={cur:app.getVersion(),last:p.version,log:String(p.changelog||'').slice(0,160),new:vcmp(p.version,app.getVersion())>0};if(r.new){UPD={last:r.last,log:r.log};prefetch(r.last)}return r}
 ipcMain.handle('upd:check',updCheck);
 let notified='';
 async function applyUpdate(){
@@ -375,16 +376,17 @@ async function applyUpdate(){
     try{const bk=path.join(ROOT,'backup');fs.rmSync(bk,{recursive:true,force:true});fs.mkdirSync(bk,{recursive:true});for(const f of ['main.js','index.html','preload.js','package.json'])fs.copyFileSync(path.join(__dirname,f),path.join(bk,f))}catch{}
     fs.cpSync(src,__dirname,{recursive:true,force:true,filter:s=>!/[\\/](node|node_modules|\.git)([\\/]|$)/.test(s.slice(src.length))});
     if(before!==pj(path.join(__dirname,'package.json'))){task('Обновляю компоненты…',null);const nd=path.join(__dirname,'node');
-      await run('cmd',['/c','npm install --no-audit --no-fund'],{cwd:__dirname,env:{...process.env,PATH:nd+';'+process.env.PATH}});}
+      try{await run('cmd',['/c','npm install --no-audit --no-fund'],{cwd:__dirname,env:{...process.env,PATH:nd+';'+process.env.PATH}})}catch{}}
     let to='?';try{to=JSON.parse(fs.readFileSync(path.join(__dirname,'package.json'))).version}catch{}
     try{fs.writeFileSync(path.join(ROOT,'updated.json'),JSON.stringify({from:cur,to}))}catch{}
+    try{fs.writeFileSync(path.join(ROOT,'lastupd.json'),JSON.stringify({at:Date.now(),from:cur,to}))}catch{}
   }catch(e){taskEnd();send('upd:state',{stage:'error'});throw e}
   send('upd:state',{stage:'restart'});await sleep(1600);
   app.relaunch();app.exit(0);}
 ipcMain.handle('upd:run',()=>applyUpdate());
 ipcMain.handle('upd:done',()=>{const f=path.join(ROOT,'updated.json');try{const j=JSON.parse(fs.readFileSync(f,'utf8'));fs.unlinkSync(f);return j}catch{return null}});
 async function bgCheck(){try{const u=await updCheck();if(!u.new)return;send('upd:new',u);
-  if(load().autoUpd!==false&&!playing&&!autoTried[u.last]){autoTried[u.last]=1;send('info','Обновляюсь до версии '+u.last+'…');
+  if(load().autoUpd===true&&!playing&&!autoTried[u.last]){autoTried[u.last]=1;send('info','Обновляюсь до версии '+u.last+'…');
     try{await applyUpdate();return}catch(e){send('note','Автообновление не удалось: '+e.message)}}
   if(notified!==u.last){notified=u.last;
     if(Notification.isSupported()){const n=new Notification({title:'MKLauncher — вышло обновление',body:`Версия ${u.last} (у тебя ${u.cur}).${u.log?' '+u.log:''} Нажми, чтобы открыть лаунчер.`,icon:path.join(__dirname,'assets','icon.ico')});
@@ -464,6 +466,14 @@ ipcMain.handle('skin:apply',async(_,id,model)=>{const f=skinFile(id);try{fs.unli
   fs.copyFileSync(f,SKIN);return 'offline'});
 ipcMain.handle('skin:get',()=>fs.existsSync(SKIN)?'data:image/png;base64,'+fs.readFileSync(SKIN).toString('base64'):null);
 
+/* ---------- папка новой сборки ---------- */
+ipcMain.handle('build:create',(_,n)=>{const base=String(n||'Сборка').replace(/[<>:"/\\|?*]/g,'').trim()||'Сборка';let x=base,i=2;
+  while(fs.existsSync(instDir(x)))x=base+' '+i++;
+  for(const d of ['mods','resourcepacks','shaderpacks','saves'])fs.mkdirSync(path.join(instDir(x),d),{recursive:true});return x});
+/* ---------- даты обновлений ---------- */
+ipcMain.handle('upd:last',()=>{const rd=f=>{try{return JSON.parse(fs.readFileSync(path.join(ROOT,f),'utf8'))}catch{return null}};
+  let checked=null;try{checked=+fs.readFileSync(path.join(ROOT,'lastcheck.json'),'utf8')||null}catch{}
+  const u=rd('lastupd.json');return {checked,updated:u}});
 /* ---------- прочее ---------- */
 ipcMain.handle('app:info',()=>({root:ROOT,version:app.getVersion()}));
 ipcMain.handle('app:dir',()=>shell.openPath(ROOT));
@@ -472,7 +482,7 @@ ipcMain.handle('app:autostart:get',()=>{try{return !!app.getLoginItemSettings().
 ipcMain.handle('app:autostart',(_,v)=>{try{app.setLoginItemSettings({openAtLogin:!!v});return true}catch{return false}});
 ipcMain.handle('open:url',(_,u)=>{if(typeof u==='string'&&/^https:\/\/github\.com\/milokwela\/MKLauncher\/?$/.test(u))return shell.openExternal(u);return false});
 
-function mkShortcut(){try{return shell.writeShortcutLink(path.join(app.getPath('desktop'),'MKLauncher.lnk'),'create',{target:process.execPath,args:`"${__dirname}"`,cwd:__dirname,icon:path.join(__dirname,'assets','icon.ico'),description:'MKLauncher',iconIndex:0,appUserModelId:'com.mkw.mklauncher'})}catch{return false}}
+function mkShortcut(){try{return shell.writeShortcutLink(path.join(app.getPath('desktop'),'MKLauncher.lnk'),'create',{target:process.execPath,args:app.isPackaged?'':`"${__dirname}"`,cwd:__dirname,icon:path.join(__dirname,'assets','icon.ico'),description:'MKLauncher',iconIndex:0,appUserModelId:'com.mkw.mklauncher'})}catch{return false}}
 ipcMain.handle('shortcut',()=>mkShortcut());
 ipcMain.handle('open:dir',(_,n)=>{const d=path.join(ROOT,'instances',path.basename(String(n)));fs.mkdirSync(d,{recursive:true});return shell.openPath(d)});
 app.whenReady().then(()=>{

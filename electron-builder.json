@@ -1,0 +1,50 @@
+{
+  "appId": "com.mkw.mklauncher",
+  "productName": "MKLauncher",
+  "asar": false,
+  "directories": {
+    "output": "dist"
+  },
+  "files": [
+    "main.js",
+    "preload.js",
+    "index.html",
+    "package.json",
+    "assets/**/*"
+  ],
+  "win": {
+    "target": [
+      {
+        "target": "nsis",
+        "arch": [
+          "x64"
+        ]
+      },
+      {
+        "target": "portable",
+        "arch": [
+          "x64"
+        ]
+      }
+    ],
+    "icon": "assets/icon.ico"
+  },
+  "nsis": {
+    "oneClick": false,
+    "perMachine": false,
+    "allowToChangeInstallationDirectory": true,
+    "createDesktopShortcut": true,
+    "createStartMenuShortcut": true,
+    "shortcutName": "MKLauncher",
+    "uninstallDisplayName": "MKLauncher",
+    "installerIcon": "assets/icon.ico",
+    "uninstallerIcon": "assets/icon.ico",
+    "runAfterFinish": true,
+    "deleteAppDataOnUninstall": false,
+    "language": "1049",
+    "artifactName": "MKLauncher-Setup.exe"
+  },
+  "portable": {
+    "artifactName": "MKLauncher-Portable.exe"
+  }
+}

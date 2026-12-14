@@ -222,6 +222,10 @@ body:not(.pre) .nav{animation:navin .7s var(--e) backwards;animation-delay:calc(
 .spt{color:#999;font-size:13px;margin-top:6px;min-height:36px}.spv{color:#777;font-size:12px}
 body.noanim *,body.noanim *::before,body.noanim *::after{animation:none!important;transition:none!important}
 body.nofx .pt,body.nofx .fs,body.nofx .shoot,body.nofx .spk,body.nofx .lgpt{display:none!important}
+.bfx{display:flex;align-items:center;gap:16px;padding:16px 20px;margin-top:14px}.bfx .sd{flex:1;min-width:0}.bfx select{min-width:220px}
+.lt2{transition:transform .3s var(--e),border-color .3s,box-shadow .35s,background .3s}.lt2.on{transform:translateY(-2px)}
+.stp .sti b{width:40px;height:40px;font-size:15px}.wzc{padding:6px}.sumc{border:1px solid #ffffff14}
+.accs{margin-bottom:8px}.accs button{flex:1}
 </style></head><body data-theme="night" class="pre">
 <aside><img class="lg" src="assets/logo.png"><div class="nm">MKLauncher</div><div class="bt"><span id="vb">Beta</span></div>
 <div class="usr" onclick="go('profile')" title="Профиль"><div id="av"></div><div class="un" id="un">—</div><span id="ed" onclick="event.stopPropagation();showLogin()" title="Сменить ник"></span></div><div id="nav"></div><div class="sp"></div><div id="nav2"></div></aside>
@@ -347,7 +351,7 @@ function applyFx(){document.body.classList.toggle('noanim',cfg.anim===false);doc
 function settingsPage(){$('#pg').innerHTML=`<h1 class="h2">Настройки</h1><div class="setl"><div class="setn" id="setn"></div><div class="setc card" id="setc"></div></div>`;stTab(ST.tab||'main')}
 function stTab(t){ST.tab=t;$('#setn').innerHTML=STABS.map(([k,n,i])=>`<button class="stab ${k==t?'on':''}" onclick="stTab('${k}')">${ic(i,20)}${n}</button>`).join('');
  const c=$('#setc');c.classList.remove('in');void c.offsetWidth;c.classList.add('in');c.innerHTML=({main:stMain,game:stGame,java:stJava,look:stLook,upd:stUpd,about:stAbout}[t])();
- if(t=='java')hwFill();if(t=='main')stAuto();if(t=='upd'||t=='about')api.invoke('ver').then(v=>{const e=$('#vv');if(e)e.textContent=v})}
+ if(t=='java')hwFill();if(t=='main')stAuto();if(t=='upd')updLast();if(t=='upd'||t=='about')api.invoke('ver').then(v=>{const e=$('#vv');if(e)e.textContent=v})}
 const stMain=()=>sr('После запуска игры','Что делать лаунчеру, когда игра открылась',segc('afterLaunch',[['keep','Оставить'],['minimize','Свернуть'],['close','Закрыть']],'keep'))
  +sr('Запускать вместе с Windows','Лаунчер откроется при входе в систему',`<label class="tgl"><input type="checkbox" id="atg" onchange="api.invoke('app:autostart',this.checked)"><i></i></label>`)
  +sr('Заставка при запуске','Анимация загрузки при открытии лаунчера',tgl('splash',true))
@@ -359,8 +363,6 @@ const stGame=()=>{const rec=HW?HW.rec:{rd:12,fps:120,gm:1};
  return sr('Размер окна игры','Пусто — как решит игра',`<input type="number" class="num" min="0" placeholder="ширина" value="${cfg.resW||''}" onchange="cfg.resW=+this.value||0;save()"> × <input type="number" class="num" min="0" placeholder="высота" value="${cfg.resH||''}" onchange="cfg.resH=+this.value||0;save()">`)
  +sr('На весь экран','Игра запустится в полноэкранном режиме',tgl('fullscreen',false))
  +sr('Дальность прорисовки','Для новых сборок: <b id="rdv">'+(cfg.rd||rec.rd)+'</b> чанков',`<input type="range" min="2" max="32" value="${cfg.rd||rec.rd}" oninput="cfg.rd=+this.value;$('#rdv').textContent=this.value;save()">`)
- +sr('Лимит FPS','Для новых сборок: <b id="fpv">'+(cfg.fps||rec.fps)+'</b>',`<input type="range" min="30" max="260" step="10" value="${cfg.fps||rec.fps}" oninput="cfg.fps=+this.value;$('#fpv').textContent=this.value;save()">`)
- +sr('Графика','Для новых сборок',`<select onchange="cfg.gm=+this.value;save()">${[[0,'Быстрая'],[1,'Красивая'],[2,'Сверхкрасивая']].map(([v,n])=>`<option value="${v}" ${(cfg.gm===undefined?rec.gm:cfg.gm)==v?'selected':''}>${n}</option>`).join('')}</select>`)
  +sr('Свои аргументы игры','Например: --quickPlayMultiplayer адрес',`<input class="wide" value="${E(cfg.gameArgs||'')}" placeholder="необязательно" onchange="cfg.gameArgs=this.value.trim();save()">`)
  +sr('Рекомендации под мой ПК','Подставит значения по мощности железа',`<button class="p" onclick="applyRec();stTab('game')">Применить</button>`)};
 const stJava=()=>{const jm=cfg.javaMode||'auto',auto=cfg.ramAuto!==false,tot=HW?HW.ram:16,gb=(cfg.ram||4096)/1024;
@@ -377,7 +379,11 @@ const stLook=()=>sr('Тема','Готовые цвета',`<div class="th">${[[
  +sr('Снег на фоне','',tgl('snow',true,'snowSet(this.checked)'))
  +sr('Звёзды и частицы','Падающие звёзды и светлячки',tgl('fx',true,'applyFx()'))
  +sr('Анимации','Выключи, если лаунчер тормозит',tgl('anim',true,'applyFx()'));
-const stUpd=()=>sr('Версия лаунчера','<b id="vv"></b>',`<button class="p" onclick="act(this,()=>chk(true))">Проверить обновления</button>`)+sr('Обновляться автоматически','Когда игра не запущена',tgl('autoUpd',true));
+const stUpd=()=>sr('Версия лаунчера','<b id="vv"></b>',`<button class="p" onclick="act(this,()=>chk(true))">Проверить обновления</button>`)
+ +sr('Последняя проверка','<span id="lchk">…</span>','')
+ +sr('Последнее обновление','<span id="lupd">…</span>','')
+ +sr('Обновлять без подтверждения','Выключено: лаунчер покажет кнопку «Обновить» и сам ничего не скачает. Включи, если хочешь, чтобы обновления ставились сами, когда игра не запущена',tgl('autoUpd',false));
+function updLast(){api.invoke('upd:last').then(r=>{const f=t=>t?new Date(t).toLocaleString('ru-RU'):'ещё не было';const a=$('#lchk'),b=$('#lupd');if(a)a.textContent=f(r.checked);if(b)b.textContent=r.updated?f(r.updated.at)+' ('+r.updated.from+' → '+r.updated.to+')':'ещё не обновлялся'}).catch(()=>{})}
 const stAbout=()=>sr('MKLauncher','Версия <b id="vv"></b>',`<button onclick="api.invoke('open:url','https://github.com/milokwela/MKLauncher')">GitHub</button>`)
  +sr('Сбросить статистику','Время в игре и число запусков',`<button onclick="if(confirm('Сбросить статистику игры?'))api.invoke('stats:reset').then(()=>toast('Статистика сброшена'))">Сбросить</button>`)
  +sr('Сбросить настройки','Сборки и скины останутся',`<button onclick="stReset()">Сбросить</button>`);
@@ -407,6 +413,7 @@ api.on('upd:state',st2=>{const o=$('#uo');
  else if(st2.stage=='restart'){o.classList.add('ok');$('#uos').textContent='Готово! Перезапускаюсь…';$('#uop').style.width='100%'}
  else if(st2.stage=='error'){UO.on=false;o.classList.remove('on');setTimeout(()=>o.style.display='none',500)}});
 /* ----- профиль ----- */
+function accSwitch(t){if((t=='ms')===(who.mode=='ms'))return;if(t=='off'){if(cfg.nick){login(()=>api.invoke('auth:off',cfg.nick),true).then(()=>{if(page=='profile')go('profile')});return}showLogin();lgTab('off');return}showLogin();lgTab('ms')}
 async function headURL(sz){if(who.mode=='offline'&&cfg.skinFile){try{const d=await api.invoke('skin:get');if(d)return await new Promise(res=>{const im=new Image();im.onload=()=>{const c=document.createElement('canvas');c.width=c.height=8;const x=c.getContext('2d');x.imageSmoothingEnabled=false;x.drawImage(im,8,8,8,8,0,0,8,8);x.drawImage(im,40,8,8,8,0,0,8,8);res(c.toDataURL())};im.onerror=()=>res(null);im.src=d})}catch{}}return 'https://mc-heads.net/avatar/'+encodeURIComponent(who.name||'Steve')+'/'+(sz||128)}
 async function logout(){await api.invoke('auth:out');cfg.mode='';cfg.nick='';save();logged=false;who={name:'',mode:''};$('#un').textContent='—';$('#av').innerHTML=ic('user',40);document.body.classList.add('pre');showLogin()}
 async function profilePage(){const S=await api.invoke('stats:get'),T=S.total||0,hs=Math.floor(T/3600),mi=Math.floor((T%3600)/60);
@@ -418,7 +425,7 @@ async function profilePage(){const S=await api.invoke('stats:get'),T=S.total||0,
  if(page!='profile')return;
  $('#pg').innerHTML=`<h1 class="h2" style="margin-bottom:0">Профиль</h1><div class="card prh"><div class="pav"><img id="pimg" alt=""></div><div style="flex:1;min-width:0"><div class="prn">${E(who.name||'—')}</div><div><span class="bdg">${who.mode=='ms'?'Лицензия Microsoft':'Офлайн'}</span><span class="tip">В лаунчере с ${since}</span></div>
  <div class="rk"><b>${RK[ri][1]}</b> <span class="tip">${nx?'до «'+nx[1]+'» ещё '+Math.max(0,nx[0]-Hh).toFixed(1)+' ч':'максимальный ранг'}</span><div class="rkb"><i id="rki"></i></div></div></div>
- <div class="btns" style="flex-direction:column"><button onclick="showLogin()">${ic('edit',18)}${who.mode=='ms'?'Сменить аккаунт':'Сменить ник'}</button><button onclick="go('skins')">${ic('skin',18)}Мои скины</button><button onclick="logout()">${ic('trash',18)}Выйти</button></div></div>
+ <div class="btns" style="flex-direction:column"><div class="seg accs"><button class="${who.mode=='ms'?'on':''}" onclick="accSwitch('ms')">Лицензия</button><button class="${who.mode!='ms'?'on':''}" onclick="accSwitch('off')">Офлайн</button></div><button onclick="showLogin()">${ic('edit',18)}${who.mode=='ms'?'Сменить аккаунт':'Сменить ник'}</button><button onclick="go('skins')">${ic('skin',18)}Мои скины</button><button onclick="logout()">${ic('trash',18)}Выйти</button></div></div>
  <div class="sg3">${[['clock',hs+' ч '+mi+' мин','Время в игре'],['play',S.sessions||0,'Запусков игры'],['bolt',fav?E(fav[0]):'—','Любимая сборка'+(fav?' · '+fmt(fav[1].sec):'')],['builds',cfg.builds.length,'Сборок'],['skin',(cfg.skins||[]).length,'Скинов в библиотеке'],['mods',cfg.recent.length,'Модов скачано']].map(([i,v,l])=>`<div class="card stc"><span class="si2">${ic(i,26)}</span><div><b>${v}</b><small>${l}</small></div></div>`).join('')}</div>
  <div class="grid"><div class="card"><h3>${ic('clock')}Активность за 7 дней</h3><div class="bars">${days.map(([n,x])=>`<div><span>${x?fmt(x):''}</span><i data-h="${Math.round(x/mx*100)}"></i><small>${n}</small></div>`).join('')}</div></div>
  <div class="card"><h3>${ic('builds')}Топ сборок</h3>${top.length?top.map(([n,b])=>`<div class="tb"><div class="l"><span>${E(n)}</span><span class="tip">${fmt(b.sec)} · ${b.sessions||0} зап.</span></div><div class="r"><i data-w="${Math.round(b.sec/tmax*100)}"></i></div></div>`).join(''):'<small>Сыграй — и здесь появится статистика</small>'}</div></div>`;
@@ -433,7 +440,7 @@ function drawFig(cv,im,slim){const x=cv.getContext('2d');x.imageSmoothingEnabled
 const IMG={};const loadImg=id=>IMG[id]||(IMG[id]=new Promise((res,rej)=>{const im=new Image();im.onload=()=>res(im);im.onerror=rej;im.src=SKD[id]}));
 async function skData(){const miss=(cfg.skins||[]).map(s=>s.id).filter(i=>!SKD[i]);if(miss.length)Object.assign(SKD,await api.invoke('skin:data',miss))}
 let V3=null,CUR=0,UT=0,WT=0,CT=0,QT=0;const cur=()=>SK.list[CUR];
-function face(im,sx,sy,sw,sh,fw,fh,tr,br){const c=document.createElement('canvas');c.width=sw;c.height=sh;const x=c.getContext('2d');x.imageSmoothingEnabled=false;x.drawImage(im,sx,sy,sw,sh,0,0,sw,sh);
+function face(im,sx,sy,sw,sh,fw,fh,tr,br){const c=document.createElement('canvas');c.width=sw;c.height=sh;const x=c.getContext('2d');x.imageSmoothingEnabled=false;x.clearRect(0,0,sw,sh);x.drawImage(im,sx,sy,sw,sh,0,0,sw,sh);
  x.globalCompositeOperation='source-atop';if(br<1){x.fillStyle='rgba(0,0,0,'+(1-br)+')';x.fillRect(0,0,sw,sh)}else if(br>1){x.fillStyle='rgba(255,255,255,'+(br-1)+')';x.fillRect(0,0,sw,sh)}
  c.className='fcz';c.style.cssText='width:'+fw*SZ+'px;height:'+fh*SZ+'px;left:'+(-fw*SZ/2)+'px;top:'+(-fh*SZ/2)+'px;transform:'+tr;return c}
 function cube(im,ox,oy,w,h,d,inf){const W=(w+inf)*SZ,H=(h+inf)*SZ,D=(d+inf)*SZ,g=document.createElement('div');g.className='p';
@@ -576,7 +583,7 @@ function nw3(b){const mod=NW.l!='vanilla';
  b.innerHTML=`<div class="sumc"><div class="bi">${logo(NW.l,40)}</div><div style="flex:1"><b style="font-size:24px">${LN[NW.l]} ${E(NW.v)}</b><div class="tip">${LDESC[NW.l]}</div></div></div>
  <div class="fl"><input id="nwn" placeholder=" " maxlength="32" value="${E(NW.n)}" oninput="NW.n=this.value" onkeydown="if(event.key=='Enter')nwNext()"><label>Название (необязательно)</label></div><div class="tip">Если оставить пустым — «${LN[NW.l]} ${E(NW.v)}»</div>
  ${mod?`<label class="chk" style="margin-top:16px"><input type="checkbox" ${NW.perf?'checked':''} onchange="NW.perf=this.checked"> Поставить моды ускорения сразу <span class="tip">(позже — во вкладке «Оптимизация» сборки)</span></label>`:''}
- <div class="tip" style="margin-top:14px">Java, игра и загрузчик скачаются сами при первом запуске.</div>`}
+ <div class="tip" style="margin-top:14px">Java, игра и загрузчик скачаются сами при первом запуске.</div><div class="tip" style="margin-top:8px">Для сборки создастся своя папка: моды, ресурспаки, шейдеры и миры — отдельно от других сборок.</div>`}
 function nwPick(l){NW.l=l;NW.v='';document.querySelectorAll('.lt2').forEach(e=>e.classList.toggle('on',e.dataset.l==l));setTimeout(()=>{if(NW.step==1&&NW.l==l)nwNext()},340)}
 function nwVer(v){NW.v=v;document.querySelectorAll('.vc,.vlat').forEach(e=>e.classList.remove('on'));setTimeout(()=>{if(NW.step==2&&NW.v==v)nwNext()},340)}
 function nwNext(){if(NW.step==1){if(!NW.l)return;NW.step=2;nwDraw(1)}else if(NW.step==2){if(!NW.v)return;NW.step=3;nwDraw(1)}else act($('#wzn'),mk)}
@@ -594,12 +601,12 @@ function insOpen(){const i=cfg.builds.indexOf(INS.b);insClose(false);if(i>=0)ope
 function insPlay(){const i=cfg.builds.indexOf(INS.b);insClose(false);go('builds');if(i>=0)play(i)}
 async function mk(){const list=await nwVersions(NW.l),mc=NW.v||list[0];if(!mc)throw Error('Выбери версию');const re=/[^\w\- а-яА-ЯёЁ]/g;
  const base=(NW.n||'').trim().replace(re,'').trim()||`${LN[NW.l]} ${mc}`;let n=base,i=2;while(cfg.builds.some(b=>b.name==n))n=base+' '+i++;
- const b={name:n,mc,loader:NW.l};cfg.builds.push(b);save();NW.n='';NW.step=1;
+ n=await api.invoke('build:create',n);const b={name:n,mc,loader:NW.l};cfg.builds.push(b);save();NW.n='';NW.step=1;
  const perf=NW.l!='vanilla'&&NW.perf;insShow(n,perf?['Создаю сборку','Ставлю моды ускорения','Готово']:['Создаю сборку','Готово']);await sleep(700);
  let note='Java, игра и загрузчик скачаются при первом запуске';
  if(perf){insStep(1);try{const r=await api.invoke('perf:install',b,HW?HW.tier:1);note='Установлено модов ускорения: '+r.ok.length}catch(e){note='Моды ускорения не поставились: '+ce(e)}}
  insFinish(b,note)}
-async function quick(){const list=await nwVersions('fabric'),mc=list[0],b={name:'Fabric '+mc,loader:'fabric',mc};let n=b.name,i=2;while(cfg.builds.some(x=>x.name==n))n=b.name+' '+i++;b.name=n;cfg.builds.push(b);save();
+async function quick(){const list=await nwVersions('fabric'),mc=list[0],b={name:'Fabric '+mc,loader:'fabric',mc};let n=b.name,i=2;while(cfg.builds.some(x=>x.name==n))n=b.name+' '+i++;b.name=n;b.name=await api.invoke('build:create',b.name);cfg.builds.push(b);save();
  insShow(n,['Создаю сборку','Ставлю моды ускорения','Готово']);await sleep(700);insStep(1);let note;try{const r=await api.invoke('perf:install',b,HW?HW.tier:1);note='Установлено модов ускорения: '+r.ok.length}catch(e){note='Моды ускорения не поставились: '+ce(e)}insFinish(b,note)}
 /* ----- каталог ----- */
 const CATRU={adventure:'Приключения',cursed:'Странное',decoration:'Декор',economy:'Экономика',equipment:'Снаряжение',food:'Еда','game-mechanics':'Механики',library:'Библиотеки',magic:'Магия',management:'Управление',minigame:'Миниигры',mobs:'Мобы',optimization:'Оптимизация',social:'Общение',storage:'Хранение',technology:'Технологии',transportation:'Транспорт',utility:'Утилиты',worldgen:'Генерация мира',challenging:'Сложные',combat:'Бои','kitchen-sink':'Всё и сразу',lightweight:'Лёгкие',multiplayer:'Мультиплеер',quests:'Квесты'};
@@ -619,7 +626,7 @@ function catPage(){const K=CAT.kind||'mods',el=catElig();if(CAT.fromBuild&&!cfg.
  if(S!='pk'&&!el.some(x=>x[1]==sel))sel=el[0][1];
  const cb=cfg.builds[sel],chip=S=='pk'?'':fb?`<div class="bfix">${logo(cb.loader,22)}<div><b>${E(cb.name)}</b><small>${LN[cb.loader]||''} · Minecraft ${E(cb.mc)}</small></div><span class="lockn">только совместимое</span></div>`
   :`<div class="bpick" onclick="bpOpen(event)">${logo(cb.loader,22)}<div><b>${E(cb.name)}</b><small>${LN[cb.loader]||''} · Minecraft ${E(cb.mc)}</small></div><i>▾</i></div>`;
- $('#pg').innerHTML=head+kinds+srct+`<div class="card cat"><div class="srow">${chip}<div class="sbox">${ic('search',18)}<input id="q" placeholder="${S=='pk'?'Найти сборку…':KPH[K]}" value="${E(CAT.q)}" oninput="catQ(this.value)" onkeydown="if(event.key=='Enter')catLoad(true)"><i class="clr" onclick="catClr()">✕</i></div>
+ $('#pg').innerHTML=head+kinds+srct+`<div class="card cat"><div class="srow">${chip}${S!='pk'?`<select class="srt" title="Версия Minecraft для поиска" onchange="CAT.mc=this.value;catLoad(true)"><option value="">Версия: ${E(cb.mc)}</option>${vers.slice(0,80).map(v=>`<option ${CAT.mc==v?'selected':''}>${v}</option>`).join('')}</select>`:''}<div class="sbox">${ic('search',18)}<input id="q" placeholder="${S=='pk'?'Найти сборку…':KPH[K]}" value="${E(CAT.q)}" oninput="catQ(this.value)" onkeydown="if(event.key=='Enter')catLoad(true)"><i class="clr" onclick="catClr()">✕</i></div>
  <select class="srt" onchange="CAT.sort=this.value;catLoad(true)">${SORTS.map(([k,n])=>`<option value="${k}" ${CAT.sort==k?'selected':''}>${n}</option>`).join('')}</select></div>
  <div class="fchips" id="fch"></div><div class="rmeta" id="rmeta"></div><div id="res"></div><div style="text-align:center;margin-top:10px"><button id="more" style="display:none" onclick="act(this,catMore)">Показать ещё</button></div></div>`;
  catChips();catLoad(true);if(!CATI.mod.length)api.invoke('tag:cats').then(o=>{CATI=o;if(page=='mods')catChips()}).catch(()=>{})}
@@ -634,10 +641,10 @@ function catChips(){const c=$('#fch');if(!c)return;const K=CAT.kind||'mods';
  if(CAT.src=='cf'){c.innerHTML='<span class="tip">Фильтры по категориям доступны на Modrinth. Здесь — поиск и сортировка.</span>';return}
  const L=CATI[CAT.src=='pk'?'modpack':KCAT[K]]||[];c.innerHTML=L.map(x=>`<button class="fc ${CAT.cats.includes(x.name)?'on':''}" onclick="catTog('${x.name}')">${x.icon?`<span class="ci">${x.icon}</span>`:''}${CATRU[x.name]||x.name}</button>`).join('')+(CAT.cats.length?`<button class="fc" onclick="CAT.cats=[];catChips();catLoad(true)">✕ Сбросить (${CAT.cats.length})</button>`:'')}
 function catTog(n){const i=CAT.cats.indexOf(n);if(i>=0)CAT.cats.splice(i,1);else CAT.cats.push(n);catChips();catLoad(true)}
-async function catLoad(reset){const my=++CQ,S=CAT.src,K=CAT.kind||'mods',b=cfg.builds[sel];if(S!='pk'&&!b)return;
+async function catLoad(reset){const my=++CQ,S=CAT.src,K=CAT.kind||'mods',b=cfg.builds[sel];if(S!='pk'&&!b)return;const bb=b&&CAT.mc?{...b,mc:CAT.mc}:b;
  if(reset){CAT.offset=0;CAT.hits=[];const r=$('#res');if(r)r.innerHTML=skel(5);const m=$('#more');if(m)m.style.display='none';const mt=$('#rmeta');if(mt)mt.textContent=''}
  const o={sort:CAT.sort,cats:CAT.cats,offset:CAT.offset,kind:K};
- try{const r=S=='pk'?await api.invoke('pack:search',CAT.q,o):S=='cf'?await api.invoke('cf:search',CAT.q,b,o):await api.invoke('mod:search',CAT.q,b,o);if(my!==CQ||page!='mods')return;CAT.hits=CAT.hits.concat(r.hits);CAT.total=r.total;catRender()}
+ try{const r=S=='pk'?await api.invoke('pack:search',CAT.q,o):S=='cf'?await api.invoke('cf:search',CAT.q,bb,o):await api.invoke('mod:search',CAT.q,bb,o);if(my!==CQ||page!='mods')return;CAT.hits=CAT.hits.concat(r.hits);CAT.total=r.total;catRender()}
  catch(e){if(my!==CQ||!$('#res'))return;$('#res').innerHTML='<div class="tip" style="padding:14px">'+(S=='cf'?'CurseForge сейчас недоступен — попробуй позже или открой Modrinth. ':'Ошибка: ')+E(ce(e))+'</div>'}}
 const catDone=m=>CAT.src+':'+(CAT.kind||'mods')+':'+(CAT.src=='pk'?'':cfg.builds[sel].name)+':'+m.project_id;
 function catRender(){const S=CAT.src,r=$('#res');if(!r)return;HITS=CAT.hits;
@@ -649,10 +656,14 @@ function catRender(){const S=CAT.src,r=$('#res');if(!r)return;HITS=CAT.hits;
  const mt=$('#rmeta');if(mt)mt.textContent=CAT.total?'Найдено: '+CAT.total.toLocaleString('ru-RU'):'';const mb=$('#more');if(mb)mb.style.display=CAT.hits.length<CAT.total?'inline-flex':'none'}
 async function catMore(){CAT.offset=CAT.hits.length;await catLoad(false)}
 async function im(i,btn){const m=CAT.hits[i],b=cfg.builds[sel],K=CAT.kind||'mods';let f;
+ if(CAT.mc&&b&&CAT.mc!==b.mc)return toast('Этот мод для Minecraft '+CAT.mc+', а сборка на '+b.mc+'. Выбери версию сборки или создай сборку на '+CAT.mc,'er');
  if(CAT.src=='cf')f=await api.invoke('cf:install',m.project_id,b,K);else if(K=='mods')f=await api.invoke('mod:install',m.project_id,b);else f=await api.invoke('inst:add',m.project_id,b,K);
  if(K=='mods'){cfg.recent.push({title:m.title,icon:m.icon_url,ver:f.ver,file:f.file});save()}
  DONE.add(catDone(m));if(btn){btn.classList.add('dn');btn.innerHTML=ic('check')}ok('Установлено в «'+b.name+'»: '+f.file+(f.deps&&f.deps.length?' (+ зависимости: '+f.deps.join(', ')+')':''))}
 async function ip(i,btn){const m=CAT.hits[i];if(!confirm('Установить сборку «'+m.title+'»? Скачается много файлов, это может занять несколько минут.'))return;const b=await api.invoke('pack:install',m.project_id,m.title);cfg.builds.push(b);save();DONE.add(catDone(m));ok('Сборка «'+b.name+'» установлена — жми «Играть»');go('builds')}
+/* ----- скин сборки ----- */
+const bskin=()=>{const b=cfg.builds[BP.i],L=cfg.skins||[];return `<div class="card bfx"><div class="sd"><b>Скин для этой сборки</b><div class="tip">Работает в офлайн-режиме. Если не выбран — берётся общий скин из раздела «Скины».</div></div><select onchange="bSkin(this.value)"><option value="">Общий скин</option>${L.map(x=>`<option value="${x.id}" ${b.skinId==x.id?'selected':''}>${E(x.name)}</option>`).join('')}</select></div>`};
+function bSkin(v){const b=cfg.builds[BP.i];if(!b)return;b.skinId=v||'';save();ok(v?'Скин для сборки «'+b.name+'» выбран':'Сборка берёт общий скин')}
 /* ----- страница сборки ----- */
 const BP={i:0,tab:'mods',items:[],meta:{},q:'',upd:0,cnt:{}},BTABS=[['mods','Моды'],['resourcepacks','Ресурспаки'],['shaders','Шейдеры'],['worlds','Миры'],['opt','Оптимизация']];
 function openBuild(i){BP.i=i;BP.tab='mods';BP.q='';BP.cnt={};go('build')}
@@ -663,7 +674,7 @@ async function buildPage(){const b=cfg.builds[BP.i];if(!b){go('builds');return}
  $('#pg').innerHTML=`<div class="bk" onclick="go('builds')">← Мои сборки</div>
  <div class="card bh"><div class="bi">${logo(b.loader,48)}</div><div class="bhi"><div class="bhb"><span class="bg1">${logo(b.loader,16)}${LN[b.loader]||E(b.loader)}</span><span class="bg1">Minecraft ${E(b.mc)}</span></div><div class="bhn" id="bhn">${E(b.name)}</div></div><button class="p big ${BUSYP[b.name]?'ld':''}" data-pl="${E(b.name)}" onclick="play(${BP.i})">${ic('play',20)}Играть</button></div>
  <div class="card bst"><div><small>СТАТУС</small><b>Готова к игре</b></div><div><small>ПОСЛЕДНИЙ ЗАПУСК</small><b>${ago(bs.last)}</b></div><div><small>ВРЕМЯ В ИГРЕ</small><b>${hm(bs.sec||0)}</b></div><button onclick="api.invoke('inst:folder',cfg.builds[BP.i].name,BP.tab=='opt'?'mods':BP.tab)">${ic('folder',18)}Папка</button><button onclick="bMenu(event)">${ic('more',18)}Ещё</button></div>
- <div class="tabs bt" id="bt"></div><div id="bc"></div>`;
+ ${bskin()}<div class="tabs bt" id="bt"></div><div id="bc"></div>`;
  bTabs();bTab(BP.tab);
  for(const k of ['mods','resourcepacks','shaders','worlds'])api.invoke('inst:list',b.name,k).then(l=>{BP.cnt[k]=l.length;if(page=='build')bTabs()}).catch(()=>{})}
 function bTabs(){const t=$('#bt');if(t)t.innerHTML=BTABS.map(([k,n])=>`<button class="${BP.tab==k?'on':''}" onclick="bTab('${k}')">${n}${BP.cnt[k]!=null&&k!='opt'?`<span class="cn">${BP.cnt[k]}</span>`:''}</button>`).join('')}

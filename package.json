@@ -1,6 +1,6 @@
 {
   "name": "mklauncher",
-  "version": "0.7.1",
+  "version": "0.7.3",
   "description": "MKLauncher",
   "main": "main.js",
   "scripts": {
@@ -16,5 +16,5 @@
     "electron-builder": "^25.1.8"
   },
   "repository": "github:milokwela/MKLauncher",
-  "changelog": "Мастер сборки на весь экран: карта звёзд, перетаскивание мышкой, полёт камеры к шагу"
+  "changelog": "Небо на страницах сборок, сжатое меню слева на «Мои сборки»"
 }

@@ -301,7 +301,7 @@ body.nofx .pt,body.nofx .fs,body.nofx .shoot,body.nofx .spk,body.nofx .lgpt{disp
 #cstn .cn.reach b{border-color:color-mix(in srgb,var(--ac) 55%,transparent)}
 .cstc{border:1px solid color-mix(in srgb,var(--ac) 45%,transparent)!important}
 .mw{position:absolute;left:-25%;right:-25%;top:22%;height:46%;background:linear-gradient(100deg,transparent 5%,#7b5cff2e 28%,#ff4fa33a 50%,#7b5cff2e 72%,transparent 95%);filter:blur(16px);transform:rotate(-16deg);pointer-events:none}
-.sd{position:absolute;border-radius:50%;background:#fff;opacity:.6;animation:tw 4s ease-in-out infinite}
+.mwd{position:absolute;border-radius:50%;background:#fff;opacity:.6;animation:tw 4s ease-in-out infinite}
 @keyframes tw{50%{opacity:.15}}
 .wzbg{background:radial-gradient(ellipse at 50% 40%,#120c24 0%,#05040b 65%,#020208 100%)}
 .wzfin{position:fixed;left:50%;top:-340px;transform:translateX(-50%);z-index:7;width:480px;padding:28px;border-radius:26px;background:rgba(14,11,24,.94);border:1px solid color-mix(in srgb,var(--ac) 55%,transparent);box-shadow:0 30px 80px #000c,0 0 60px color-mix(in srgb,var(--ac) 30%,transparent);text-align:center;animation:drop 1.1s var(--e) forwards}
@@ -472,11 +472,15 @@ const stJava=()=>{const jm=cfg.javaMode||'auto',auto=cfg.ramAuto!==false,tot=HW?
  +sr('Набор флагов JVM','Влияет на плавность и расход памяти',`<select onchange="cfg.jvmMode=this.value;save()"><option value="opt" ${(cfg.jvmMode||'opt')=='opt'?'selected':''}>Оптимизированные</option><option value="min" ${cfg.jvmMode=='min'?'selected':''}>Минимальные</option></select>`)
  +sr('Свои аргументы JVM','Добавятся к набору, например -Dfoo=1',`<input class="wide" value="${E(cfg.jvmArgs||'')}" placeholder="необязательно" onchange="cfg.jvmArgs=this.value.trim();save()">`)
  +sr('Ноутбук: мощная видеокарта','Игра пойдёт на дискретной видеокарте',tgl('gpuAuto',true))};
-const stLook=()=>sr('Тема','Готовые цвета',`<div class="th">${[['night','#a78bfa'],['pink','#ff4fa3'],['green','#4ade80'],['ice','#7dd3fc']].map(([t,c])=>`<i style="background:${c}" onclick="theme('${t}')"></i>`).join('')}</div>`)
- +sr('Свой цвет','Палитра с любым оттенком',`<button class="palb" onclick="palette(event)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 1 0 0 18c1 0 1.5-.7 1.5-1.5 0-.4-.2-.7-.4-1-.2-.3-.4-.6-.4-1 0-.8.7-1.5 1.5-1.5H17a4 4 0 0 0 4-4c0-4.4-4-7-9-7z"/><circle cx="7.5" cy="11" r="1" fill="currentColor"/><circle cx="10" cy="7.5" r="1" fill="currentColor"/><circle cx="15" cy="7.5" r="1" fill="currentColor"/></svg> Выбрать</button>`)
+const PRESET=['#a78bfa','#ff4fa3','#4ade80','#7dd3fc','#fbbf24','#fb7185','#f97316','#22d3ee','#c084fc','#34d399','#f43f5e','#60a5fa'];
+const stLook=()=>sr('Тема','Готовые варианты',`<div class="th">${[['night','#a78bfa'],['pink','#ff4fa3'],['green','#4ade80'],['ice','#7dd3fc']].map(([t,c])=>`<i style="background:${c}" onclick="theme('${t}')"></i>`).join('')}</div>`)
+ +sr('Цвет акцента','Кнопки, рамки, линии, звёзды',`<input type="color" value="${cfg.accent||'#a78bfa'}" oninput="setAccent(this.value,true)" style="width:64px;height:40px;padding:2px;border-radius:10px;cursor:pointer">`)
+ +sr('Цвет фона','Тёмный фон лаунчера',`<div style="display:flex;gap:8px;align-items:center"><input type="color" value="${cfg.bgc||'#0b0912'}" oninput="setBgc(this.value)" style="width:64px;height:40px;padding:2px;border-radius:10px;cursor:pointer"><button onclick="setBgc('')">Сброс</button></div>`)
+ +sr('Палитра','Нажми на цвет — он станет акцентом',`<div style="display:grid;grid-template-columns:repeat(6,30px);gap:8px">${PRESET.map(c=>`<i style="background:${c};width:30px;height:30px;border-radius:50%;cursor:pointer;display:block" onclick="setAccent('${c}',true);stTab('look')"></i>`).join('')}</div>`)
  +sr('Снег на фоне','',tgl('snow',true,'snowSet(this.checked)'))
  +sr('Звёзды и частицы','Падающие звёзды и светлячки',tgl('fx',true,'applyFx()'))
  +sr('Анимации','Выключи, если лаунчер тормозит',tgl('anim',true,'applyFx()'));
+function setBgc(hex){const b=document.body.style;if(hex&&/^#[0-9a-f]{6}$/i.test(hex)){b.setProperty('--bg',hex);cfg.bgc=hex}else{cfg.bgc='';if(cfg.accent)setAccent(cfg.accent,false);else b.removeProperty('--bg')}save()}
 const stUpd=()=>sr('Версия лаунчера','<b id="vv"></b>',`<button class="p" onclick="act(this,()=>chk(true))">Проверить обновления</button>`)
  +sr('Последняя проверка','<span id="lchk">…</span>','')
  +sr('Последнее обновление','<span id="lupd">…</span>','')
@@ -485,7 +489,7 @@ function updLast(){api.invoke('upd:last').then(r=>{const f=t=>t?new Date(t).toLo
 const stAbout=()=>sr('MKLauncher','Версия <b id="vv"></b>',`<button onclick="api.invoke('open:url','https://github.com/milokwela/MKLauncher')">GitHub</button>`)
  +sr('Сбросить статистику','Время в игре и число запусков',`<button onclick="if(confirm('Сбросить статистику игры?'))api.invoke('stats:reset').then(()=>toast('Статистика сброшена'))">Сбросить</button>`)
  +sr('Сбросить настройки','Сборки и скины останутся',`<button onclick="stReset()">Сбросить</button>`);
-function stReset(){if(!confirm('Сбросить все настройки? Сборки и скины останутся.'))return;for(const k of ['afterLaunch','splash','resW','resH','fullscreen','rd','fps','gm','gameArgs','java','ram','jvmMode','jvmArgs','gpuAuto','snow','fx','anim','autoUpd','theme'])delete cfg[k];cfg.javaMode='auto';cfg.ramAuto=true;document.body.dataset.theme='night';clearAccent();applyFx();toast('Настройки сброшены');stTab(ST.tab)}
+function stReset(){if(!confirm('Сбросить все настройки? Сборки и скины останутся.'))return;for(const k of ['afterLaunch','splash','resW','resH','fullscreen','rd','fps','gm','gameArgs','java','ram','jvmMode','jvmArgs','gpuAuto','snow','fx','anim','autoUpd','theme','accent','bgc'])delete cfg[k];cfg.javaMode='auto';cfg.ramAuto=true;document.body.dataset.theme='night';clearAccent();applyFx();toast('Настройки сброшены');stTab(ST.tab)}
 
 /* ----- консоль ----- */
 const CNS={tab:'launcher',iv:0};
@@ -501,7 +505,7 @@ window.addEventListener('unhandledrejection',e=>{try{const r=e.reason;api.invoke
 /* ----- цвет оформления ----- */
 const h2hsl=h=>{const n=parseInt(h.slice(1),16),r=(n>>16&255)/255,g=(n>>8&255)/255,b=(n&255)/255,mx=Math.max(r,g,b),mn=Math.min(r,g,b),d=mx-mn;let H=0;if(d){H=mx==r?((g-b)/d)%6:mx==g?(b-r)/d+2:(r-g)/d+4;H*=60;if(H<0)H+=360}const L=(mx+mn)/2,S=d?d/(1-Math.abs(2*L-1)):0;return [H,S*100,L*100]};
 const hsl2h=(h,s,l)=>{s/=100;l/=100;const k=n=>(n+h/30)%12,a=s*Math.min(l,1-l),f=n=>l-a*Math.max(-1,Math.min(k(n)-3,Math.min(9-k(n),1))),x=v=>Math.round(v*255).toString(16).padStart(2,'0');return '#'+x(f(0))+x(f(8))+x(f(4))};
-function setAccent(hex,persist){if(!/^#[0-9a-f]{6}$/i.test(hex))return;const H=h2hsl(hex)[0],b=document.body.style;b.setProperty('--ac',hex);b.setProperty('--bg',hsl2h(H,45,6));if(persist){cfg.accent=hex;save()}}
+function setAccent(hex,persist){if(!/^#[0-9a-f]{6}$/i.test(hex))return;const H=h2hsl(hex)[0],b=document.body.style;b.setProperty('--ac',hex);if(!cfg.bgc)b.setProperty('--bg',hsl2h(H,45,6));if(persist){cfg.accent=hex;save()}}
 function clearAccent(){const b=document.body.style;b.removeProperty('--ac');b.removeProperty('--bg');cfg.accent='';save()}
 const PAL=['#a78bfa','#ff4fa3','#4ade80','#7dd3fc','#fbbf24','#fb7185','#f97316','#22d3ee','#c084fc','#34d399','#f43f5e','#60a5fa'];
 function palette(e){e.stopPropagation();const p=$('#pal');let c=cfg.accent||'#a78bfa';if(!/^#[0-9a-f]{6}$/i.test(c))c='#a78bfa';
@@ -693,7 +697,7 @@ function wzPan(){const v=$('#wzview');if(!v)return;let sx=0,sy=0,ox=0,oy=0,on=fa
  const end=()=>{if(!on)return;on=false;const w=$('#wzw');if(w)w.classList.remove('drag')};
  v.onpointerup=end;v.onpointercancel=end;
  v.onwheel=e=>{e.preventDefault();const r=v.getBoundingClientRect(),mx=e.clientX-r.left,my=e.clientY-r.top,k=Math.exp(-e.deltaY*.0012),ns=Math.max(.4,Math.min(1.8,SC*k)),wx=(mx-CAM.x)/SC,wy=(my-CAM.y)/SC;SC=ns;CAM.x=mx-wx*SC;CAM.y=my-wy*SC;wzApply()}}
-function wzStars(){const e=$('#wzst');if(!e)return;let h='<div class="mw"></div>';for(let i=0;i<220;i++)h+='<i class="sd" style="left:'+(Math.random()*100).toFixed(2)+'%;top:'+(Math.random()*100).toFixed(2)+'%;width:'+(Math.random()<.15?3:1.5)+'px;height:'+(Math.random()<.15?3:1.5)+'px;animation-duration:'+(3+Math.random()*4).toFixed(1)+'s;animation-delay:-'+(Math.random()*6).toFixed(1)+'s"></i>';
+function wzStars(){const e=$('#wzst');if(!e)return;let h='<div class="mw"></div>';for(let i=0;i<220;i++)h+='<i class="mwd" style="left:'+(Math.random()*100).toFixed(2)+'%;top:'+(Math.random()*100).toFixed(2)+'%;width:'+(Math.random()<.15?3:1.5)+'px;height:'+(Math.random()<.15?3:1.5)+'px;animation-duration:'+(3+Math.random()*4).toFixed(1)+'s;animation-delay:-'+(Math.random()*6).toFixed(1)+'s"></i>';
  if(cfg.snow!==false)for(let i=0;i<40;i++)h+='<i class="fs" style="--x:'+(Math.random()*100).toFixed(1)+'%;--s:'+(2+Math.random()*3).toFixed(1)+'px;--d:'+(9+Math.random()*9).toFixed(1)+'s;--l:-'+(Math.random()*12).toFixed(1)+'s;--dx:'+Math.round(-30+Math.random()*60)+'px"></i>';
  e.innerHTML=h}
 function nwDraw(dir){const S=nwSteps(),n=S.length;NW.step=Math.max(1,Math.min(NW.step,n));NW.max=Math.max(1,Math.min(NW.max,n));
@@ -891,7 +895,7 @@ function bRename(){const n=$('#bhn'),b=cfg.builds[BP.i];if(!n||!b)return;n.inner
 async function loadV(){const r=await api.invoke('mc:versions');vers=r.list;vok=r.ok;SNAPS=r.snaps||[];LVS={}}
 const spStep=(t,p)=>{const x=$('#sps');if(x)x.textContent=t;const b=$('#spi');if(b)b.style.width=p+'%'},sleep=ms=>new Promise(r=>setTimeout(r,ms));
 (async()=>{const t0=Date.now();spStep('Читаю настройки…',14);initLogin();
- cfg=await api.invoke('cfg:get');cfg.builds=cfg.builds.filter(b=>b.mc);cfg.skins=cfg.skins||[];if((cfg.cfgv||0)<3){if((cfg.cfgv||0)<2)cfg.javaMode='auto';cfg.ramAuto=true;cfg.cfgv=3;save()}if((cfg.cfgv||0)<5){cfg.snow=true;cfg.cfgv=5;save()}document.body.dataset.theme=cfg.theme;if(cfg.accent)setAccent(cfg.accent);applyFx();{const t=$('#spt');if(t)t.textContent=TIPS[Math.floor(Math.random()*TIPS.length)]}
+ cfg=await api.invoke('cfg:get');cfg.builds=cfg.builds.filter(b=>b.mc);cfg.skins=cfg.skins||[];if((cfg.cfgv||0)<3){if((cfg.cfgv||0)<2)cfg.javaMode='auto';cfg.ramAuto=true;cfg.cfgv=3;save()}if((cfg.cfgv||0)<5){cfg.snow=true;cfg.cfgv=5;save()}document.body.dataset.theme=cfg.theme;if(cfg.accent)setAccent(cfg.accent);if(cfg.bgc)document.body.style.setProperty('--bg',cfg.bgc);applyFx();{const t=$('#spt');if(t)t.textContent=TIPS[Math.floor(Math.random()*TIPS.length)]}
  spStep('Загружаю версии Minecraft…',42);const f=await api.invoke('mc:versions',true);vers=f.list;vok=f.ok;SNAPS=f.snaps||[];
  spStep('Готовлю интерфейс…',68);
  api.invoke('ver').then(v=>{$('#vb').textContent='Beta '+v;const e=$('#spv');if(e)e.textContent='версия '+v});$('#nick').value=cfg.nick||'';buildNav();go('home');api.invoke('upd:done').then(d=>d&&toast('Лаунчер обновлён до версии '+d.to+''));

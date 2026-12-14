@@ -338,7 +338,7 @@ ipcMain.handle('launch',async(_,b)=>{
     try{fs.writeFileSync(LOG,'')}catch{}const wl=t=>{try{fs.appendFileSync(LOG,String(t).trim()+'\n')}catch{}};
     let jvm=JVM(0);
     const mods=(()=>{try{return fs.readdirSync(path.join(dir,'mods')).filter(f=>/\.jar$/i.test(f)).length}catch{return 0}})();
-    let ram=c.ram||4096;if(c.ramAuto!==false)ram=Math.max(2048,Math.min(mods>150?8192:mods>60?6144:mods>0?4096:3072,Math.floor(os.totalmem()/2**20*.6)));
+    let ram=c.ram||4096;if(c.ramAuto!==false)ram=Math.max(2048,Math.min(mods>150?8192:mods>60?6144:mods>0?4096:3072,Math.floor(os.totalmem()/2**20*.6)));if(b.ram)ram=+b.ram;
     if(c.gpuAuto!==false)await gpuPref(jp);
     jvm=JVM(ram);
     {const sa=t=>String(t||'').split(/\s+/).filter(x=>/^-/.test(x)&&x.length<200);jvm=(c.jvmMode==='min'?['-XX:+IgnoreUnrecognizedVMOptions','-XX:+UseG1GC']:jvm).concat(sa(c.jvmArgs))}

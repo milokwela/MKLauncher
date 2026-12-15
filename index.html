@@ -339,6 +339,39 @@ body.rail .nav{justify-content:center;padding:12px 0;gap:0}
 .bmp{width:38px;height:38px;border-radius:50%;padding:0;background:var(--ac);border:0;display:flex;align-items:center;justify-content:center;margin-top:2px;overflow:visible!important}
 .bmp svg{color:#000}
 .cn.cur b{box-shadow:0 0 34px color-mix(in srgb,var(--ac) 70%,transparent)}
+.pcf{position:fixed;inset:0;z-index:80;background:#04030acc;display:flex;align-items:center;justify-content:center;animation:fadein .25s}
+.pcb{width:380px;padding:28px;border-radius:24px;background:rgba(14,11,24,.96);border:1px solid #ffffff22;text-align:center;animation:pop .4s var(--e)}
+.pcb h3{margin:10px 0 4px}.pcbi{display:flex;justify-content:center}
+.accl{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 8px}.accb{font-size:12px;padding:5px 10px;border-radius:14px;background:#ffffff0d;border:1px solid #ffffff1a}.accb.on{background:var(--ac);color:#000;font-weight:700;border:0}
+.wzbk{position:absolute;z-index:8;padding:9px 16px;border-radius:14px;background:#14101f;border:1px solid color-mix(in srgb,var(--ac) 50%,transparent);color:#fff;transition:left .6s var(--e),top .6s var(--e)}
+.cn.out{opacity:0!important;transform:translate(-50%,-50%) scale(.2)!important;transition:opacity .4s,transform .4s!important}
+#cstsv.retract path{opacity:0;transition:opacity .35s}
+.wzo .fs{filter:none}.mw{filter:none!important}
+.bmp{background:var(--ac,#a78bfa)!important}
+.drift{animation:drift var(--d) ease-in-out var(--l) infinite}
+.drift:hover{animation-play-state:paused}
+@keyframes drift{0%,100%{transform:translate(-50%,-50%)}50%{transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy)))}}
+.pfh{display:flex;align-items:center;gap:26px;padding:28px;border-radius:30px;background:rgba(12,9,22,.55);border:1px solid color-mix(in srgb,var(--ac) 30%,transparent);margin-top:18px;position:relative;overflow:hidden}
+.pforb{position:relative;width:150px;height:150px;flex:none;display:flex;align-items:center;justify-content:center}
+.pforb img{width:112px;height:112px;border-radius:26px;image-rendering:pixelated;box-shadow:0 0 40px color-mix(in srgb,var(--ac) 50%,transparent);position:relative;z-index:2}
+.pfr{position:absolute;inset:0;border-radius:50%;border:1px dashed color-mix(in srgb,var(--ac) 60%,transparent);animation:spin 18s linear infinite}.pfr.r2{inset:-14px;animation-duration:30s;animation-direction:reverse;border-style:dotted}
+.pfi{flex:1;min-width:0}.pfn{font-size:44px;font-weight:800;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.pfrank{color:var(--ac);font-weight:700;letter-spacing:1px;text-transform:uppercase;font-size:13px;margin-top:6px}
+.pfact{display:flex;flex-direction:column;gap:8px;min-width:230px;position:relative;z-index:2}
+.pfrk{display:flex;align-items:flex-start;margin:24px 0 8px;padding:0 4px}
+.pfs{position:relative;display:flex;flex-direction:column;align-items:center;flex:none;width:78px;gap:6px}
+.pfs b{width:18px;height:18px;border-radius:50%;background:#ffffff1f;border:2px solid #ffffff33;display:block;transition:all .5s var(--e)}
+.pfs.on b{background:var(--ac);border-color:var(--ac);box-shadow:0 0 16px var(--ac)}.pfs.cur b{transform:scale(1.35)}
+.pfs small{font-size:12px;color:#aaa;white-space:nowrap}.pfs.on small{color:#fff}.pfs i{font-style:normal;font-size:10px;color:#666}
+.pfl{flex:1;height:2px;background:#ffffff1f;margin-top:8px;min-width:18px}.pfl.on{background:var(--ac);box-shadow:0 0 10px var(--ac)}
+.pfl2{height:8px;border-radius:8px;background:#ffffff14;overflow:hidden}.pfl2 i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--ac),#d946ef);border-radius:8px;transition:width 1.4s var(--e);box-shadow:0 0 14px var(--ac)}
+.pfg{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:18px}
+.pfc{position:relative;padding:20px 22px;border-radius:24px;background:rgba(12,9,22,.6);border:1px solid #ffffff18;overflow:hidden;animation:up .6s var(--e) backwards}
+.pfc::after{content:"";position:absolute;right:-30px;top:-30px;width:110px;height:110px;border-radius:50%;background:radial-gradient(color-mix(in srgb,var(--ac) 45%,transparent),transparent 70%);pointer-events:none}
+.pfv{font-size:34px;font-weight:800;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.pfc small{color:#aaa;letter-spacing:.5px}
+.pfw{display:grid;grid-template-columns:1.4fr 1fr;gap:16px;margin-top:16px}
+.pfbars{display:flex;align-items:flex-end;gap:12px;height:220px;padding:12px 4px 0}.pfbars>div{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;gap:8px}
+.pfbars i{display:block;width:100%;border-radius:12px 12px 4px 4px;background:linear-gradient(var(--ac),color-mix(in srgb,var(--ac) 20%,#000));height:0;transition:height 1.2s var(--e);box-shadow:0 0 18px color-mix(in srgb,var(--ac) 40%,transparent);max-height:180px}
+.pfbars small{color:#aaa;font-size:12px}.pfbars span{font-size:11px;color:#ddd}
 </style></head><body data-theme="night" class="pre">
 <aside><img class="lg" src="assets/logo.png"><div class="nm">MKLauncher</div><div class="bt"><span id="vb">Beta</span></div>
 <div class="usr" onclick="go('profile')" title="Профиль"><div id="av"></div><div class="un" id="un">—</div><span id="ed" onclick="event.stopPropagation();showLogin()" title="Сменить ник"></span></div><div class="swm" id="swm"></div><div id="nav"></div><div class="sp"></div><div id="nav2"></div></aside>
@@ -397,9 +430,12 @@ function setPlay(name,on){if(on)BUSYP[name]=1;else delete BUSYP[name];document.q
 api.on('prog',st);api.on('task',setTask);api.on('note',m=>toast(m,'er'));api.on('info',m=>toast(m));api.on('upd:new',showUb);
 api.on('game',g=>{setPlay(g.name,false);if(g.s=='start'){toast('Игра запущена');glDone()}else glHide()});
 function buildNav(){const d=(k,i,n,j)=>`<div class="nav" data-k="${k}" style="--i:${j||0}" onclick="go('${k}')" title="${n}">${ic(i)}<span class="lbl">${n}</span></div>`;$('#nav').innerHTML=NAV.map(([k,i,n],j)=>d(k,i,n,j)).join('');$('#nav2').innerHTML=d('console','term','Консоль',NAV.length+1)+d('set','set','Настройки',NAV.length)}
-function swRender(){const e=$('#swm');if(!e)return;const m=who.mode||cfg.mode||'';e.innerHTML=`<div class="seg swseg"><button class="${m=='ms'?'on':''}" onclick="accSwitch('ms')">Лицензия</button><button class="${m=='offline'?'on':''}" onclick="accSwitch('off')">Офлайн</button></div>`}
+function addAcc(u){cfg.accounts=(cfg.accounts||[]).filter(a=>!(a.mode==u.mode&&a.name==u.name));cfg.accounts.unshift({mode:u.mode,name:u.name});cfg.accounts=cfg.accounts.slice(0,8)}
+function accPick(i){const a=(cfg.accounts||[])[i];if(!a)return;if(a.mode=='ms')accSwitch('ms');else login(()=>api.invoke('auth:off',a.name),true).then(()=>{if(page=='profile')go('profile')})}
+function swRender(){const e=$('#swm');if(!e)return;const m=who.mode||cfg.mode||'';const A=(cfg.accounts||[]).slice(0,6);
+ e.innerHTML=`<div class="seg swseg"><button class="${m=='ms'?'on':''}" onclick="accSwitch('ms')">Лицензия</button><button class="${m=='offline'?'on':''}" onclick="accSwitch('off')">Офлайн</button></div>${A.length?`<div class="accl">${A.map((a,i)=>`<button class="accb ${a.name==who.name&&a.mode==(who.mode||'')?'on':''}" title="${a.mode=='ms'?'Лицензия':'Офлайн'}: ${E(a.name)}" onclick="accPick(${i})">${a.mode=='ms'?'Л':'О'} · ${E(a.name)}</button>`).join('')}</div>`:''}`}
 function nav(){document.querySelectorAll('.nav').forEach(n=>n.classList.toggle('on',n.dataset.k==(page=='build'?'builds':page)));const u=document.querySelector('.usr');if(u)u.classList.toggle('on',page=='profile')}
-function go(p){const same=p===page;page=p;nav();$('main').classList.toggle('skp',p=='skins'||p=='builds'||p=='build');$('main').classList.toggle('sky',p=='builds'||p=='build');document.body.classList.toggle('rail',p=='builds'||p=='build');const pg=$('#pg');if(same){R[p]();return}pg.classList.add('out');setTimeout(()=>{R[p]();pg.classList.remove('out')},120)}
+function go(p){const same=p===page;page=p;nav();$('main').classList.toggle('skp',p=='skins'||p=='builds'||p=='build');$('main').classList.toggle('sky',p=='builds'||p=='build'||p=='profile');document.body.classList.toggle('rail',p=='builds'||p=='build');const pg=$('#pg');if(same){R[p]();return}pg.classList.add('out');setTimeout(()=>{R[p]();pg.classList.remove('out')},120)}
 function showLogin(){const l=$('#lg');l.style.display='flex';l.classList.remove('hide','lgin');lgErr('');$('#lgok').classList.remove('on');$('#cx').style.display=logged?'inline':'none';lgRec();lgTab(cfg.mode=='offline'?'off':'ms');if(cfg.nick)$('#nick').value=cfg.nick;if(SNL&&cfg.snow!==false)SNL.start();void l.offsetWidth;requestAnimationFrame(()=>l.classList.add('lgin'))}
 function hideLg(){const l=$('#lg');l.classList.add('hide');setTimeout(()=>{if(l.classList.contains('hide')){l.style.display='none';if(SNL)SNL.stop()}},800)}
 document.addEventListener('mousedown',e=>{const b=e.target.closest&&e.target.closest('button,.nav');if(!b)return;const r=b.getBoundingClientRect(),s=Math.max(r.width,r.height)*2,d=document.createElement('span');d.className='rip';d.style.cssText=`width:${s}px;height:${s}px;left:${e.clientX-r.left-s/2}px;top:${e.clientY-r.top-s/2}px`;b.appendChild(d);setTimeout(()=>d.remove(),600)});
@@ -414,11 +450,14 @@ function initLogin(){$('#lgt').innerHTML=[...'MKLauncher'].map((c,k)=>'<span sty
 async function lgSuccess(name){$('#lgokt').textContent='Привет, '+name+'!';headURL(96).then(u=>{const im=$('#lgokimg');if(im&&u)im.src=u});$('#lgok').classList.add('on');await sleep(1500)}
 async function login(f,quiet){try{const u=await f();$('#un').textContent=u.name+(u.mode=='ms'?'':' (офлайн)');
  who={name:u.name,mode:u.mode};logged=true;refAv();swRender();$('#ed').innerHTML=ic('edit',18);
- cfg.mode=u.mode;if(u.mode=='offline'){cfg.nick=u.name;cfg.nicks=[u.name,...(cfg.nicks||[]).filter(x=>x!=u.name)].slice(0,5)}save();
+ addAcc(u);cfg.mode=u.mode;if(u.mode=='offline'){cfg.nick=u.name;cfg.nicks=[u.name,...(cfg.nicks||[]).filter(x=>x!=u.name)].slice(0,5)}save();
  if(!quiet)await lgSuccess(u.name);hideLg();appIn()}catch(e){lgErr(ce(e))}}
 const ms=()=>login(()=>api.invoke('auth:ms')),offl=()=>login(()=>{const n=$('#nick').value.trim();if(!n)throw Error('Введи ник');return api.invoke('auth:off',n)});
 const bRow=(b,i)=>`<div class="row clk" onclick="openBuild(${i})">${bIcon(b.loader)}<div class="t"><b>${E(b.name)}</b><br><small>Minecraft ${E(b.mc)} • ${LN[b.loader]||E(b.loader)}</small></div><button class="ib p ${BUSYP[b.name]?'ld':''}" data-pl="${E(b.name)}" title="Играть" onclick="event.stopPropagation();play(${i})">${ic('play')}</button><button class="ib" onclick="menu(event,${i})">${ic('more')}</button></div>`;
-async function play(i){const b=cfg.builds[i];if(!b||BUSYP[b.name])return;cfg.last=b.name;save();setPlay(b.name,true);setTimeout(()=>setPlay(b.name,false),180000);glShow(b.name);
+function play(i){const b=cfg.builds[i];if(!b||BUSYP[b.name])return;const o=document.createElement('div');o.className='pcf';
+ o.innerHTML=`<div class="pcb"><div class="pcbi">${logo(b.loader,52)}</div><h3>Запустить «${E(b.name)}»?</h3><div class="tip">${LN[b.loader]||''} · Minecraft ${E(b.mc)}</div><div class="btns" style="justify-content:center;margin-top:20px"><button class="big" onclick="this.closest('.pcf').remove()">Отмена</button><button class="p big" onclick="this.closest('.pcf').remove();playNow(${i})">${ic('play',20)}Играть</button></div></div>`;
+ document.body.appendChild(o)}
+async function playNow(i){const b=cfg.builds[i];if(!b||BUSYP[b.name])return;cfg.last=b.name;save();setPlay(b.name,true);setTimeout(()=>setPlay(b.name,false),180000);glShow(b.name);
  try{await api.invoke('launch',b)}catch(e){setPlay(b.name,false);glHide();er(ce(e))}}
 function menu(e,i){e.stopPropagation();const b=cfg.builds[i],p=$('#pop');p.innerHTML=`<div onclick="api.invoke('open:dir',cfg.builds[${i}].name)">${ic('folder',18)}Открыть папку</div>${b.loader!='vanilla'?`<div onclick="perf(${i})">${ic('bolt',18)}Оптимизировать под ПК</div>`:''}<div onclick="openBuild(${i})">${ic('set',18)}Открыть страницу сборки</div><div onclick="del(${i},0)">${ic('trash',18)}Убрать из списка</div><div onclick="del(${i},1)">${ic('trash',18)}Удалить вместе с файлами</div>`;p.style.cssText=`display:block;left:${Math.min(e.clientX-150,innerWidth-300)}px;top:${e.clientY+8}px`}
 document.addEventListener('click',()=>$('#pop').style.display='none');
@@ -441,14 +480,13 @@ home(){const b=cfg.builds.map((x,i)=>[x,i]).slice(-3).reverse(),lb=cfg.builds.fi
  :`<div class="card hero"><div class="t"><h2>Начнём?</h2><small>Создай сборку за один клик — лаунчер сам подберёт настройки под твой ПК.</small></div><button class="p big" onclick="go('new')">${ic('plus',20)}Создать сборку</button></div>`}
  <div class="grid"><div class="card"><h3>${ic('clock',26)}Последние сборки</h3>${b.map(([x,i])=>bRow(x,i)).join('')||'<small>Пока пусто — создай сборку</small>'}</div>
  <div class="card"><h3>${ic('mods',26)}Последние скачанные моды</h3>${cfg.recent.slice(-3).reverse().map(m=>`<div class="row">${m.icon?`<img src="${E(m.icon)}">`:''}<div class="t"><b>${E(m.title)}</b><br><small>Версия: ${E(m.ver||m.file)}</small></div></div>`).join('')||'<small>Пока пусто</small>'}</div></div>`},
-builds(){const L=cfg.builds,pos=i=>{const c=i%4,r=Math.floor(i/4);return [260+c*330+(r%2?165:0),200+r*250]};
- const rows=Math.max(1,Math.ceil((L.length+1)/4)),W=1500,H=Math.max(720,260+rows*250);
- const pts=L.map((_,i)=>pos(i)),np=pos(L.length);let segs='';
- for(let i=0;i<L.length;i++){const [x1,y1]=pts[i],[x2,y2]=i+1<L.length?pts[i+1]:np,mx=(x1+x2)/2,my=Math.min(y1,y2)-120;segs+=`<path d="M${x1} ${y1} Q${mx} ${my} ${x2} ${y2}"/>`}
- const nodes=L.map((b,i)=>{const [x,y]=pts[i];return `<div class="bmn" style="left:${x}px;top:${y}px"><button class="bmc" onclick="openBuild(${i})">${logo(b.loader,46)}</button><span>${E(b.name)}</span><small>${LN[b.loader]||''} · ${E(b.mc)}</small><button class="bmp" onclick="play(${i})" title="Играть">${ic('play',16)}</button></div>`}).join('');
- const nw=`<div class="bmn" style="left:${np[0]}px;top:${np[1]}px"><button class="bmc bmnew" onclick="go('new')">${ic('plus',28)}</button><span>Новая сборка</span></div>`;
- $('#pg').innerHTML=`<h1 class="h2">Мои сборки</h1><div class="bmv" id="bmv"><div class="bmw" id="bmw" style="width:${W}px;height:${H}px"><svg class="bmsv" width="${W}" height="${H}">${segs}</svg>${nodes}${nw}</div></div><div class="tip" style="margin-top:10px">Колёсико — масштаб · тяни мышкой по звёздам · Играть — кнопка под сборкой</div>`;
- bmInit(L.length?pts[0]:np)},
+builds(){const L=cfg.builds,W=1600,H=Math.max(920,Math.ceil((L.length+2)/4)*250+260);let seed=7;const rnd=()=>{seed=(seed*16807)%2147483647;return seed/2147483647};
+ const pts=[];for(let i=0;i<=L.length;i++){let best=null;for(let t=0;t<80&&!best;t++){const x=180+rnd()*(W-360),y=160+rnd()*(H-320);if(pts.every(p=>Math.hypot(p[0]-x,p[1]-y)>250))best=[x,y]}pts.push(best||[180+rnd()*(W-360),160+rnd()*(H-320)])}
+ const nodes=L.map((b,i)=>{const [x,y]=pts[i],dx=Math.round((rnd()-.5)*90),dy=Math.round((rnd()-.5)*70),d=(9+rnd()*7).toFixed(1),l=(-rnd()*9).toFixed(1);
+  return `<div class="bmn drift" style="left:${x}px;top:${y}px;--dx:${dx}px;--dy:${dy}px;--d:${d}s;--l:${l}s"><button class="bmc" onclick="openBuild(${i})">${logo(b.loader,46)}</button><span>${E(b.name)}</span><small>${LN[b.loader]||''} · ${E(b.mc)}</small><button class="bmp" onclick="play(${i})" title="Играть">${ic('play',16)}</button></div>`}).join('');
+ const [nx,ny]=pts[L.length];const nw=`<div class="bmn drift" style="left:${nx}px;top:${ny}px;--dx:30px;--dy:-30px;--d:12s;--l:-4s"><button class="bmc bmnew" onclick="go('new')">${ic('plus',28)}</button><span>Новая сборка</span></div>`;
+ $('#pg').innerHTML=`<h1 class="h2">Мои сборки</h1><div class="bmv" id="bmv"><div class="bmw" id="bmw" style="width:${W}px;height:${H}px">${nodes}${nw}</div></div><div class="tip" style="margin-top:10px">Колёсико — масштаб · тяни мышкой · сборки плывут как звёзды, наведи — остановятся</div>`;
+ bmInit(pts[0])},
 new(){nwPage()},
 mods(){catPage()},
 skins(){skinsPage()},
@@ -568,14 +606,18 @@ async function profilePage(){const S=await api.invoke('stats:get'),T=S.total||0,
  for(let i=6;i>=0;i--){const d=new Date(Date.now()-i*864e5);days.push([['Вс','Пн','Вт','Ср','Чт','Пт','Сб'][d.getDay()],(S.days||{})[dk(d)]||0])}
  const mx=Math.max(1,...days.map(d=>d[1])),top=bl.slice(0,5),tmax=Math.max(1,...top.map(x=>x[1].sec)),fmt=x=>x>=3600?(x/3600).toFixed(1)+' ч':Math.round(x/60)+' мин';
  if(page!='profile')return;
- $('#pg').innerHTML=`<h1 class="h2" style="margin-bottom:0">Профиль</h1><div class="card prh"><div class="pav"><img id="pimg" alt=""></div><div style="flex:1;min-width:0"><div class="prn">${E(who.name||'—')}</div><div><span class="bdg">${who.mode=='ms'?'Лицензия Microsoft':'Офлайн'}</span><span class="tip">В лаунчере с ${since}</span></div>
- <div class="rk"><b>${RK[ri][1]}</b> <span class="tip">${nx?'до «'+nx[1]+'» ещё '+Math.max(0,nx[0]-Hh).toFixed(1)+' ч':'максимальный ранг'}</span><div class="rkb"><i id="rki"></i></div></div></div>
- <div class="btns" style="flex-direction:column"><div class="seg accs"><button class="${who.mode=='ms'?'on':''}" onclick="accSwitch('ms')">Лицензия</button><button class="${who.mode!='ms'?'on':''}" onclick="accSwitch('off')">Офлайн</button></div><button onclick="showLogin()">${ic('edit',18)}${who.mode=='ms'?'Сменить аккаунт':'Сменить ник'}</button><button onclick="go('skins')">${ic('skin',18)}Мои скины</button><button onclick="logout()">${ic('trash',18)}Выйти</button></div></div>
- <div class="sg3">${[['clock',hs+' ч '+mi+' мин','Время в игре'],['play',S.sessions||0,'Запусков игры'],['bolt',fav?E(fav[0]):'—','Любимая сборка'+(fav?' · '+fmt(fav[1].sec):'')],['builds',cfg.builds.length,'Сборок'],['skin',(cfg.skins||[]).length,'Скинов в библиотеке'],['mods',cfg.recent.length,'Модов скачано']].map(([i,v,l])=>`<div class="card stc"><span class="si2">${ic(i,26)}</span><div><b>${v}</b><small>${l}</small></div></div>`).join('')}</div>
- <div class="grid"><div class="card"><h3>${ic('clock')}Активность за 7 дней</h3><div class="bars">${days.map(([n,x])=>`<div><span>${x?fmt(x):''}</span><i data-h="${Math.round(x/mx*100)}"></i><small>${n}</small></div>`).join('')}</div></div>
- <div class="card"><h3>${ic('builds')}Топ сборок</h3>${top.length?top.map(([n,b])=>`<div class="tb"><div class="l"><span>${E(n)}</span><span class="tip">${fmt(b.sec)} · ${b.sessions||0} зап.</span></div><div class="r"><i data-w="${Math.round(b.sec/tmax*100)}"></i></div></div>`).join(''):'<small>Сыграй — и здесь появится статистика</small>'}</div></div>`;
+ const rankRow=RK.map((r,i)=>`<div class="pfs ${i<=ri?'on':''} ${i==ri?'cur':''}"><b></b><small>${r[1]}</small><i>${r[0]} ч</i></div>${i<RK.length-1?`<div class="pfl ${i<ri?'on':''}"></div>`:''}`).join('');
+ $('#pg').innerHTML=`<h1 class="h2" style="margin:0">Профиль</h1><div class="pfh"><div class="pforb"><span class="pfr"></span><span class="pfr r2"></span><img id="pimg" alt=""></div>
+  <div class="pfi"><div class="pfn">${E(who.name||'—')}</div><div class="pfm"><span class="bdg">${who.mode=='ms'?'Лицензия':'Офлайн'}</span><span class="tip">с ${since}</span></div><div class="pfrank">${RK[ri][1]}</div></div>
+  <div class="pfact"><div class="seg"><button class="${who.mode=='ms'?'on':''}" onclick="accSwitch('ms')">Лицензия</button><button class="${who.mode!='ms'?'on':''}" onclick="accSwitch('off')">Офлайн</button></div>
+  <button onclick="showLogin()">${ic('edit',18)}${who.mode=='ms'?'Сменить аккаунт':'Сменить ник'}</button><button onclick="go('skins')">${ic('skin',18)}Мои скины</button><button onclick="logout()">${ic('trash',18)}Выйти</button></div></div>
+ <div class="pfrk">${rankRow}</div><div class="pfl2" style="margin:10px 0 4px"><i id="pfl2"></i></div><div class="tip">${nx?'До ранга «'+nx[1]+'» ещё '+Math.max(0,nx[0]-Hh).toFixed(1)+' ч':'Максимальный ранг'}</div>
+ <div class="pfg">${[['Время в игре',hs+' ч '+mi+' мин',null],['Запусков игры',S.sessions||0,S.sessions||0],['Любимая сборка',fav?E(fav[0]):'—',null],['Сборок',cfg.builds.length,cfg.builds.length],['Скинов в библиотеке',(cfg.skins||[]).length,(cfg.skins||[]).length],['Модов скачано',cfg.recent.length,cfg.recent.length]].map(([l,v,n],i)=>`<div class="pfc" style="animation-delay:${i*.06}s"><div class="pfv">${n!=null?`<span data-n="${n}">0</span>`:v}</div><small>${l}</small>${i==2&&fav?`<div class="tip">${fmt(fav[1].sec)} · ${fav[1].sessions||0} зап.</div>`:''}</div>`).join('')}</div>
+ <div class="pfw"><div class="card" style="padding:20px"><h3 style="margin:0 0 14px">Активность за 7 дней</h3><div class="pfbars">${days.map(([n,x])=>`<div><span>${x?fmt(x):''}</span><i data-h="${Math.round(x/mx*100)}"></i><small>${n}</small></div>`).join('')}</div></div>
+ <div class="card" style="padding:20px"><h3 style="margin:0 0 14px">Топ сборок</h3>${top.length?top.map(([n,b])=>`<div class="tb"><div class="l"><span>${E(n)}</span><span class="tip">${fmt(b.sec)} · ${b.sessions||0} зап.</span></div><div class="r"><i data-w="${Math.round(b.sec/tmax*100)}"></i></div></div>`).join(''):'<small>Сыграй — и здесь появится статистика</small>'}</div></div>`;
  headURL(128).then(u=>{const im=$('#pimg');if(im&&u)im.src=u});
- requestAnimationFrame(()=>setTimeout(()=>{document.querySelectorAll('[data-h]').forEach(e=>e.style.height=e.dataset.h+'%');document.querySelectorAll('[data-w]').forEach(e=>e.style.width=e.dataset.w+'%');const k=$('#rki');if(k)k.style.width=pct+'%'},80))}
+ requestAnimationFrame(()=>setTimeout(()=>{document.querySelectorAll('[data-h]').forEach(e=>e.style.height=e.dataset.h+'%');document.querySelectorAll('[data-w]').forEach(e=>e.style.width=e.dataset.w+'%');const k=$('#pfl2');if(k)k.style.width=pct+'%';
+  document.querySelectorAll('[data-n]').forEach(el=>{const t=+el.dataset.n,st=performance.now();const f=now=>{const k2=Math.min(1,(now-st)/900);el.textContent=Math.round(t*(1-Math.pow(1-k2,3)));if(k2<1)requestAnimationFrame(f)};requestAnimationFrame(f)})},80))}
 
 /* ----- скины ----- */
 const SZ=10,VS={auto:true,pose:'stand',ry:28},POSES=[['stand','Стоять'],['walk','Идти'],['run','Бег'],['fly','Полёт'],['wave','Привет']],PCATS=[['all','Все'],['youtube','YouTube'],['ru','Русские'],['legends','Легенды'],['pvp','PvP']];
@@ -718,8 +760,8 @@ function rndPos(f,taken){for(let t=0;t<80;t++){const a=Math.random()*Math.PI*2,d
  return [Math.max(320,Math.min(2280,f[0]+420)),Math.max(280,Math.min(1120,f[1]+(f[1]>700?-240:240)))]}
 function nwPage(){NW.ram=0;NW.wantSnap=false;NW.pos={};wzClose();
  document.body.insertAdjacentHTML('beforeend',`<div id="wzo" class="wzo"><div class="wzbg" id="wzst"></div>
- <div class="wzhd2"><div class="wzbtns"><button onclick="wzExit()">${ic('chevl',16)} Выйти из мастера</button><button id="wzb" onclick="nwBack()">${ic('chevl',16)} Назад</button></div><b class="wzt">Создать сборку</b><span></span></div>
- <div class="wzview" id="wzview"><div class="wzw" id="wzw"><svg id="cstsv" viewBox="0 0 2600 1400"></svg><div id="cstn"></div><div class="cstc" id="cstc"></div></div></div>
+ <div class="wzhd2"><div class="wzbtns"><button onclick="wzExit()">${ic('chevl',16)} Выйти из мастера</button></div><b class="wzt">Создать сборку</b><span></span></div>
+ <div class="wzview" id="wzview"><div class="wzw" id="wzw"><svg id="cstsv" viewBox="0 0 2600 1400"></svg><div id="cstn"></div><div class="cstc" id="cstc"></div><button id="wzbk" class="wzbk" onclick="nwBack()">${ic('chevl',16)} Назад</button></div></div>
  <div class="wzhint">Тяни мышкой по звёздам · выбирай шаги прямо на карте</div></div>`);
  $('#pg').innerHTML='';wzStars();wzPan();nwDraw(0)}
 function wzClose(){const o=$('#wzo');if(o)o.remove()}
@@ -737,7 +779,7 @@ function wzStars(){const e=$('#wzst');if(!e)return;let h='<div class="mw"></div>
  if(cfg.snow!==false)for(let i=0;i<40;i++)h+='<i class="fs" style="--x:'+(Math.random()*100).toFixed(1)+'%;--s:'+(2+Math.random()*3).toFixed(1)+'px;--d:'+(9+Math.random()*9).toFixed(1)+'s;--l:-'+(Math.random()*12).toFixed(1)+'s;--dx:'+Math.round(-30+Math.random()*60)+'px"></i>';
  e.innerHTML=h}
 function nwDraw(dir){const S=nwSteps(),n=S.length;NW.step=Math.max(1,Math.min(NW.step,n));NW.max=Math.max(1,Math.min(NW.max,n));
- const bk=$('#wzb');if(bk)bk.style.visibility=NW.step>1?'visible':'hidden';
+ 
  const nodes=$('#cstn'),sv=$('#cstsv'),c=$('#cstc');if(!nodes||!sv||!c)return;
  const P=S.map(k=>nwPos(k));
  nodes.innerHTML=S.map((k,i)=>{if(i+1>NW.max)return '';const st=i+1<NW.step?'done':i+1==NW.step?'cur':'reach';const [x,y]=P[i];
@@ -748,7 +790,7 @@ function nwDraw(dir){const S=nwSteps(),n=S.length;NW.step=Math.max(1,Math.min(NW
   if(i+1<=NW.max)segs+=`<path class="${i+1<NW.step?'on':''}" d="${d}"/>`;
   if(NW.fly===i)fly=`<circle r="9" fill="#fff"><animateMotion dur="1.4s" fill="freeze" keyPoints="0;1" keyTimes="0;1" calcMode="spline" keySplines="0.45 0 0.2 1" path="${d}"/></circle><circle r="22" fill="#fff" opacity=".22"><animateMotion dur="1.4s" fill="freeze" keyPoints="0;1" keyTimes="0;1" calcMode="spline" keySplines="0.45 0 0.2 1" path="${d}"/></circle>`}
  sv.innerHTML=segs+fly;NW.fly=-1;
- const [x,y]=P[NW.step-1],below=y<820;c.style.left=Math.max(40,Math.min(2600-560,x-260))+'px';c.style.top=(below?y+120:y-470)+'px';
+ const [x,y]=P[NW.step-1],below=y<820,pl=Math.max(40,Math.min(2600-560,x-260)),pt=below?y+120:y-470;c.style.left=pl+'px';c.style.top=pt+'px';const bk=$('#wzbk');if(bk){bk.style.left=(pl+340)+'px';bk.style.top=(pt-50)+'px';bk.style.visibility=NW.step>1?'visible':'hidden'}sv.classList.remove('retract');
  const v=$('#wzview'),vw=v?v.clientWidth:1200,vh=v?v.clientHeight:700,cy=below?y+300:y-230;CAM.x=vw/2-x*SC;CAM.y=vh/2-cy*SC;wzApply();
  const k=S[NW.step-1];c.innerHTML='';c.classList.remove('in');void c.offsetWidth;c.classList.add('in');
  if(k=='load')nw1(c);else if(k=='ver')nw2(c);else if(k=='name')nw3(c,true);else nwMem(c)}
@@ -802,7 +844,13 @@ async function nwFinish(){const cx=1300,cy=720;
  <div style="margin-top:12px"><button onclick="wzExit()">К моим сборкам</button></div></div>`)}
 function wzPlay(i){wzClose();play(i)}
 function wzMods(i){wzClose();openBuild(i)}
-function nwBack(){if(NW.step>1){NW.step--;nwDraw(-1)}}
+let WZBUSY=false;
+function nwBack(){if(NW.step<=1||WZBUSY)return;WZBUSY=true;const s0=NW.step,sv=$('#cstsv');
+ document.querySelectorAll('#cstn .cn').forEach((e,i)=>{if(i+1>=s0)e.classList.add('out')});
+ if(sv)sv.classList.add('retract');
+ const bk=$('#wzbk');if(bk)bk.style.visibility='hidden';
+ setTimeout(()=>{const S=nwSteps();for(let i=s0;i<=S.length;i++){if(NW.pos)delete NW.pos[S[i-1]]}
+  NW.step=s0-1;NW.max=s0-1;WZBUSY=false;nwDraw(-1)},430)}
 function nwGo(i){if(i<=NW.max&&i!=NW.step){NW.step=i;nwDraw(-1)}}
 /* окно установки */
 const INS={on:false,b:null};

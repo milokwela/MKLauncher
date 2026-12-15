@@ -1,6 +1,6 @@
 {
   "name": "mklauncher",
-  "version": "0.7.7",
+  "version": "0.7.9",
   "description": "MKLauncher",
   "main": "main.js",
   "scripts": {
@@ -16,5 +16,5 @@
     "electron-builder": "^25.1.8"
   },
   "repository": "github:milokwela/MKLauncher",
-  "changelog": "Мастер: точки не сталкиваются и не у края, плавный полёт, снапшоты только для Vanilla"
+  "changelog": "Карта сборок: плывущие звёзды; профиль в космическом стиле со счётчиками и созвездием рангов"
 }

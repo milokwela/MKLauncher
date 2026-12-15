@@ -1,6 +1,6 @@
 {
   "name": "mklauncher",
-  "version": "0.7.4",
+  "version": "0.7.7",
   "description": "MKLauncher",
   "main": "main.js",
   "scripts": {
@@ -16,5 +16,5 @@
     "electron-builder": "^25.1.8"
   },
   "repository": "github:milokwela/MKLauncher",
-  "changelog": "Исправлены серые пятна в настройках, цвет акцента и фона отдельно, палитра"
+  "changelog": "Мастер: точки не сталкиваются и не у края, плавный полёт, снапшоты только для Vanilla"
 }

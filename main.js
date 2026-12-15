@@ -31,13 +31,22 @@ async function unzip(z,dir){fs.mkdirSync(dir,{recursive:true});
 const sha=(f,a)=>crypto.createHash(a).update(fs.readFileSync(f)).digest('hex');
 
 /* ---------- железо ---------- */
+function scoreHW(cores,ram,gpu){const why=[];
+ const cpu=cores>=16?2.5:cores>=12?2.2:cores>=8?1.8:cores>=6?1.2:cores>=4?0.7:0.3;why.push('процессор: '+cores+' потоков');
+ const rm=ram>=32?2:ram>=16?1.6:ram>=8?0.9:0.4;why.push('память: '+ram+' ГБ');
+ const names=gpu.join(' ');
+ const T=[[/5090|5080|5070/i,5.5,'RTX 50 series'],[/4090|4080/i,5,'RTX 40 топ'],[/4070|4060 ti|7900|7800/i,4.2,'RTX 40 / RX 7000'],[/3080|3090|6800|6900/i,4,'RTX 30 / RX 6000 топ'],[/3070|3060 ti|6700|7700|4060/i,3.4,'средняя дискретная'],[/3060|2080|2070|6600|6650|5700/i,2.6,'средне-слабая дискретная'],[/1660|1080|1070|1060|580|5600|5500/i,1.8,'слабая дискретная'],[/arc/i,2,'Intel Arc'],[/uhd|iris|radeon.*graphics|vega/i,0.8,'встроенная']];
+ let g=0.5,gn='не определена';for(const [re,v,n] of T)if(re.test(names)&&v>g){g=v;gn=n}
+ why.push('видеокарта: '+gn);
+ return {score:Math.min(10,Math.round((cpu+rm+g)*10)/10),why}}
 let HW;const hwInfo=()=>HW||(HW=(async()=>{const cp=os.cpus();let gpu=[];
   try{const {stdout}=await run('powershell',['-NoProfile','-Command','(Get-CimInstance Win32_VideoController).Name'],{timeout:15000});gpu=stdout.split(/\r?\n/).map(s=>s.trim()).filter(Boolean)}catch{}
   const ram=Math.round(os.totalmem()/2**30*10)/10,cores=cp.length;
   const dg=gpu.some(g=>/nvidia|geforce|rtx|gtx|quadro|radeon (rx|pro|r[579])|\barc\b/i.test(g)),ig=gpu.some(g=>/intel.*(uhd|hd graphics|iris)|radeon.*graphics$|vega/i.test(g)&&!/radeon (rx|pro)/i.test(g));
   const sc=(cores>=12?2:cores>=6?1:0)+(ram>=16?2:ram>=8?1:0)+(dg?1:0),tier=sc>=4?2:sc>=2?1:0;
-  return {cpu:(cp[0]?.model||'?').trim(),cores,ram,gpu,dg,hybrid:dg&&ig,tier,rec:{ram:Math.max(2048,Math.min(Math.floor(ram)*512,[3072,6144,8192][tier])),rd:[6,10,16][tier],fps:[60,120,260][tier],gm:tier?1:0}}})());
+  const sc2=scoreHW(cores,ram,gpu);return {cpu:(cp[0]?.model||'?').trim(),cores,ram,gpu,dg,hybrid:dg&&ig,tier,score:sc2.score,why:sc2.why,rec:{ram:Math.max(2048,Math.min(Math.floor(ram)*512,[3072,6144,8192][tier])),rd:[6,10,16][tier],fps:[60,120,260][tier],gm:tier?1:0}}})());
 ipcMain.handle('hw',hwInfo);
+ipcMain.handle('hw:refresh',()=>{HW=undefined;return hwInfo()});
 async function gpuPref(jp){try{if(process.platform!=='win32'||!(await hwInfo()).hybrid)return;
   for(const f of [jp,jp.replace(/java\.exe$/i,'javaw.exe')])await run('reg',['add','HKCU\\Software\\Microsoft\\DirectX\\UserGpuPreferences','/v',f,'/t','REG_SZ','/d','GpuPreference=2;','/f'])}catch{}}
 const JVM=ram=>['-XX:+IgnoreUnrecognizedVMOptions','-XX:+UseG1GC','-XX:+ParallelRefProcEnabled','-XX:MaxGCPauseMillis=50','-XX:+UnlockExperimentalVMOptions','-XX:+DisableExplicitGC','-XX:+PerfDisableSharedMem','-XX:G1NewSizePercent=30','-XX:G1MaxNewSizePercent=40','-XX:G1HeapRegionSize='+(ram>=12000?'16M':'8M'),'-XX:G1ReservePercent=20','-XX:G1HeapWastePercent=5','-XX:G1MixedGCCountTarget=4','-XX:InitiatingHeapOccupancyPercent=15','-XX:G1MixedGCLiveThresholdPercent=90','-XX:G1RSetUpdatingPauseTimePercent=5','-XX:SurvivorRatio=32','-XX:MaxTenuringThreshold=1'];

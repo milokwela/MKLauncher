@@ -287,8 +287,8 @@ body.nofx .pt,body.nofx .fs,body.nofx .shoot,body.nofx .spk,body.nofx .lgpt{disp
 .wzview{position:absolute;inset:0;cursor:grab;touch-action:none;overflow:hidden;z-index:2}.wzview:active{cursor:grabbing}
 .wzw{position:absolute;left:0;top:0;width:2600px;height:1400px;transform-origin:0 0;transition:transform .9s var(--e)}.wzw.drag{transition:none}
 #cstsv{position:absolute;left:0;top:0;width:2600px;height:1400px;overflow:visible;pointer-events:none}
-#cstsv path{fill:none;stroke:#ffffff26;stroke-width:3;stroke-linecap:round;stroke-dasharray:3000;stroke-dashoffset:3000;animation:draw 1s var(--e) forwards}
-#cstsv path.on{stroke:var(--ac);stroke-dashoffset:0;animation:none;filter:drop-shadow(0 0 6px var(--ac))}
+#cstsv path{fill:none;stroke:#ffffffb3;stroke-width:3;stroke-linecap:round;stroke-dasharray:3000;stroke-dashoffset:3000;animation:draw 1s var(--e) forwards}
+#cstsv path.on{stroke:#fff;stroke-dashoffset:0;animation:none;filter:drop-shadow(0 0 6px var(--ac))}
 #cstn .cn{position:absolute;transform:translate(-50%,-50%);z-index:3}
 #cstn .cn b{width:76px;height:76px}#cstn .cn span{font-size:15px}
 .cstc{position:absolute;width:520px;z-index:4;background:rgba(14,11,24,.92);border:1px solid #ffffff22;border-radius:24px;padding:22px;box-shadow:0 24px 70px #000c;cursor:default}
@@ -322,6 +322,23 @@ body.rail .usr{justify-content:center;padding:8px 0}
 body.rail .usr>div:first-child img{width:36px;height:36px}
 body.rail .nav{justify-content:center;padding:12px 0;gap:0}
 .lbl{transition:opacity .3s;white-space:nowrap}
+.scr{display:flex;align-items:center;gap:16px;padding:14px 16px;margin:12px 0;border-radius:18px;background:color-mix(in srgb,var(--ac) 12%,#0b0912);border:1px solid color-mix(in srgb,var(--ac) 40%,transparent)}
+.scrn{font-size:40px;font-weight:800;color:var(--ac);line-height:1;min-width:92px}.scrn small{font-size:16px;color:#bbb;font-weight:600}
+.bmv{position:relative;height:calc(100vh - 185px);min-height:440px;overflow:hidden;border-radius:26px;border:1px solid #ffffff12;cursor:grab;touch-action:none;background:transparent}
+.bmv:active{cursor:grabbing}
+.bmw{position:absolute;left:0;top:0;transform-origin:0 0}
+.bmsv{position:absolute;left:0;top:0;pointer-events:none;overflow:visible}
+.bmsv path{fill:none;stroke:color-mix(in srgb,var(--ac) 55%,transparent);stroke-width:2.5;stroke-dasharray:6 8;animation:mar 1.6s linear infinite}
+@keyframes mar{to{stroke-dashoffset:-14}}
+.bmn{position:absolute;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:6px;width:200px}
+.bmc{width:92px;height:92px;border-radius:50%;background:#16121f;border:2px solid color-mix(in srgb,var(--ac) 60%,transparent);display:flex;align-items:center;justify-content:center;padding:0;overflow:visible!important;cursor:pointer;box-shadow:0 0 28px color-mix(in srgb,var(--ac) 25%,transparent);transition:transform .35s var(--e)}
+.bmc:hover{transform:scale(1.08)}
+.bmnew{border-style:dashed;color:var(--ac)}
+.bmn span{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:200px}
+.bmn small{color:#999;white-space:nowrap}
+.bmp{width:38px;height:38px;border-radius:50%;padding:0;background:var(--ac);border:0;display:flex;align-items:center;justify-content:center;margin-top:2px;overflow:visible!important}
+.bmp svg{color:#000}
+.cn.cur b{box-shadow:0 0 34px color-mix(in srgb,var(--ac) 70%,transparent)}
 </style></head><body data-theme="night" class="pre">
 <aside><img class="lg" src="assets/logo.png"><div class="nm">MKLauncher</div><div class="bt"><span id="vb">Beta</span></div>
 <div class="usr" onclick="go('profile')" title="Профиль"><div id="av"></div><div class="un" id="un">—</div><span id="ed" onclick="event.stopPropagation();showLogin()" title="Сменить ник"></span></div><div class="swm" id="swm"></div><div id="nav"></div><div class="sp"></div><div id="nav2"></div></aside>
@@ -409,6 +426,14 @@ async function perf(i){const b=cfg.builds[i];try{st('Ставлю моды ус�
 async function del(i,files){const b=cfg.builds[i];if(files&&!confirm('Удалить «'+b.name+'» вместе с модами и мирами? Это нельзя отменить.'))return;if(files)await api.invoke('build:rm',b.name);cfg.builds.splice(i,1);save();go(page)}
 const skel=n=>Array(n).fill('<div class="sk"></div>').join('');
 const fmt=n=>n>=1e6?(n/1e6).toFixed(1)+'M':n>=1e3?Math.round(n/1e3)+'K':n||0;
+const BM={x:0,y:0,s:1};
+function bmApply(){const w=$('#bmw');if(w)w.style.transform='translate('+BM.x+'px,'+BM.y+'px) scale('+BM.s+')'}
+function bmInit(st){const v=$('#bmv');if(!v)return;BM.s=1;BM.x=v.clientWidth/2-st[0];BM.y=v.clientHeight/2-st[1];bmApply();
+ let sx=0,sy=0,ox=0,oy=0,on=false,moved=false;
+ v.onpointerdown=e=>{if(e.target.closest('button,a'))return;on=true;moved=false;sx=e.clientX;sy=e.clientY;ox=BM.x;oy=BM.y};
+ v.onpointermove=e=>{if(!on)return;const dx=e.clientX-sx,dy=e.clientY-sy;if(!moved){if(Math.hypot(dx,dy)<6)return;moved=true;try{v.setPointerCapture(e.pointerId)}catch{}}BM.x=ox+dx;BM.y=oy+dy;bmApply()};
+ const end=()=>{on=false};v.onpointerup=end;v.onpointercancel=end;
+ v.onwheel=e=>{e.preventDefault();const r=v.getBoundingClientRect(),mx=e.clientX-r.left,my=e.clientY-r.top,k=Math.exp(-e.deltaY*.0012),ns=Math.max(.45,Math.min(2.2,BM.s*k)),wx=(mx-BM.x)/BM.s,wy=(my-BM.y)/BM.s;BM.s=ns;BM.x=mx-wx*BM.s;BM.y=my-wy*BM.s;bmApply()}}
 const R={
 home(){const b=cfg.builds.map((x,i)=>[x,i]).slice(-3).reverse(),lb=cfg.builds.findIndex(x=>x.name==cfg.last),h=cfg.builds[lb>=0?lb:cfg.builds.length-1],hi=cfg.builds.indexOf(h);
  $('#pg').innerHTML=`<h1>MKLauncher</h1><div class="sub">Запускай Minecraft по-новому </div>
@@ -416,7 +441,14 @@ home(){const b=cfg.builds.map((x,i)=>[x,i]).slice(-3).reverse(),lb=cfg.builds.fi
  :`<div class="card hero"><div class="t"><h2>Начнём?</h2><small>Создай сборку за один клик — лаунчер сам подберёт настройки под твой ПК.</small></div><button class="p big" onclick="go('new')">${ic('plus',20)}Создать сборку</button></div>`}
  <div class="grid"><div class="card"><h3>${ic('clock',26)}Последние сборки</h3>${b.map(([x,i])=>bRow(x,i)).join('')||'<small>Пока пусто — создай сборку</small>'}</div>
  <div class="card"><h3>${ic('mods',26)}Последние скачанные моды</h3>${cfg.recent.slice(-3).reverse().map(m=>`<div class="row">${m.icon?`<img src="${E(m.icon)}">`:''}<div class="t"><b>${E(m.title)}</b><br><small>Версия: ${E(m.ver||m.file)}</small></div></div>`).join('')||'<small>Пока пусто</small>'}</div></div>`},
-builds(){$('#pg').innerHTML=`<h1 class="h2">Мои сборки</h1><div class="card">${cfg.builds.map((x,i)=>bRow(x,i)).join('')||'Нет сборок. Создай свою или скачай готовую в «Каталоге».'}</div>`},
+builds(){const L=cfg.builds,pos=i=>{const c=i%4,r=Math.floor(i/4);return [260+c*330+(r%2?165:0),200+r*250]};
+ const rows=Math.max(1,Math.ceil((L.length+1)/4)),W=1500,H=Math.max(720,260+rows*250);
+ const pts=L.map((_,i)=>pos(i)),np=pos(L.length);let segs='';
+ for(let i=0;i<L.length;i++){const [x1,y1]=pts[i],[x2,y2]=i+1<L.length?pts[i+1]:np,mx=(x1+x2)/2,my=Math.min(y1,y2)-120;segs+=`<path d="M${x1} ${y1} Q${mx} ${my} ${x2} ${y2}"/>`}
+ const nodes=L.map((b,i)=>{const [x,y]=pts[i];return `<div class="bmn" style="left:${x}px;top:${y}px"><button class="bmc" onclick="openBuild(${i})">${logo(b.loader,46)}</button><span>${E(b.name)}</span><small>${LN[b.loader]||''} · ${E(b.mc)}</small><button class="bmp" onclick="play(${i})" title="Играть">${ic('play',16)}</button></div>`}).join('');
+ const nw=`<div class="bmn" style="left:${np[0]}px;top:${np[1]}px"><button class="bmc bmnew" onclick="go('new')">${ic('plus',28)}</button><span>Новая сборка</span></div>`;
+ $('#pg').innerHTML=`<h1 class="h2">Мои сборки</h1><div class="bmv" id="bmv"><div class="bmw" id="bmw" style="width:${W}px;height:${H}px"><svg class="bmsv" width="${W}" height="${H}">${segs}</svg>${nodes}${nw}</div></div><div class="tip" style="margin-top:10px">Колёсико — масштаб · тяни мышкой по звёздам · Играть — кнопка под сборкой</div>`;
+ bmInit(L.length?pts[0]:np)},
 new(){nwPage()},
 mods(){catPage()},
 skins(){skinsPage()},
@@ -662,8 +694,9 @@ async function skinsPage(){SK.f='all';SK.q='';SK.loading=false;SK.src=SK.src||'p
 async function hwFill(){const h=HW||(HW=await api.invoke('hw'));REC=h.rec;const t=h.tier;
  const TIP=['Слабый ПК: Fabric + Sodium + Lithium, без шейдеров.','Средний ПК: Fabric + Sodium + Iris, лёгкие шейдеры.','Мощный ПК: любые сборки и шейдеры.'];
  if(!$('#hw'))return;$('#hw').innerHTML=`<div class="kv"><span>Процессор</span><b>${E(h.cpu)} (${h.cores} потоков)</b></div><div class="kv"><span>Память</span><b>${h.ram} ГБ</b></div><div class="kv"><span>Видеокарта</span><b>${E(h.gpu.join(', ')||'не определена')}</b></div>
- <div class="tier">Уровень: ${['Слабый','Средний','Мощный'][t]}</div><div class="kv"><span>Память для игры</span><b>${cfg.ramAuto!==false?'авто':REC.ram+' МБ'}</b></div><div class="kv"><span>Прорисовка</span><b>${REC.rd} чанков</b></div><div class="kv"><span>Лимит FPS</span><b>${REC.fps}</b></div>
+ <div class="scr"><div class="scrn">${h.score!=null?h.score:'—'}<small>/10</small></div><div style="flex:1;min-width:0"><b>Оценка ПК</b><div class="tip">${E((h.why||[]).join(' · '))}</div><div class="tip" style="margin-top:4px">Считается по процессору, памяти и видеокарте. Это расчёт по железу, не замер FPS.</div></div><button onclick="hwRefresh()">${ic('refresh',16)}Пересчитать</button></div><div class="tier">Уровень: ${['Слабый','Средний','Мощный'][t]}</div><div class="kv"><span>Память для игры</span><b>${cfg.ramAuto!==false?'авто':REC.ram+' МБ'}</b></div><div class="kv"><span>Прорисовка</span><b>${REC.rd} чанков</b></div><div class="kv"><span>Лимит FPS</span><b>${REC.fps}</b></div>
  <p class="tip">${TIP[t]}${h.hybrid?' Найдена встроенная и мощная видеокарта — игра будет запускаться на мощной.':''} Графика применится к новым сборкам.</p><button class="p" onclick="applyRec()">Применить рекомендации</button>`}
+function hwRefresh(){api.invoke('hw:refresh').then(h=>{HW=h;hwFill()}).catch(e=>er(ce(e)))}
 function applyRec(){const r=REC.rd?REC:(HW?HW.rec:null);if(!r)return;Object.assign(cfg,{ram:r.ram,rd:r.rd,fps:r.fps,gm:r.gm});save();ok('Рекомендации применены')}
 const mkSc=()=>api.invoke('shortcut').then(r=>ok(r?'Ярлык создан на рабочем столе':'Не удалось создать ярлык'));
 async function chk(m){try{const u=await api.invoke('upd:check');if(u.new)showUb(u);else if(m)ok('У вас последняя версия '+u.cur)}catch(e){if(m)er('Не удалось проверить обновления: '+ce(e))}}
@@ -679,8 +712,11 @@ async function nwVersions(l){if(LVS[l])return LVS[l];let sup=null;try{if(l!='van
 const WZL={load:'Загрузчик',ver:'Версия',snap:'Снапшот',name:'Название',mem:'Память'},WZI={load:'builds',ver:'mods',snap:'bolt',name:'edit',mem:'cpu'};
 const CST={load:[620,760],ver:[1140,470],name:[1660,760],mem:[2140,470]};
 const nwSteps=()=>['load','ver','name','mem'];
-const nwPos=k=>CST[k];
-function nwPage(){NW.ram=0;NW.wantSnap=false;wzClose();
+const nwPos=k=>(NW.pos&&NW.pos[k])||CST[k];
+function rndPos(f,taken){for(let t=0;t<80;t++){const a=Math.random()*Math.PI*2,d=420+Math.random()*220,x=f[0]+Math.cos(a)*d,y=f[1]+Math.sin(a)*d*.6;
+ if(x<320||x>2280||y<280||y>1120)continue;if(taken.every(p=>Math.hypot(p[0]-x,p[1]-y)>380))return [x,y]}
+ return [Math.max(320,Math.min(2280,f[0]+420)),Math.max(280,Math.min(1120,f[1]+(f[1]>700?-240:240)))]}
+function nwPage(){NW.ram=0;NW.wantSnap=false;NW.pos={};wzClose();
  document.body.insertAdjacentHTML('beforeend',`<div id="wzo" class="wzo"><div class="wzbg" id="wzst"></div>
  <div class="wzhd2"><div class="wzbtns"><button onclick="wzExit()">${ic('chevl',16)} Выйти из мастера</button><button id="wzb" onclick="nwBack()">${ic('chevl',16)} Назад</button></div><b class="wzt">Создать сборку</b><span></span></div>
  <div class="wzview" id="wzview"><div class="wzw" id="wzw"><svg id="cstsv" viewBox="0 0 2600 1400"></svg><div id="cstn"></div><div class="cstc" id="cstc"></div></div></div>
@@ -704,16 +740,16 @@ function nwDraw(dir){const S=nwSteps(),n=S.length;NW.step=Math.max(1,Math.min(NW
  const bk=$('#wzb');if(bk)bk.style.visibility=NW.step>1?'visible':'hidden';
  const nodes=$('#cstn'),sv=$('#cstsv'),c=$('#cstc');if(!nodes||!sv||!c)return;
  const P=S.map(k=>nwPos(k));
- nodes.innerHTML=S.map((k,i)=>{const st=i+1<NW.step?'done':i+1==NW.step?'cur':i+1<=NW.max?'reach':'locked';const [x,y]=P[i];
+ nodes.innerHTML=S.map((k,i)=>{if(i+1>NW.max)return '';const st=i+1<NW.step?'done':i+1==NW.step?'cur':'reach';const [x,y]=P[i];
   const ico=st=='done'?(k=='load'?logo(NW.l,40):ic('check',20)):ic(WZI[k],24);
   return `<button class="cn ${st}" style="left:${x}px;top:${y}px" ${st=='locked'?'disabled':''} onclick="nwGo(${i+1})"><b>${ico}</b><span>${WZL[k]}</span></button>`}).join('');
  let segs='',fly='';
  for(let i=0;i<n-1;i++){const [x1,y1]=P[i],[x2,y2]=P[i+1],mx=(x1+x2)/2,my=(y1+y2)/2-170;const d=`M${x1} ${y1} Q${mx} ${my} ${x2} ${y2}`;
   if(i+1<=NW.max)segs+=`<path class="${i+1<NW.step?'on':''}" d="${d}"/>`;
-  if(NW.fly===i)fly=`<circle r="12" fill="var(--ac)"><animateMotion dur="1s" fill="freeze" path="${d}"/></circle><circle r="26" fill="var(--ac)" opacity=".25"><animateMotion dur="1s" fill="freeze" path="${d}"/></circle>`}
+  if(NW.fly===i)fly=`<circle r="9" fill="#fff"><animateMotion dur="1.4s" fill="freeze" keyPoints="0;1" keyTimes="0;1" calcMode="spline" keySplines="0.45 0 0.2 1" path="${d}"/></circle><circle r="22" fill="#fff" opacity=".22"><animateMotion dur="1.4s" fill="freeze" keyPoints="0;1" keyTimes="0;1" calcMode="spline" keySplines="0.45 0 0.2 1" path="${d}"/></circle>`}
  sv.innerHTML=segs+fly;NW.fly=-1;
- const [x,y]=P[NW.step-1];c.style.left=(x-260)+'px';c.style.top=(y+120)+'px';
- const v=$('#wzview'),vw=v?v.clientWidth:1200,vh=v?v.clientHeight:700;CAM.x=vw/2-x*SC;CAM.y=vh/2-(y+120)*SC;wzApply();
+ const [x,y]=P[NW.step-1],below=y<820;c.style.left=Math.max(40,Math.min(2600-560,x-260))+'px';c.style.top=(below?y+120:y-470)+'px';
+ const v=$('#wzview'),vw=v?v.clientWidth:1200,vh=v?v.clientHeight:700,cy=below?y+300:y-230;CAM.x=vw/2-x*SC;CAM.y=vh/2-cy*SC;wzApply();
  const k=S[NW.step-1];c.innerHTML='';c.classList.remove('in');void c.offsetWidth;c.classList.add('in');
  if(k=='load')nw1(c);else if(k=='ver')nw2(c);else if(k=='name')nw3(c,true);else nwMem(c)}
 function nw1(b){b.innerHTML=`<h3 class="wzq">С чем будем играть?</h3><div class="lts2">${['fabric','forge','neoforge','vanilla'].map(l=>`<div class="lt2 ${NW.l==l?'on':''}" data-l="${l}" onclick="nwPick('${l}')">${l=='fabric'?'<span class="rec">Рекомендуем</span>':''}${logo(l,54)}<div><b>${LN[l]}</b><small>${LDESC[l]}</small></div></div>`).join('')}</div>`}
@@ -723,7 +759,7 @@ async function nw2(b){b.innerHTML='<h3 class="wzq">Версия</h3><div class="
  <div class="vlat ${!NW.snap&&NW.v==list[0]?'on':''}" onclick="nwVer('${list[0]}')">${logo(NW.l,44)}<div style="flex:1"><small class="tip">Последняя</small><b>${E(list[0])}</b></div><span class="rec" style="position:static">Свежая</span></div>
  ${pop.length?`<div class="vch">${pop.map((v,i)=>`<div class="vc ${!NW.snap&&NW.v==v?'on':''}" style="animation-delay:${i*.04}s" onclick="nwVer('${v}')">${v}${VHINT[v]?`<small>${VHINT[v]}</small>`:''}</div>`).join('')}</div>`:''}
  <div class="tip" style="margin:10px 0 6px">Все версии</div><select style="width:100%" onchange="nwVer(this.value)">${list.map(v=>`<option ${v==NW.v&&!NW.snap?'selected':''}>${v}</option>`).join('')}</select>
- <label class="chk" style="margin-top:16px"><input type="checkbox" ${NW.wantSnap?'checked':''} onchange="NW.wantSnap=this.checked;if(!this.checked)NW.snap='';nw2(document.querySelector('#cstc'))"> Снапшот — тестовая версия игры</label>
+ ${NW.l=='vanilla'?`<label class="chk" style="margin-top:16px"><input type="checkbox" ${NW.wantSnap?'checked':''} onchange="NW.wantSnap=this.checked;if(!this.checked)NW.snap='';nw2(document.querySelector('#cstc'))"> Снапшот — тестовая версия игры</label>`:`<div class="tip" style="margin-top:16px;padding:12px 14px;border-radius:14px;background:#ffffff0a;line-height:1.5">Снапшоты есть только у Vanilla. ${LN[NW.l]} с модами на них не работает, поэтому здесь берётся обычная версия.</div>`}
  ${NW.wantSnap?(SNAPS.length?`<div class="vch" style="margin-top:10px">${SNAPS.map(v=>`<div class="vc ${NW.snap==v?'on':''}" onclick="nwSnapPick('${v}')">${v}</div>`).join('')}</div>`:'<div class="tip">Список снапшотов не загрузился (нет связи)</div>'):''}
  <div style="text-align:right;margin-top:14px"><button class="p" onclick="nwNext()">Далее</button></div>`}
 function nwSnap(b){const ok=NW.l=='vanilla';
@@ -733,7 +769,7 @@ function nwSnap(b){const ok=NW.l=='vanilla';
  b.innerHTML=`<h3 class="wzq">Снапшот</h3><label class="chk"><input type="checkbox" ${NW.wantSnap?'checked':''} onchange="NW.wantSnap=this.checked;NW.snap='';nwDraw(0)"> Нужен снапшот (тестовая версия игры)</label><div style="margin:14px 0">${body}</div>
  <div style="text-align:right"><button class="p" onclick="nwNext()">Далее</button></div>`}
 function nwSnapPick(v){NW.snap=v;nw2(document.querySelector('#cstc'))}
-function nw3(b,nx){const mc=NW.snap||NW.v;
+function nw3(b,nx){const mc=(NW.l=='vanilla'&&NW.snap)||NW.v;
  b.innerHTML=`<h3 class="wzq">Название</h3><div class="sumc"><div class="bi">${logo(NW.l,40)}</div><div style="flex:1"><b style="font-size:24px">${LN[NW.l]} ${E(mc)}</b><div class="tip">${LDESC[NW.l]}</div></div></div>
  <div class="fl"><input id="nwn" placeholder=" " maxlength="32" value="${E(NW.n)}" oninput="NW.n=this.value" onkeydown="if(event.key=='Enter')nwNext()"><label>Название (необязательно)</label></div>
  <div class="tip">Пусто — будет «${LN[NW.l]} ${E(mc)}». Для сборки создастся своя папка: моды, ресурспаки, шейдеры и миры.</div>
@@ -748,9 +784,9 @@ function nwPick(l){NW.l=l;NW.v='';NW.snap='';NW.wantSnap=false;document.querySel
 function nwVer(v){NW.v=v;NW.snap='';NW.wantSnap=false;document.querySelectorAll('.vc,.vlat').forEach(e=>e.classList.remove('on'));setTimeout(()=>{if(nwSteps()[NW.step-1]=='ver'&&NW.v==v)nwNext()},340)}
 function nwNext(){const S=nwSteps(),k=S[NW.step-1];
  if(k=='load'&&!NW.l)return;if(k=='ver'&&!NW.v)return;
- if(NW.step<S.length){NW.fly=NW.step-1;NW.step++;NW.max=Math.max(NW.max,NW.step);nwDraw(1)}
+ if(NW.step<S.length){NW.fly=NW.step-1;{const nk=S[NW.step];NW.pos=NW.pos||{};NW.pos[nk]=rndPos(nwPos(S[NW.step-1]),S.slice(0,NW.step).map(q=>nwPos(q)))};NW.step++;NW.max=Math.max(NW.max,NW.step);nwDraw(1)}
  else nwFinish()}
-async function nwCreate(){const list=await nwVersions(NW.l),mc=NW.snap||NW.v||list[0];if(!mc)throw Error('Выбери версию');const re=/[^\w\- а-яА-ЯёЁ]/g;
+async function nwCreate(){const list=await nwVersions(NW.l),mc=(NW.l=='vanilla'&&NW.snap)||NW.v||list[0];if(!mc)throw Error('Выбери версию');const re=/[^\w\- а-яА-ЯёЁ]/g;
  const base=(NW.n||'').trim().replace(re,'').trim()||`${LN[NW.l]} ${mc}`;let n=base,i=2;while(cfg.builds.some(b=>b.name==n))n=base+' '+i++;
  n=(await api.invoke('build:create',n))||n;const b={name:n,mc,loader:NW.l,ram:NW.ram||undefined};cfg.builds.push(b);save();NW.n='';NW.snap='';NW.wantSnap=false;NW.max=1;return b}
 async function nwFinish(){const cx=1300,cy=720;
@@ -778,7 +814,7 @@ function insFinish(b,note){INS.b=b;insStep(INS.steps.length);const o=$('#ins');o
 function insClose(toBuilds){INS.on=false;const o=$('#ins');o.classList.remove('on');setTimeout(()=>{if(!INS.on)o.style.display='none'},350);if(toBuilds)go('builds')}
 function insOpen(){const i=cfg.builds.indexOf(INS.b);insClose(false);if(i>=0)openBuild(i);else go('builds')}
 function insPlay(){const i=cfg.builds.indexOf(INS.b);insClose(false);go('builds');if(i>=0)play(i)}
-async function mk(){const list=await nwVersions(NW.l),mc=NW.snap||NW.v||list[0];if(!mc)throw Error('Выбери версию');const re=/[^\w\- а-яА-ЯёЁ]/g;
+async function mk(){const list=await nwVersions(NW.l),mc=(NW.l=='vanilla'&&NW.snap)||NW.v||list[0];if(!mc)throw Error('Выбери версию');const re=/[^\w\- а-яА-ЯёЁ]/g;
  const base=(NW.n||'').trim().replace(re,'').trim()||`${LN[NW.l]} ${mc}`;let n=base,i=2;while(cfg.builds.some(b=>b.name==n))n=base+' '+i++;
  n=(await api.invoke('build:create',n))||n;const b={name:n,mc,loader:NW.l,ram:NW.ram||undefined};cfg.builds.push(b);save();NW.n='';NW.step=1;NW.max=1;NW.snap='';
  const perf=NW.l!='vanilla'&&NW.perf;insShow(n,perf?['Создаю сборку','Ставлю моды ускорения','Готово']:['Создаю сборку','Готово']);await sleep(700);

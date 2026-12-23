@@ -390,6 +390,23 @@ main{overflow-x:hidden}
 @keyframes nyt{50%{opacity:.35;box-shadow:0 0 3px var(--c)}}
 #nyb{display:flex;align-items:center;gap:18px;padding:16px 22px;margin-bottom:16px;border-radius:24px;background:linear-gradient(110deg,#123d2f,#14101f 55%,#3d1220);border:1px solid #ffffff22;animation:up .6s var(--e)}
 #nyb>div{flex:1}#nyb b{font-size:20px}
+main,main.sky,main.skp,.wzo,.wzo .wzbg,#lg{background:var(--wall,var(--bg))!important}
+main::before,main::after,main.sky::before,main.sky::after,.mw,.wzo .fs,.wzo .shoot,.wzhint{display:none!important}
+body:not([data-bg="stars"]) .wzo .mwd,body:not([data-bg="stars"]) .pt{display:none!important}
+.wzo .wzbg{background:none!important}
+.cstc{backdrop-filter:blur(18px);background:rgba(18,15,30,.78)!important;transition:opacity .35s ease,filter .35s ease}
+.cstc.wait{filter:blur(14px)}
+.cstc.in{animation:bin .7s cubic-bezier(.22,1,.36,1)}
+@keyframes bin{from{opacity:0;filter:blur(16px);transform:translateY(18px) scale(.97)}}
+.wzbk{transition:opacity .3s}
+.bgpick{display:flex;gap:10px;flex-wrap:wrap;justify-content:flex-end;max-width:520px}
+.bgpick button{display:flex;flex-direction:column;align-items:center;gap:6px;padding:8px;font-size:12px;width:92px}
+.bgpick button.on{outline:2px solid var(--ac)}
+.bgpick i{width:74px;height:44px;border-radius:8px;border:1px solid #ffffff22;display:block}
+.bgp-black{background:#050507}.bgp-glow{background:radial-gradient(60% 80% at 20% 10%,color-mix(in srgb,var(--ac) 45%,transparent),transparent),#0b0912}
+.bgp-grad{background:linear-gradient(160deg,color-mix(in srgb,var(--ac) 50%,#000),#08070d)}
+.bgp-stars{background:radial-gradient(1px 1px at 20% 30%,#fff,transparent),radial-gradient(1px 1px at 70% 60%,#fff,transparent),radial-gradient(1px 1px at 50% 20%,#fff,transparent),#0a0818}
+.bgp-img{background:linear-gradient(135deg,#355,#a67,#dc8)}
 </style></head><body data-theme="night" class="pre">
 <aside><img class="lg" src="assets/logo.png"><div class="nm">MKLauncher</div><div class="bt"><span id="vb">Beta</span></div>
 <div class="usr" onclick="go('profile')" title="Профиль"><div id="av"></div><div class="un" id="un">—</div><span id="ed" onclick="event.stopPropagation();showLogin()" title="Сменить ник"></span></div><div class="swm" id="swm"></div><div id="nav"></div><div class="sp"></div><div id="nav2"></div></aside>
@@ -565,6 +582,7 @@ const stLook=()=>sr('Тема','Готовые варианты',`<div class="th
  +sr('Цвет акцента','Кнопки, рамки, линии, звёзды',`<input type="color" value="${cfg.accent||'#a78bfa'}" oninput="setAccent(this.value,true)" style="width:64px;height:40px;padding:2px;border-radius:10px;cursor:pointer">`)
  +sr('Цвет фона','Тёмный фон лаунчера',`<div style="display:flex;gap:8px;align-items:center"><input type="color" value="${cfg.bgc||'#0b0912'}" oninput="setBgc(this.value)" style="width:64px;height:40px;padding:2px;border-radius:10px;cursor:pointer"><button onclick="setBgc('')">Сброс</button></div>`)
  +sr('Палитра','Нажми на цвет — он станет акцентом',`<div style="display:grid;grid-template-columns:repeat(6,30px);gap:8px">${PRESET.map(c=>`<i style="background:${c};width:30px;height:30px;border-radius:50%;cursor:pointer;display:block" onclick="setAccent('${c}',true);stTab('look')"></i>`).join('')}</div>`)
+ +bgRows()
  +sr('Новогоднее оформление','Гирлянда и отсчёт до Нового года',tgl('ny',true,'nyApply()'))
  +sr('Снег на фоне','',tgl('snow',true,'snowSet(this.checked)'))
  +sr('Звёзды и частицы','Падающие звёзды и светлячки',tgl('fx',true,'applyFx()'))
@@ -1054,4 +1072,37 @@ addEventListener('keydown',e=>{const dlg=document.querySelector('.pcf');
  if((e.ctrlKey||e.metaKey)&&/^Digit[1-7]$/.test(e.code)){e.preventDefault();if(wz)wzClose();go(KEYS[+e.code.slice(5)-1]);return}
  if(e.key!='Escape')return;if(wz){if(document.querySelector('.wzfin'))wzExit();else if(NW.step>1)nwBack();else wzExit()}else if(page=='build')go('builds')});
 setTimeout(()=>KEYS.forEach((k,i)=>{const n=document.querySelector(`.nav[data-k="${k}"]`);if(n)n.title=n.textContent.trim()+' (Ctrl+'+(i+1)+')'}),1500);
+
+/* ----- фон на выбор ----- */
+const BGK=[['glow','Мягкий свет'],['black','Чёрный'],['grad','Градиент'],['stars','Звёзды'],['img','Своя картинка']];
+function bgKind(){const k=(typeof cfg=='object'&&cfg&&cfg.bgk)||'glow';return k=='img'&&!cfg.bgimg?'glow':k}
+function bgApply(){const k=bgKind(),B='var(--bg,#0b0912)',mix=(p)=>`color-mix(in srgb,var(--ac) ${p}%,transparent)`,dim=((cfg&&cfg.bgdim!=null)?cfg.bgdim:45)/100;
+ const W={black:B,glow:`radial-gradient(60% 70% at 15% 10%,${mix(16)},transparent 70%),radial-gradient(55% 65% at 90% 95%,${mix(11)},transparent 70%),${B}`,
+  grad:`linear-gradient(160deg,color-mix(in srgb,var(--ac) 22%,#08070d),#08070d 65%)`,stars:`radial-gradient(ellipse at 50% 0%,#15102c,#05040a 70%)`,
+  img:cfg&&cfg.bgimg?`linear-gradient(rgba(0,0,0,${dim}),rgba(0,0,0,${dim})),url("${cfg.bgimg}") center/cover no-repeat,#000`:B};
+ document.body.style.setProperty('--wall',W[k]);document.body.dataset.bg=k}
+function bgSet(k){if(k=='img'&&!cfg.bgimg){bgPick();return}cfg.bgk=k;save();bgApply();stTab('look')}
+function bgPick(){const i=document.createElement('input');i.type='file';i.accept='image/*';i.onchange=()=>{const f=i.files[0];if(!f)return;const im=new Image(),u=URL.createObjectURL(f);
+  im.onload=()=>{const m=Math.min(1,1920/im.width),c=document.createElement('canvas');c.width=im.width*m;c.height=im.height*m;c.getContext('2d').drawImage(im,0,0,c.width,c.height);cfg.bgimg=c.toDataURL('image/jpeg',.82);cfg.bgk='img';URL.revokeObjectURL(u);save();bgApply();stTab('look')};
+  im.onerror=()=>er('Не получилось открыть картинку');im.src=u};i.click()}
+function bgRows(){const k=bgKind();return sr('Фон лаунчера','Выбери, что будет позади',`<div class="bgpick">${BGK.map(([v,n])=>`<button class="${k==v?'on':''}" onclick="bgSet('${v}')"><i class="bgp-${v}"></i>${n}</button>`).join('')}</div>`)
+ +(k=='img'?sr('Картинка','Затемнение, чтобы текст читался',`<div style="display:flex;gap:10px;align-items:center"><input type="range" min="0" max="80" value="${cfg.bgdim!=null?cfg.bgdim:45}" oninput="cfg.bgdim=+this.value;bgApply()" onchange="save()"><button onclick="bgPick()">Другая</button></div>`):'')}
+{const d=nwDraw;nwDraw=function(x){bgApply();return d.apply(this,arguments)}}
+{const g=go;go=function(){if(typeof cfg=='object'&&cfg)bgApply();return g.apply(this,arguments)}}
+setTimeout(bgApply,600);
+/* ----- плавный перелёт: без следа и растянутых звёзд ----- */
+nwFly=function(i,rev,done){const sv=$('#cstsv'),w=$('#wzw'),v=$('#wzview');if(!sv||!w||!v){done();return}
+ const gen=WZGEN,{a,b,c}=nwSeg(i),p=sv.querySelector(`path[data-i="${i}"]`),A=nwView(i),B=nwView(i+1),vw=v.clientWidth,vh=v.clientHeight;
+ const at=t=>[(1-t)*(1-t)*a[0]+2*(1-t)*t*c[0]+t*t*b[0],(1-t)*(1-t)*a[1]+2*(1-t)*t*c[1]+t*t*b[1]];
+ const head=document.createElementNS('http://www.w3.org/2000/svg','g');head.innerHTML='<defs><radialGradient id="cmg"><stop offset="0" stop-color="#fff"/><stop offset=".25" stop-color="#fff" stop-opacity=".55"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient></defs><circle r="34" fill="url(#cmg)"/>';sv.appendChild(head);
+ w.classList.add('drag');const st=performance.now(),dur=1700,x0=CAM.x,y0=CAM.y,z0=SC;
+ const frame=now=>{if(gen!==WZGEN)return;const k=Math.max(0,Math.min(1,(now-st)/dur)),e=k*k*k*(k*(k*6-15)+10),t=rev?1-e:e,[x,y]=at(t);
+  head.setAttribute('transform',`translate(${x} ${y})`);head.style.opacity=Math.min(1,4*Math.sin(Math.PI*k));if(p)p.style.strokeDashoffset=1-t;
+  const z=SC*(1-.16*Math.sin(Math.PI*e)),off=(A.cy-A.y)+((B.cy-B.y)-(A.cy-A.y))*t,tx=vw/2-x*z,ty=vh/2-(y+off)*z,m=Math.min(1,k*3),mm=m*m*(3-2*m);
+  CAM.x=x0+(tx-x0)*mm;CAM.y=y0+(ty-y0)*mm;w.style.transform=`translate(${CAM.x}px,${CAM.y}px) scale(${z})`;
+  if(k<1)requestAnimationFrame(frame);else{head.remove();w.classList.remove('drag');done()}};
+ requestAnimationFrame(frame)};
+/* назад: кнопка у панели, клик по прошлому шагу, Backspace или правая кнопка мыши */
+addEventListener('keydown',e=>{if(e.key=='Backspace'&&document.querySelector('#wzo')&&!/INPUT|TEXTAREA|SELECT/.test(e.target.tagName)){e.preventDefault();nwBack()}});
+addEventListener('contextmenu',e=>{if(e.target.closest&&e.target.closest('#wzo')&&!/INPUT/.test(e.target.tagName)){e.preventDefault();nwBack()}});
 </script></body></html>

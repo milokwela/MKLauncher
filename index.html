@@ -372,6 +372,24 @@ body.rail .nav{justify-content:center;padding:12px 0;gap:0}
 .pfbars{display:flex;align-items:flex-end;gap:12px;height:220px;padding:12px 4px 0}.pfbars>div{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;gap:8px}
 .pfbars i{display:block;width:100%;border-radius:12px 12px 4px 4px;background:linear-gradient(var(--ac),color-mix(in srgb,var(--ac) 20%,#000));height:0;transition:height 1.2s var(--e);box-shadow:0 0 18px color-mix(in srgb,var(--ac) 40%,transparent);max-height:180px}
 .pfbars small{color:#aaa;font-size:12px}.pfbars span{font-size:11px;color:#ddd}
+#cstsv path.seg{stroke-dasharray:1;stroke-dashoffset:0;animation:none}
+.cstc.wait,.wzbk.wait{opacity:0!important;pointer-events:none;animation:none!important}
+#cstn .cn.wait{opacity:0!important;pointer-events:none;transition:none}
+.cn.arrive b{animation:arr .8s var(--e)}
+@keyframes arr{0%{transform:scale(0);box-shadow:0 0 0 0 var(--ac)}60%{transform:scale(1.35);box-shadow:0 0 0 20px transparent}100%{transform:scale(1.12)}}
+.trl{animation:trl .75s ease-out forwards;transform-box:fill-box;transform-origin:center}
+@keyframes trl{to{opacity:0;transform:scale(.1)}}
+.mwd{transition:transform .5s var(--e)}.wzo.warp .mwd{transform:rotate(var(--ang,0rad)) scaleX(11)}
+.mw{-webkit-mask-image:linear-gradient(transparent,#000 40%,#000 60%,transparent);mask-image:linear-gradient(transparent,#000 40%,#000 60%,transparent)}
+main{overflow-x:hidden}
+@media (min-width:1700px){#pg{max-width:1500px;margin-inline:auto}}
+.pforb img:not([src]){visibility:hidden}
+#nyg{position:fixed;left:0;right:150px;top:0;height:30px;z-index:70;pointer-events:none;overflow:hidden;border-top:2px solid #2f6b4a}
+#nyg i{position:absolute;top:3px;width:10px;height:15px;margin-left:18px;border-radius:50% 50% 50% 50%/40% 40% 60% 60%;background:var(--c);box-shadow:0 0 12px var(--c);animation:nyt 2.4s ease-in-out infinite}
+#nyg i::before{content:"";position:absolute;left:2px;top:-4px;width:6px;height:5px;background:#2f6b4a;border-radius:2px}
+@keyframes nyt{50%{opacity:.35;box-shadow:0 0 3px var(--c)}}
+#nyb{display:flex;align-items:center;gap:18px;padding:16px 22px;margin-bottom:16px;border-radius:24px;background:linear-gradient(110deg,#123d2f,#14101f 55%,#3d1220);border:1px solid #ffffff22;animation:up .6s var(--e)}
+#nyb>div{flex:1}#nyb b{font-size:20px}
 </style></head><body data-theme="night" class="pre">
 <aside><img class="lg" src="assets/logo.png"><div class="nm">MKLauncher</div><div class="bt"><span id="vb">Beta</span></div>
 <div class="usr" onclick="go('profile')" title="Профиль"><div id="av"></div><div class="un" id="un">—</div><span id="ed" onclick="event.stopPropagation();showLogin()" title="Сменить ник"></span></div><div class="swm" id="swm"></div><div id="nav"></div><div class="sp"></div><div id="nav2"></div></aside>
@@ -467,7 +485,7 @@ const skel=n=>Array(n).fill('<div class="sk"></div>').join('');
 const fmt=n=>n>=1e6?(n/1e6).toFixed(1)+'M':n>=1e3?Math.round(n/1e3)+'K':n||0;
 const BM={x:0,y:0,s:1};
 function bmApply(){const w=$('#bmw');if(w)w.style.transform='translate('+BM.x+'px,'+BM.y+'px) scale('+BM.s+')'}
-function bmInit(st){const v=$('#bmv');if(!v)return;BM.s=1;BM.x=v.clientWidth/2-st[0];BM.y=v.clientHeight/2-st[1];bmApply();
+function bmInit(st){const v=$('#bmv');if(!v)return;bmFit();v.ondblclick=e=>{if(!e.target.closest('button'))bmFit()};
  let sx=0,sy=0,ox=0,oy=0,on=false,moved=false;
  v.onpointerdown=e=>{if(e.target.closest('button,a'))return;on=true;moved=false;sx=e.clientX;sy=e.clientY;ox=BM.x;oy=BM.y};
  v.onpointermove=e=>{if(!on)return;const dx=e.clientX-sx,dy=e.clientY-sy;if(!moved){if(Math.hypot(dx,dy)<6)return;moved=true;try{v.setPointerCapture(e.pointerId)}catch{}}BM.x=ox+dx;BM.y=oy+dy;bmApply()};
@@ -547,6 +565,7 @@ const stLook=()=>sr('Тема','Готовые варианты',`<div class="th
  +sr('Цвет акцента','Кнопки, рамки, линии, звёзды',`<input type="color" value="${cfg.accent||'#a78bfa'}" oninput="setAccent(this.value,true)" style="width:64px;height:40px;padding:2px;border-radius:10px;cursor:pointer">`)
  +sr('Цвет фона','Тёмный фон лаунчера',`<div style="display:flex;gap:8px;align-items:center"><input type="color" value="${cfg.bgc||'#0b0912'}" oninput="setBgc(this.value)" style="width:64px;height:40px;padding:2px;border-radius:10px;cursor:pointer"><button onclick="setBgc('')">Сброс</button></div>`)
  +sr('Палитра','Нажми на цвет — он станет акцентом',`<div style="display:grid;grid-template-columns:repeat(6,30px);gap:8px">${PRESET.map(c=>`<i style="background:${c};width:30px;height:30px;border-radius:50%;cursor:pointer;display:block" onclick="setAccent('${c}',true);stTab('look')"></i>`).join('')}</div>`)
+ +sr('Новогоднее оформление','Гирлянда и отсчёт до Нового года',tgl('ny',true,'nyApply()'))
  +sr('Снег на фоне','',tgl('snow',true,'snowSet(this.checked)'))
  +sr('Звёзды и частицы','Падающие звёзды и светлячки',tgl('fx',true,'applyFx()'))
  +sr('Анимации','Выключи, если лаунчер тормозит',tgl('anim',true,'applyFx()'));
@@ -755,16 +774,18 @@ const WZL={load:'Загрузчик',ver:'Версия',snap:'Снапшот',na
 const CST={load:[620,760],ver:[1140,470],name:[1660,760],mem:[2140,470]};
 const nwSteps=()=>['load','ver','name','mem'];
 const nwPos=k=>(NW.pos&&NW.pos[k])||CST[k];
-function rndPos(f,taken){for(let t=0;t<80;t++){const a=Math.random()*Math.PI*2,d=420+Math.random()*220,x=f[0]+Math.cos(a)*d,y=f[1]+Math.sin(a)*d*.6;
- if(x<320||x>2280||y<280||y>1120)continue;if(taken.every(p=>Math.hypot(p[0]-x,p[1]-y)>380))return [x,y]}
+function rndPos(f,taken,prev){for(let t=0;t<120;t++){const a=Math.random()*Math.PI*2;if(prev!=null){let df=Math.abs(a-prev)%(Math.PI*2);df=Math.min(df,Math.PI*2-df);if(df<Math.PI/3)continue}
+ const d=380+Math.random()*280,x=f[0]+Math.cos(a)*d,y=f[1]+Math.sin(a)*d*.7;
+ if(x<320||x>2280||y<280||y>1120)continue;if(taken.every(p=>Math.hypot(p[0]-x,p[1]-y)>360))return [x,y]}
  return [Math.max(320,Math.min(2280,f[0]+420)),Math.max(280,Math.min(1120,f[1]+(f[1]>700?-240:240)))]}
-function nwPage(){NW.ram=0;NW.wantSnap=false;NW.pos={};wzClose();
+let WZBUSY=false,WZGEN=0;
+function nwPage(){wzClose();Object.assign(NW,{step:1,max:1,l:'fabric',v:'',snap:'',n:'',perf:false,ram:0,wantSnap:false,pos:{},ctl:{},fly:-1});SC=Math.max(.75,Math.min(1,innerHeight/840));
  document.body.insertAdjacentHTML('beforeend',`<div id="wzo" class="wzo"><div class="wzbg" id="wzst"></div>
  <div class="wzhd2"><div class="wzbtns"><button onclick="wzExit()">${ic('chevl',16)} Выйти из мастера</button></div><b class="wzt">Создать сборку</b><span></span></div>
  <div class="wzview" id="wzview"><div class="wzw" id="wzw"><svg id="cstsv" viewBox="0 0 2600 1400"></svg><div id="cstn"></div><div class="cstc" id="cstc"></div><button id="wzbk" class="wzbk" onclick="nwBack()">${ic('chevl',16)} Назад</button></div></div>
  <div class="wzhint">Тяни мышкой по звёздам · выбирай шаги прямо на карте</div></div>`);
  $('#pg').innerHTML='';wzStars();wzPan();nwDraw(0)}
-function wzClose(){const o=$('#wzo');if(o)o.remove()}
+function wzClose(){WZGEN++;WZBUSY=false;const o=$('#wzo');if(o)o.remove()}
 function wzExit(){wzClose();go('builds')}
 const CAM={x:0,y:0};let SC=1;
 function wzApply(){const w=$('#wzw');if(w)w.style.transform='translate('+CAM.x+'px,'+CAM.y+'px) scale('+SC+')'}
@@ -778,22 +799,38 @@ function wzPan(){const v=$('#wzview');if(!v)return;let sx=0,sy=0,ox=0,oy=0,on=fa
 function wzStars(){const e=$('#wzst');if(!e)return;let h='<div class="mw"></div>';for(let i=0;i<220;i++)h+='<i class="mwd" style="left:'+(Math.random()*100).toFixed(2)+'%;top:'+(Math.random()*100).toFixed(2)+'%;width:'+(Math.random()<.15?3:1.5)+'px;height:'+(Math.random()<.15?3:1.5)+'px;animation-duration:'+(3+Math.random()*4).toFixed(1)+'s;animation-delay:-'+(Math.random()*6).toFixed(1)+'s"></i>';
  if(cfg.snow!==false)for(let i=0;i<40;i++)h+='<i class="fs" style="--x:'+(Math.random()*100).toFixed(1)+'%;--s:'+(2+Math.random()*3).toFixed(1)+'px;--d:'+(9+Math.random()*9).toFixed(1)+'s;--l:-'+(Math.random()*12).toFixed(1)+'s;--dx:'+Math.round(-30+Math.random()*60)+'px"></i>';
  e.innerHTML=h}
+function nwSeg(i){const S=nwSteps(),a=nwPos(S[i]),b=nwPos(S[i+1]),c=(NW.ctl&&NW.ctl[S[i+1]])||[(a[0]+b[0])/2,(a[1]+b[1])/2-170];return {a,b,c,d:`M${a[0]} ${a[1]} Q${c[0]} ${c[1]} ${b[0]} ${b[1]}`}}
+function nwCtl(a,b){const dx=b[0]-a[0],dy=b[1]-a[1],L=Math.hypot(dx,dy)||1,o=(Math.random()<.5?-1:1)*(110+Math.random()*170);return [(a[0]+b[0])/2-dy/L*o,(a[1]+b[1])/2+dx/L*o]}
+function nwView(i){const [x,y]=nwPos(nwSteps()[i]),below=y<820;return {x,y,below,cy:below?y+200:y-200}}
 function nwDraw(dir){const S=nwSteps(),n=S.length;NW.step=Math.max(1,Math.min(NW.step,n));NW.max=Math.max(1,Math.min(NW.max,n));
- 
  const nodes=$('#cstn'),sv=$('#cstsv'),c=$('#cstc');if(!nodes||!sv||!c)return;
- const P=S.map(k=>nwPos(k));
- nodes.innerHTML=S.map((k,i)=>{if(i+1>NW.max)return '';const st=i+1<NW.step?'done':i+1==NW.step?'cur':'reach';const [x,y]=P[i];
+ const hold=dir==='fly';
+ nodes.innerHTML=S.map((k,i)=>{if(i+1>NW.max)return '';const st=i+1<NW.step?'done':i+1==NW.step?'cur':'reach';const [x,y]=nwPos(k);
   const ico=st=='done'?(k=='load'?logo(NW.l,40):ic('check',20)):ic(WZI[k],24);
-  return `<button class="cn ${st}" style="left:${x}px;top:${y}px" ${st=='locked'?'disabled':''} onclick="nwGo(${i+1})"><b>${ico}</b><span>${WZL[k]}</span></button>`}).join('');
- let segs='',fly='';
- for(let i=0;i<n-1;i++){const [x1,y1]=P[i],[x2,y2]=P[i+1],mx=(x1+x2)/2,my=(y1+y2)/2-170;const d=`M${x1} ${y1} Q${mx} ${my} ${x2} ${y2}`;
-  if(i+1<=NW.max)segs+=`<path class="${i+1<NW.step?'on':''}" d="${d}"/>`;
-  if(NW.fly===i)fly=`<circle r="9" fill="#fff"><animateMotion dur="1.4s" fill="freeze" keyPoints="0;1" keyTimes="0;1" calcMode="spline" keySplines="0.45 0 0.2 1" path="${d}"/></circle><circle r="22" fill="#fff" opacity=".22"><animateMotion dur="1.4s" fill="freeze" keyPoints="0;1" keyTimes="0;1" calcMode="spline" keySplines="0.45 0 0.2 1" path="${d}"/></circle>`}
- sv.innerHTML=segs+fly;NW.fly=-1;
- const [x,y]=P[NW.step-1],below=y<820,pl=Math.max(40,Math.min(2600-560,x-260)),pt=below?y+120:y-470;c.style.left=pl+'px';c.style.top=pt+'px';const bk=$('#wzbk');if(bk){bk.style.left=(pl+340)+'px';bk.style.top=(pt-50)+'px';bk.style.visibility=NW.step>1?'visible':'hidden'}sv.classList.remove('retract');
- const v=$('#wzview'),vw=v?v.clientWidth:1200,vh=v?v.clientHeight:700,cy=below?y+300:y-230;CAM.x=vw/2-x*SC;CAM.y=vh/2-cy*SC;wzApply();
+  return `<button class="cn ${st} ${hold&&i+1==NW.step?'wait':''}" style="left:${x}px;top:${y}px" onclick="nwGo(${i+1})"><b>${ico}</b><span>${WZL[k]}</span></button>`}).join('');
+ let segs='';for(let i=0;i<n-1&&i+1<NW.max;i++)segs+=`<path class="seg ${i+1<NW.step?'on':''}" data-i="${i}" pathLength="1" d="${nwSeg(i).d}" ${hold&&i==NW.step-2?'style="stroke-dashoffset:1"':''}/>`;
+ sv.innerHTML=segs;
+ const V=nwView(NW.step-1),pl=Math.max(40,Math.min(2600-560,V.x-260)),pt=V.below?V.y+120:V.y-470;c.style.left=pl+'px';c.style.top=pt+'px';
+ const bk=$('#wzbk');if(bk){bk.style.left=(pl+340)+'px';bk.style.top=(pt-50)+'px';bk.style.visibility=NW.step>1?'visible':'hidden';bk.classList.toggle('wait',hold)}
+ c.classList.toggle('wait',hold);
+ if(!hold){const v=$('#wzview'),vw=v?v.clientWidth:1200,vh=v?v.clientHeight:700;CAM.x=vw/2-V.x*SC;CAM.y=vh/2-V.cy*SC;wzApply()}
  const k=S[NW.step-1];c.innerHTML='';c.classList.remove('in');void c.offsetWidth;c.classList.add('in');
  if(k=='load')nw1(c);else if(k=='ver')nw2(c);else if(k=='name')nw3(c,true);else nwMem(c)}
+/* перелёт между шагами: камера за кометой, след, растянутые звёзды; rev — обратно */
+function nwFly(i,rev,done){const sv=$('#cstsv'),w=$('#wzw'),o=$('#wzo'),v=$('#wzview');if(!sv||!w||!v){done();return}
+ const gen=WZGEN,{a,b,c}=nwSeg(i),p=sv.querySelector(`path[data-i="${i}"]`),A=nwView(i),B=nwView(i+1),vw=v.clientWidth,vh=v.clientHeight,NS='http://www.w3.org/2000/svg';
+ const at=t=>[(1-t)*(1-t)*a[0]+2*(1-t)*t*c[0]+t*t*b[0],(1-t)*(1-t)*a[1]+2*(1-t)*t*c[1]+t*t*b[1]];
+ const head=document.createElementNS(NS,'g');head.innerHTML='<circle r="30" fill="#fff" opacity=".14"/><circle r="17" fill="var(--ac)" opacity=".55"/><circle r="8" fill="#fff"/>';sv.appendChild(head);
+ w.classList.add('drag');if(o)o.classList.add('warp');
+ const st=performance.now(),dur=1500;let last=0;
+ const frame=now=>{if(gen!==WZGEN)return;const k=Math.max(0,Math.min(1,(now-st)/dur)),e=k<.5?4*k*k*k:1-Math.pow(-2*k+2,3)/2,t=rev?1-e:e,[x,y]=at(t);
+  head.setAttribute('transform',`translate(${x} ${y})`);if(p)p.style.strokeDashoffset=1-t;
+  const [x2,y2]=at(rev?Math.max(0,t-.02):Math.min(1,t+.02));if(o)o.style.setProperty('--ang',Math.atan2(y2-y,x2-x)+'rad');
+  if(now-last>24&&k<1){last=now;for(let n=0;n<2;n++){const d=document.createElementNS(NS,'circle');d.setAttribute('cx',x+(Math.random()-.5)*30);d.setAttribute('cy',y+(Math.random()-.5)*30);d.setAttribute('r',2+Math.random()*4);d.setAttribute('fill',n?'#fff':'var(--ac)');d.setAttribute('class','trl');sv.appendChild(d);setTimeout(()=>d.remove(),800)}}
+  const z=SC*(1-.38*Math.sin(Math.PI*k)),off=(A.cy-A.y)+((B.cy-B.y)-(A.cy-A.y))*t;
+  CAM.x=vw/2-x*z;CAM.y=vh/2-(y+off)*z;w.style.transform=`translate(${CAM.x}px,${CAM.y}px) scale(${z})`;
+  if(k<1)requestAnimationFrame(frame);else{head.remove();w.classList.remove('drag');if(o)o.classList.remove('warp');done()}};
+ requestAnimationFrame(frame)}
 function nw1(b){b.innerHTML=`<h3 class="wzq">С чем будем играть?</h3><div class="lts2">${['fabric','forge','neoforge','vanilla'].map(l=>`<div class="lt2 ${NW.l==l?'on':''}" data-l="${l}" onclick="nwPick('${l}')">${l=='fabric'?'<span class="rec">Рекомендуем</span>':''}${logo(l,54)}<div><b>${LN[l]}</b><small>${LDESC[l]}</small></div></div>`).join('')}</div>`}
 async function nw2(b){b.innerHTML='<h3 class="wzq">Версия</h3><div class="sk" style="height:96px"></div>';const list=await nwVersions(NW.l);if(!b.isConnected||nwSteps()[NW.step-1]!='ver')return;if(!list.includes(NW.v))NW.v=list[0];
  const pop=POPV.filter(v=>list.includes(v)&&v!=list[0]);
@@ -824,10 +861,14 @@ function nwMem(b){const rec=(HW&&HW.rec&&HW.rec.ram)||4096,maxr=Math.max(4096,Ma
  <div class="btns" style="justify-content:space-between;margin-top:14px"><button onclick="NW.ram=${rec};nwDraw(0)">Рекомендовано</button><button id="wzn" class="p big" onclick="nwNext()">Создать сборку</button></div>`}
 function nwPick(l){NW.l=l;NW.v='';NW.snap='';NW.wantSnap=false;document.querySelectorAll('.lt2').forEach(e=>e.classList.toggle('on',e.dataset.l==l));setTimeout(()=>{if(nwSteps()[NW.step-1]=='load'&&NW.l==l)nwNext()},340)}
 function nwVer(v){NW.v=v;NW.snap='';NW.wantSnap=false;document.querySelectorAll('.vc,.vlat').forEach(e=>e.classList.remove('on'));setTimeout(()=>{if(nwSteps()[NW.step-1]=='ver'&&NW.v==v)nwNext()},340)}
-function nwNext(){const S=nwSteps(),k=S[NW.step-1];
+function nwNext(){if(WZBUSY)return;const S=nwSteps(),k=S[NW.step-1];
  if(k=='load'&&!NW.l)return;if(k=='ver'&&!NW.v)return;
- if(NW.step<S.length){NW.fly=NW.step-1;{const nk=S[NW.step];NW.pos=NW.pos||{};NW.pos[nk]=rndPos(nwPos(S[NW.step-1]),S.slice(0,NW.step).map(q=>nwPos(q)))};NW.step++;NW.max=Math.max(NW.max,NW.step);nwDraw(1)}
- else nwFinish()}
+ if(NW.step>=S.length){nwFinish();return}
+ const nk=S[NW.step],p1=nwPos(k),p0=NW.step>=2?nwPos(S[NW.step-2]):null;
+ NW.pos[nk]=rndPos(p1,S.slice(0,NW.step).map(q=>nwPos(q)),p0?Math.atan2(p1[1]-p0[1],p1[0]-p0[0]):null);NW.ctl[nk]=nwCtl(p1,NW.pos[nk]);
+ const i=NW.step-1;NW.step++;NW.max=NW.step;WZBUSY=true;nwDraw('fly');
+ nwFly(i,false,()=>{WZBUSY=false;const c=$('#cstc'),bk=$('#wzbk'),nd=document.querySelectorAll('#cstn .cn')[NW.step-1];
+  if(nd){nd.classList.remove('wait');nd.classList.add('arrive')}if(bk)bk.classList.remove('wait');if(c){c.classList.remove('wait','in');void c.offsetWidth;c.classList.add('in')}})}
 async function nwCreate(){const list=await nwVersions(NW.l),mc=(NW.l=='vanilla'&&NW.snap)||NW.v||list[0];if(!mc)throw Error('Выбери версию');const re=/[^\w\- а-яА-ЯёЁ]/g;
  const base=(NW.n||'').trim().replace(re,'').trim()||`${LN[NW.l]} ${mc}`;let n=base,i=2;while(cfg.builds.some(b=>b.name==n))n=base+' '+i++;
  n=(await api.invoke('build:create',n))||n;const b={name:n,mc,loader:NW.l,ram:NW.ram||undefined};cfg.builds.push(b);save();NW.n='';NW.snap='';NW.wantSnap=false;NW.max=1;return b}
@@ -844,14 +885,12 @@ async function nwFinish(){const cx=1300,cy=720;
  <div style="margin-top:12px"><button onclick="wzExit()">К моим сборкам</button></div></div>`)}
 function wzPlay(i){wzClose();play(i)}
 function wzMods(i){wzClose();openBuild(i)}
-let WZBUSY=false;
-function nwBack(){if(NW.step<=1||WZBUSY)return;WZBUSY=true;const s0=NW.step,sv=$('#cstsv');
+function nwBack(then){if(NW.step<=1||WZBUSY)return;WZBUSY=true;const s0=NW.step,S=nwSteps();
+ const c=$('#cstc'),bk=$('#wzbk');if(c)c.classList.add('wait');if(bk)bk.classList.add('wait');
  document.querySelectorAll('#cstn .cn').forEach((e,i)=>{if(i+1>=s0)e.classList.add('out')});
- if(sv)sv.classList.add('retract');
- const bk=$('#wzbk');if(bk)bk.style.visibility='hidden';
- setTimeout(()=>{const S=nwSteps();for(let i=s0;i<=S.length;i++){if(NW.pos)delete NW.pos[S[i-1]]}
-  NW.step=s0-1;NW.max=s0-1;WZBUSY=false;nwDraw(-1)},430)}
-function nwGo(i){if(i<=NW.max&&i!=NW.step){NW.step=i;nwDraw(-1)}}
+ nwFly(s0-2,true,()=>{for(let q=s0;q<=S.length;q++){delete NW.pos[S[q-1]];delete NW.ctl[S[q-1]]}
+  NW.step=s0-1;NW.max=s0-1;WZBUSY=false;nwDraw(-1);if(typeof then=='function')then()})}
+function nwGo(i){if(i<NW.step)nwBack(()=>{if(i<NW.step)nwGo(i)})}
 /* окно установки */
 const INS={on:false,b:null};
 function insRows(c){const r=INS.steps.map((t,i)=>`<div class="isr ${i<c?'dn':i==c?'act':''}"><span class="isi"></span><span>${t}</span></div>`).join('');$('#insl').innerHTML=r}
@@ -990,4 +1029,29 @@ const spStep=(t,p)=>{const x=$('#sps');if(x)x.textContent=t;const b=$('#spi');if
  api.invoke('loaders').then(o=>{LI=o;document.querySelectorAll('[data-lg]').forEach(e=>e.outerHTML=logo(e.dataset.lg))});
  spStep('Почти готово…',92);const left=(cfg.splash===false?0:2000)-(Date.now()-t0);if(left>0)await sleep(left);spStep('Готово!',100);if(cfg.splash!==false)await sleep(200);
  const sp=$('#splash');SPL.gone=true;const lg=$('#lg');if(lg&&!lg.classList.contains('hide'))lg.classList.add('lgin');if(logged)appIn();if(sp){sp.classList.add('out');setTimeout(()=>sp.remove&&sp.remove(),700)}})();
+
+/* ----- мои сборки: всё в кадре ----- */
+function bmFit(){const v=$('#bmv');if(!v)return;const ns=[...document.querySelectorAll('.bmn')];if(!ns.length)return;
+ const X=ns.map(n=>parseFloat(n.style.left)),Y=ns.map(n=>parseFloat(n.style.top)),x0=Math.min(...X),x1=Math.max(...X),y0=Math.min(...Y),y1=Math.max(...Y);
+ BM.s=Math.max(.45,Math.min(1,v.clientWidth/(x1-x0+300),v.clientHeight/(y1-y0+300)));BM.x=v.clientWidth/2-(x0+x1)/2*BM.s;BM.y=v.clientHeight/2-(y0+y1)/2*BM.s;bmApply()}
+/* ----- новогоднее оформление ----- */
+function nySeason(){const d=new Date(),m=d.getMonth();return m==11||(m==0&&d.getDate()<=14)}
+function nyApply(){const on=nySeason()&&!(typeof cfg=='object'&&cfg&&cfg.ny===false);document.body.classList.toggle('ny',on);let g=document.querySelector('#nyg');
+ if(!on){if(g)g.remove();const b=document.querySelector('#nyb');if(b)b.remove();return}
+ if(!g){g=document.createElement('div');g.id='nyg';document.body.appendChild(g)}
+ const n=Math.ceil(innerWidth/48),C=['#ff4d6d','#ffd23f','#3ddc97','#4cc9f0','#c77dff'];
+ g.innerHTML=Array.from({length:n},(_,i)=>`<i style="--c:${C[i%5]};left:${i*48}px;animation-delay:-${(i%7)*.35}s"></i>`).join('')}
+function nyBanner(){nyApply();const pg=document.querySelector('#pg');if(!document.body.classList.contains('ny')||page!='home'||!pg||document.querySelector('#nyb'))return;
+ const now=new Date(),d=now.getMonth()==11?Math.ceil((new Date(now.getFullYear()+1,0,1)-now)/864e5):0,w=d%10==1&&d%100!=11?'день':d%10>=2&&d%10<=4&&(d%100<12||d%100>14)?'дня':'дней';
+ pg.insertAdjacentHTML('afterbegin',`<div id="nyb"><svg width="54" height="62" viewBox="0 0 54 62"><path d="M27 8L42 27H35L47 41H38L51 55H3L16 41H7L19 27H12Z" fill="#1f9d63"/><rect x="23" y="55" width="8" height="7" fill="#8a5a33"/><path d="M27 0l2.2 5.2 5.6.4-4.3 3.6 1.4 5.5L27 11.7l-4.9 3 1.4-5.5-4.3-3.6 5.6-.4z" fill="#ffd23f"/><circle cx="23" cy="30" r="3" fill="#ff4d6d"/><circle cx="33" cy="42" r="3" fill="#4cc9f0"/><circle cx="18" cy="49" r="3" fill="#ffd23f"/></svg><div><b>${d?'До Нового года '+d+' '+w:'С Новым годом!'}</b><div class="tip">${d?'Самое время собрать зимнюю сборку':'Пусть сборки запускаются с первого раза'}</div></div><button class="p" onclick="go('new')">Создать сборку</button></div>`)}
+{const h=R.home;R.home=function(){const r=h.apply(this,arguments);Promise.resolve(r).then(nyBanner);return r}}
+addEventListener('resize',()=>{if(document.querySelector('#nyg'))nyApply()});setTimeout(nyApply,1200);
+/* ----- клавиатура на ПК ----- */
+const KEYS=['home','builds','new','mods','skins','console','set'];
+addEventListener('keydown',e=>{const dlg=document.querySelector('.pcf');
+ if(dlg){if(e.key=='Escape'){e.preventDefault();dlg.remove()}else if(e.key=='Enter'){e.preventDefault();dlg.querySelector('button.p').click()}return}
+ if(!logged)return;const wz=document.querySelector('#wzo');
+ if((e.ctrlKey||e.metaKey)&&/^Digit[1-7]$/.test(e.code)){e.preventDefault();if(wz)wzClose();go(KEYS[+e.code.slice(5)-1]);return}
+ if(e.key!='Escape')return;if(wz){if(document.querySelector('.wzfin'))wzExit();else if(NW.step>1)nwBack();else wzExit()}else if(page=='build')go('builds')});
+setTimeout(()=>KEYS.forEach((k,i)=>{const n=document.querySelector(`.nav[data-k="${k}"]`);if(n)n.title=n.textContent.trim()+' (Ctrl+'+(i+1)+')'}),1500);
 </script></body></html>

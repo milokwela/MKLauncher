@@ -1,6 +1,6 @@
 {
   "name": "mklauncher",
-  "version": "0.9.1",
+  "version": "0.9.5",
   "description": "MKLauncher",
   "main": "main.js",
   "scripts": {
@@ -16,5 +16,5 @@
     "electron-builder": "^25.1.8"
   },
   "repository": "github:milokwela/MKLauncher",
-  "changelog": "Выбор фона, плавный перелёт в мастере, Backspace и правая кнопка для возврата"
+  "changelog": "Живой космос с выбором цвета, новая боковая панель, сборки без рамки"
 }

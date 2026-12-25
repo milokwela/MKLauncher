@@ -1219,7 +1219,7 @@ function nebHex(){const c=(typeof cfg=='object'&&cfg&&cfg.neb)||getComputedStyle
 
 /* ----- статус в Discord ----- */
 const T0=Math.floor(Date.now()/1000);let PLAYING=null,RPCLAST='';
-function rpcRows(){return sr('Статус в Discord','Друзья видят, что ты в лаунчере или в игре. Нужен запущенный Discord',tgl('rpc',false,'rpcSync(true)'))
+function rpcRows(){return sr('Статус в Discord','Друзья видят, что ты в лаунчере или в игре. Нужен запущенный Discord',tgl('rpc',true,'rpcSync(true)'))
  +sr('ID приложения Discord','discord.com/developers → New Application → Application ID',`<input value="${E(cfg.rpcId||'')}" placeholder="18–19 цифр" style="width:220px" onchange="cfg.rpcId=this.value.trim();save();rpcSync(true)">`)}
 async function rpcSync(say){if(typeof cfg!='object'||!cfg)return;const id=cfg.rpc?cfg.rpcId:'';
  const P={home:'На главной',builds:'Выбирает сборку',new:'Собирает новую сборку',mods:'Подбирает моды',skins:'Меняет скин'};

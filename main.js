@@ -507,12 +507,27 @@ ipcMain.handle('open:url',(_,u)=>{if(typeof u==='string'&&/^https:\/\/github\.co
 
 function mkShortcut(){try{return shell.writeShortcutLink(path.join(app.getPath('desktop'),'MKLauncher.lnk'),'create',{target:process.execPath,args:app.isPackaged?'':`"${__dirname}"`,cwd:__dirname,icon:path.join(__dirname,'assets','icon.ico'),description:'MKLauncher',iconIndex:0,appUserModelId:'com.mkw.mklauncher'})}catch{return false}}
 ipcMain.handle('shortcut',()=>mkShortcut());
+/* статус в Discord: локальный канал самого Discord, без сторонних библиотек */
+let rpc=null,rpcId='',rpcOk=false,rpcAct=null;
+function rpcSend(op,data){const j=Buffer.from(JSON.stringify(data)),h=Buffer.alloc(8);h.writeInt32LE(op,0);h.writeInt32LE(j.length,4);try{rpc.write(Buffer.concat([h,j]))}catch{}}
+function rpcPush(){if(rpc&&rpcOk)rpcSend(1,{cmd:'SET_ACTIVITY',args:{pid:process.pid,activity:rpcAct},nonce:String(Date.now())})}
+function rpcStop(){if(rpc){rpc.destroy();rpc=null}rpcOk=false}
+function rpcOpen(n){if(n>9)return;const base=process.platform==='win32'?'\\\\?\\pipe\\':(process.env.XDG_RUNTIME_DIR||process.env.TMPDIR||'/tmp')+'/';
+  const s=require('net').createConnection(base+'discord-ipc-'+n);let up=false;
+  s.on('connect',()=>{up=true;rpc=s;rpcSend(0,{v:1,client_id:rpcId})});
+  s.on('data',d=>{if(d.length>8&&d.readInt32LE(0)===1&&d.includes('"READY"')){rpcOk=true;rpcPush()}else if(d.length>=4&&d.readInt32LE(0)===2)rpcStop()});
+  s.on('error',()=>{if(!up)rpcOpen(n+1)});s.on('close',()=>{if(rpc===s){rpc=null;rpcOk=false}})}
+ipcMain.handle('rpc:set',(_,id,act)=>{id=String(id||'');if(!/^\d{15,22}$/.test(id)){rpcStop();return 'off'}rpcAct=act||null;
+  if(id!==rpcId){rpcStop();rpcId=id}if(!rpc){rpcOpen(0);return 'connecting'}rpcPush();return rpcOk?'ok':'connecting'});
 ipcMain.handle('open:dir',(_,n)=>{const d=path.join(ROOT,'instances',path.basename(String(n)));fs.mkdirSync(d,{recursive:true});return shell.openPath(d)});
 app.whenReady().then(()=>{
   app.setAppUserModelId('com.mkw.mklauncher');
-  win=new BrowserWindow({width:1280,height:760,minWidth:1000,minHeight:640,frame:false,show:false,backgroundColor:'#0d0b14',
+  const WS=path.join(ROOT,'window.json'),area=require('electron').screen.getPrimaryDisplay().workAreaSize;let ws={};try{ws=JSON.parse(fs.readFileSync(WS,'utf8'))}catch{}
+  const ww=Math.min(area.width,ws.width||Math.min(1600,Math.round(area.width*.85))),wh=Math.min(area.height,ws.height||Math.min(940,Math.round(area.height*.88)));
+  win=new BrowserWindow({width:ww,height:wh,minWidth:Math.min(1000,area.width),minHeight:Math.min(640,area.height),frame:false,show:false,backgroundColor:'#0d0b14',
     icon:path.join(__dirname,'assets/icon.ico'),webPreferences:{preload:path.join(__dirname,'preload.js'),backgroundThrottling:false}});
-  win.setMenu(null);win.once('ready-to-show',()=>win.show());win.loadFile('index.html');
+  win.setMenu(null);win.once('ready-to-show',()=>{if(ws.max)win.maximize();win.show()});
+  win.on('close',()=>{try{const b=win.getNormalBounds();fs.writeFileSync(WS,JSON.stringify({width:b.width,height:b.height,max:win.isMaximized()}))}catch{}});win.loadFile('index.html');
   setTimeout(()=>{const c=load();if(c.shortcut!==2&&mkShortcut()){c.shortcut=2;fs.writeFileSync(CFG,JSON.stringify(c,null,1))}hwInfo()},1500);
   setTimeout(bgCheck,3500);setInterval(bgCheck,20*60*1000);
 });

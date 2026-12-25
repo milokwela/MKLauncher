@@ -457,6 +457,12 @@ body.pre #navi{opacity:0!important}
 .nebrow{display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:flex-end}
 .nebrow input{width:54px;height:36px;padding:2px;cursor:pointer}.nebrow i{width:28px;height:28px;border-radius:50%;cursor:pointer;transition:transform .2s}.nebrow i:hover{transform:scale(1.2)}
 .bgp-space{background:radial-gradient(circle at 25% 30%,color-mix(in srgb,var(--ac) 60%,transparent),transparent 60%),radial-gradient(1px 1px at 70% 40%,#fff,transparent),#04030a}
+#nyg{right:0!important}#nyg i{margin-left:-5px!important}
+.top{position:fixed!important;left:300px!important;z-index:80!important}
+body.ny .top{top:26px}body.ny main{padding-top:70px}body.ny .wzhd2{top:40px}
+.mrow button.ib.busy{position:relative;background:linear-gradient(0deg,color-mix(in srgb,var(--ac) 70%,transparent) var(--p,8%),#ffffff14 var(--p,8%))!important;animation:busy 1s ease-in-out infinite}
+.mrow button.ib.wait-q{opacity:.5;border:1px dashed var(--ac)}
+@keyframes busy{50%{box-shadow:0 0 16px var(--ac)}}
 </style></head><body data-theme="night" class="pre">
 <aside><img class="lg" src="assets/logo.png"><div class="nm">MKLauncher</div><div class="bt"><span id="vb">Beta</span></div>
 <div class="usr" onclick="go('profile')" title="Профиль"><div id="av"></div><div class="un" id="un">—</div><span id="ed" onclick="event.stopPropagation();showLogin()" title="Сменить ник"></span></div><div class="swm" id="swm"></div><div id="nav"></div><div class="sp"></div><div id="nav2"></div></aside>
@@ -520,7 +526,7 @@ function accPick(i){const a=(cfg.accounts||[])[i];if(!a)return;if(a.mode=='ms')a
 function swRender(){const e=$('#swm');if(!e)return;const m=who.mode||cfg.mode||'';const A=(cfg.accounts||[]).slice(0,6);
  e.innerHTML=`<div class="seg swseg"><button class="${m=='ms'?'on':''}" onclick="accSwitch('ms')">Лицензия</button><button class="${m=='offline'?'on':''}" onclick="accSwitch('off')">Офлайн</button></div>${A.length?`<div class="accl">${A.map((a,i)=>`<button class="accb ${a.name==who.name&&a.mode==(who.mode||'')?'on':''}" title="${a.mode=='ms'?'Лицензия':'Офлайн'}: ${E(a.name)}" onclick="accPick(${i})">${a.mode=='ms'?'Л':'О'} · ${E(a.name)}</button>`).join('')}</div>`:''}`}
 function nav(){document.querySelectorAll('.nav').forEach(n=>n.classList.toggle('on',n.dataset.k==(page=='build'?'builds':page)));const u=document.querySelector('.usr');if(u)u.classList.toggle('on',page=='profile')}
-function go(p){const same=p===page;page=p;nav();$('main').classList.toggle('skp',p=='skins'||p=='builds'||p=='build');$('main').classList.toggle('sky',p=='builds'||p=='build'||p=='profile');document.body.classList.toggle('rail',p=='builds'||p=='build');const pg=$('#pg');if(same){R[p]();return}pg.classList.add('out');setTimeout(()=>{R[p]();pg.classList.remove('out')},120)}
+function go(p){const same=p===page;page=p;nav();$('main').classList.toggle('skp',p=='skins'||p=='builds'||p=='build');$('main').classList.toggle('sky',p=='builds'||p=='build'||p=='profile');document.body.classList.remove('rail');const pg=$('#pg');if(same){R[p]();return}pg.classList.add('out');setTimeout(()=>{R[p]();pg.classList.remove('out')},120)}
 function showLogin(){const l=$('#lg');l.style.display='flex';l.classList.remove('hide','lgin');lgErr('');$('#lgok').classList.remove('on');$('#cx').style.display=logged?'inline':'none';lgRec();lgTab(cfg.mode=='offline'?'off':'ms');if(cfg.nick)$('#nick').value=cfg.nick;if(SNL&&cfg.snow!==false)SNL.start();void l.offsetWidth;requestAnimationFrame(()=>l.classList.add('lgin'))}
 function hideLg(){const l=$('#lg');l.classList.add('hide');setTimeout(()=>{if(l.classList.contains('hide')){l.style.display='none';if(SNL)SNL.stop()}},800)}
 document.addEventListener('mousedown',e=>{const b=e.target.closest&&e.target.closest('button,.nav');if(!b)return;const r=b.getBoundingClientRect(),s=Math.max(r.width,r.height)*2,d=document.createElement('span');d.className='rip';d.style.cssText=`width:${s}px;height:${s}px;left:${e.clientX-r.left-s/2}px;top:${e.clientY-r.top-s/2}px`;b.appendChild(d);setTimeout(()=>d.remove(),600)});
@@ -1108,7 +1114,7 @@ function nyApply(){const on=nySeason()&&!(typeof cfg=='object'&&cfg&&cfg.ny===fa
  if(!on){if(g)g.remove();const b=document.querySelector('#nyb');if(b)b.remove();return}
  if(!g){g=document.createElement('div');g.id='nyg';document.body.appendChild(g)}
  const n=Math.ceil(innerWidth/48),C=['#ff4d6d','#ffd23f','#3ddc97','#4cc9f0','#c77dff'];
- g.innerHTML=Array.from({length:n},(_,i)=>`<i style="--c:${C[i%5]};left:${i*48}px;animation-delay:-${(i%7)*.35}s"></i>`).join('')}
+ g.innerHTML=Array.from({length:n},(_,i)=>`<i style="--c:${C[i%5]};left:${((i+.5)*100/n).toFixed(3)}%;animation-delay:-${(i%7)*.35}s"></i>`).join('')}
 function nyBanner(){nyApply();const pg=document.querySelector('#pg');if(!document.body.classList.contains('ny')||page!='home'||!pg||document.querySelector('#nyb'))return;
  const now=new Date(),d=now.getMonth()==11?Math.ceil((new Date(now.getFullYear()+1,0,1)-now)/864e5):0,w=d%10==1&&d%100!=11?'день':d%10>=2&&d%10<=4&&(d%100<12||d%100>14)?'дня':'дней';
  pg.insertAdjacentHTML('afterbegin',`<div id="nyb"><svg width="54" height="62" viewBox="0 0 54 62"><path d="M27 8L42 27H35L47 41H38L51 55H3L16 41H7L19 27H12Z" fill="#1f9d63"/><rect x="23" y="55" width="8" height="7" fill="#8a5a33"/><path d="M27 0l2.2 5.2 5.6.4-4.3 3.6 1.4 5.5L27 11.7l-4.9 3 1.4-5.5-4.3-3.6 5.6-.4z" fill="#ffd23f"/><circle cx="23" cy="30" r="3" fill="#ff4d6d"/><circle cx="33" cy="42" r="3" fill="#4cc9f0"/><circle cx="18" cy="49" r="3" fill="#ffd23f"/></svg><div><b>${d?'До Нового года '+d+' '+w:'С Новым годом!'}</b><div class="tip">${d?'Самое время собрать зимнюю сборку':'Пусть сборки запускаются с первого раза'}</div></div><button class="p" onclick="go('new')">Создать сборку</button></div>`)}
@@ -1135,7 +1141,7 @@ function bgSet(k){if(k=='img'&&!cfg.bgimg){bgPick();return}cfg.bgk=k;save();bgAp
 function bgPick(){const i=document.createElement('input');i.type='file';i.accept='image/*';i.onchange=()=>{const f=i.files[0];if(!f)return;const im=new Image(),u=URL.createObjectURL(f);
   im.onload=()=>{const m=Math.min(1,1920/im.width),c=document.createElement('canvas');c.width=im.width*m;c.height=im.height*m;c.getContext('2d').drawImage(im,0,0,c.width,c.height);cfg.bgimg=c.toDataURL('image/jpeg',.82);cfg.bgk='img';URL.revokeObjectURL(u);save();bgApply();stTab('look')};
   im.onerror=()=>er('Не получилось открыть картинку');im.src=u};i.click()}
-function bgRows(){const k=bgKind();return (k=='space'?sr('Цвет космоса','Туманности и звёзды, любой оттенок',nebRow()):'')+sr('Фон лаунчера','Выбери, что будет позади',`<div class="bgpick">${BGK.map(([v,n])=>`<button class="${k==v?'on':''}" onclick="bgSet('${v}')"><i class="bgp-${v}"></i>${n}</button>`).join('')}</div>`)
+function bgRows(){const k=bgKind();return rpcRows()+(k=='space'?sr('Цвет космоса','Туманности и звёзды, любой оттенок',nebRow()):'')+sr('Фон лаунчера','Выбери, что будет позади',`<div class="bgpick">${BGK.map(([v,n])=>`<button class="${k==v?'on':''}" onclick="bgSet('${v}')"><i class="bgp-${v}"></i>${n}</button>`).join('')}</div>`)
  +(k=='img'?sr('Картинка','Затемнение, чтобы текст читался',`<div style="display:flex;gap:10px;align-items:center"><input type="range" min="0" max="80" value="${cfg.bgdim!=null?cfg.bgdim:45}" oninput="cfg.bgdim=+this.value;bgApply()" onchange="save()"><button onclick="bgPick()">Другая</button></div>`):'')}
 {const d=nwDraw;nwDraw=function(x){bgApply();return d.apply(this,arguments)}}
 {const g=go;go=function(){if(typeof cfg=='object'&&cfg)bgApply();return g.apply(this,arguments)}}
@@ -1210,4 +1216,28 @@ function nebHex(){const c=(typeof cfg=='object'&&cfg&&cfg.neb)||getComputedStyle
  new MutationObserver(()=>requestAnimationFrame(move)).observe(a,{subtree:true,attributes:true,attributeFilter:['class'],childList:true});
  new MutationObserver(()=>setTimeout(move,550)).observe(document.body,{attributes:true,attributeFilter:['class']});
  addEventListener('resize',move);a.addEventListener('transitionend',move);setTimeout(move,1800)})();
+
+/* ----- статус в Discord ----- */
+const T0=Math.floor(Date.now()/1000);let PLAYING=null,RPCLAST='';
+function rpcRows(){return sr('Статус в Discord','Друзья видят, что ты в лаунчере или в игре. Нужен запущенный Discord',tgl('rpc',false,'rpcSync(true)'))
+ +sr('ID приложения Discord','discord.com/developers → New Application → Application ID',`<input value="${E(cfg.rpcId||'')}" placeholder="18–19 цифр" style="width:220px" onchange="cfg.rpcId=this.value.trim();save();rpcSync(true)">`)}
+async function rpcSync(say){if(typeof cfg!='object'||!cfg)return;const id=cfg.rpc?cfg.rpcId:'';
+ const P={home:'На главной',builds:'Выбирает сборку',new:'Собирает новую сборку',mods:'Подбирает моды',skins:'Меняет скин'};
+ const b=PLAYING&&cfg.builds.find(x=>x.name==PLAYING.name),act={details:PLAYING?'Играет в Minecraft'+(b?' '+b.mc:''):'В лаунчере',state:PLAYING?'Сборка: '+PLAYING.name:(P[page]||'Отдыхает в меню'),timestamps:{start:PLAYING?PLAYING.t:T0}};
+ const key=id+JSON.stringify(act);if(!say&&key==RPCLAST)return;RPCLAST=key;
+ try{await api.invoke('rpc:set',id,act);if(say&&cfg.rpc&&!/^\d{15,22}$/.test(cfg.rpcId||''))er('Вставь ID приложения Discord')}catch(e){er(ce(e))}}
+api.on('game',g=>{PLAYING=g.s=='start'?{name:g.name,t:Math.floor(Date.now()/1000)}:null;rpcSync()});setInterval(rpcSync,5000);
+/* ----- моды: очередь, прогресс на карточке, повтор при сбое сети, отметка установленных ----- */
+let MQ=Promise.resolve(),MBTN=null;
+api.on('task',t=>{if(MBTN&&MBTN.isConnected&&t&&t.p!=null)MBTN.style.setProperty('--p',Math.round(t.p*100)+'%')});
+{const im0=im;im=function(i,btn){const hit=CAT.hits[i],build=sel;if(btn){btn.classList.add('wait-q');btn.disabled=true}
+  const run=async()=>{if(CAT.hits[i]!==hit||sel!==build){if(btn)btn.disabled=false;toast('Каталог переключён, «'+hit.title+'» не установлен','er');return}
+   if(btn){btn.classList.remove('wait-q');btn.classList.add('busy');MBTN=btn}
+   try{try{await im0(i,btn)}catch(e){if(!/fetch|network|ETIMEDOUT|ECONN|Не скачалось|abort/i.test(String(e&&e.message||e)))throw e;toast('Сбой сети, пробую ещё раз');await im0(i,btn)}}
+   finally{MBTN=null;if(btn){btn.classList.remove('busy','wait-q');btn.disabled=false}}};
+  const p=MQ.then(run);MQ=p.catch(()=>{});return p}}
+{const c0=catRender;catRender=function(){c0.apply(this,arguments);catMark()}}
+async function catMark(){const b=cfg.builds[sel];if(!b||CAT.src=='pk')return;const K=CAT.kind||'mods',hits=CAT.hits;try{const L=await api.invoke('inst:list',b.name,K),items=Array.isArray(L)?L:(L&&L.items)||[];if(!items.length)return;
+  const M=await api.invoke('inst:meta',b.name,K),ids=new Set(Object.values(M||{}).map(x=>x.project_id).filter(Boolean));if(hits!==CAT.hits)return;
+  document.querySelectorAll('#res .mrow').forEach((r,i)=>{if(hits[i]&&ids.has(hits[i].project_id)){const q=r.querySelector('button.ib');if(q){q.classList.add('dn');q.innerHTML=ic('check');q.title='Уже в сборке'}}})}catch{}}
 </script></body></html>

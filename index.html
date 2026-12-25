@@ -547,6 +547,49 @@ body.ny .top{top:26px}body.ny main{padding-top:70px}body.ny .wzhd2{top:40px}
   opacity:1!important;
 }
 
+
+/* Refined winter look: no cartoon tree and no multicolour string lights */
+#nyg{
+ position:fixed!important;left:285px!important;right:0!important;top:0!important;height:20px!important;
+ z-index:70!important;pointer-events:none!important;overflow:hidden!important;
+ border-top:1px solid #ffffff0b!important;
+ background:linear-gradient(90deg,transparent,color-mix(in srgb,var(--ac) 10%,transparent),transparent)!important;
+}
+#nyg i{
+ position:absolute!important;top:5px!important;width:3px!important;height:3px!important;
+ margin:0!important;border-radius:50%!important;background:#f4f4f5!important;
+ box-shadow:0 0 7px #fff,0 0 12px color-mix(in srgb,var(--ac) 75%,transparent)!important;
+ animation:nyFrost 3.8s ease-in-out infinite!important;
+}
+#nyg i::before{display:none!important}
+@keyframes nyFrost{0%,100%{opacity:.25;transform:translateY(0) scale(.8)}50%{opacity:1;transform:translateY(5px) scale(1.15)}}
+#nyb{
+ display:flex!important;align-items:center!important;gap:15px!important;
+ padding:13px 17px!important;margin:0 0 17px!important;border-radius:21px!important;
+ background:linear-gradient(110deg,color-mix(in srgb,var(--ac) 12%,#171521),#17151f 55%,#11111a)!important;
+ border:1px solid #ffffff18!important;box-shadow:inset 0 1px #ffffff0c,0 12px 30px #0003!important;
+ animation:up .5s var(--e)!important;
+}
+#nyb .nyico{
+ flex:0 0 48px!important;width:48px!important;height:48px!important;border-radius:16px!important;
+ display:grid!important;place-items:center!important;
+ color:#e4e4e7!important;background:linear-gradient(145deg,#ffffff15,#ffffff05)!important;
+ border:1px solid #ffffff1b!important;
+ box-shadow:0 0 25px color-mix(in srgb,var(--ac) 16%,transparent)!important;
+}
+#nyb .nyico svg{width:25px!important;height:25px!important;filter:drop-shadow(0 0 7px color-mix(in srgb,var(--ac) 45%,transparent))}
+#nyb .nycopy{flex:1!important;min-width:0!important}
+#nyb b{display:block!important;font-size:17px!important;font-weight:750!important;letter-spacing:.1px!important;color:#f4f4f5!important}
+#nyb .tip{font-size:12px!important;color:#a1a1aa!important;margin-top:3px!important}
+#nyb button{border-radius:14px!important;padding:10px 15px!important;white-space:nowrap!important}
+@media(max-width:680px){
+ #nyb{gap:10px!important;padding:11px!important}
+ #nyb .nyico{width:40px!important;height:40px!important;flex-basis:40px!important}
+ #nyb b{font-size:14px!important}
+ #nyb .tip{font-size:11px!important}
+ #nyb button{padding:9px 10px!important;font-size:12px!important}
+}
+
 </style></head><body data-theme="night" class="pre">
 <aside><img class="lg" src="assets/logo.png"><div class="nm">MKLauncher</div><div class="bt"><span id="vb">Beta</span></div>
 <div class="usr" onclick="go('profile')" title="Профиль"><div id="av"></div><div class="un" id="un">—</div><span id="ed" onclick="event.stopPropagation();showLogin()" title="Сменить ник"></span></div><div class="swm" id="swm"></div><div id="nav"></div><div class="sp"></div><div id="nav2"></div></aside>
@@ -723,7 +766,7 @@ const stLook=()=>sr('Тема','Готовые варианты',`<div class="th
  +sr('Цвет фона','Тёмный фон лаунчера',`<div style="display:flex;gap:8px;align-items:center"><input type="color" value="${cfg.bgc||'#0b0912'}" oninput="setBgc(this.value)" style="width:64px;height:40px;padding:2px;border-radius:10px;cursor:pointer"><button onclick="setBgc('')">Сброс</button></div>`)
  +sr('Палитра','Нажми на цвет — он станет акцентом',`<div style="display:grid;grid-template-columns:repeat(6,30px);gap:8px">${PRESET.map(c=>`<i style="background:${c};width:30px;height:30px;border-radius:50%;cursor:pointer;display:block" onclick="setAccent('${c}',true);stTab('look')"></i>`).join('')}</div>`)
  +bgRows()
- +sr('Новогоднее оформление','Гирлянда и отсчёт до Нового года',tgl('ny',true,'nyApply()'))
+ +sr('Новогоднее оформление','Снежные искры и зимняя карточка',tgl('ny',true,'nyApply()'))
  +sr('Снег на фоне','',tgl('snow',true,'snowSet(this.checked)'))
  +sr('Звёзды и частицы','Падающие звёзды и светлячки',tgl('fx',true,'applyFx()'))
  +sr('Анимации','Выключи, если лаунчер тормозит',tgl('anim',true,'applyFx()'));
@@ -1192,18 +1235,32 @@ const spStep=(t,p)=>{const x=$('#sps');if(x)x.textContent=t;const b=$('#spi');if
 function bmFit(){const v=$('#bmv');if(!v)return;const ns=[...document.querySelectorAll('.bmn')];if(!ns.length)return;
  const X=ns.map(n=>parseFloat(n.style.left)),Y=ns.map(n=>parseFloat(n.style.top)),x0=Math.min(...X),x1=Math.max(...X),y0=Math.min(...Y),y1=Math.max(...Y);
  BM.s=Math.max(.45,Math.min(1,v.clientWidth/(x1-x0+300),v.clientHeight/(y1-y0+440)));BM.x=v.clientWidth/2-(x0+x1)/2*BM.s;BM.y=v.clientHeight/2-(y0+y1)/2*BM.s;bmApply()}
-/* ----- новогоднее оформление ----- */
+/* ----- winter holiday theme: refined, no tree/garland ----- */
 function nySeason(){const d=new Date(),m=d.getMonth();return m==11||(m==0&&d.getDate()<=14)}
-function nyApply(){const on=nySeason()&&!(typeof cfg=='object'&&cfg&&cfg.ny===false);document.body.classList.toggle('ny',on);let g=document.querySelector('#nyg');
+function nyApply(){
+ const on=nySeason()&&!(typeof cfg=='object'&&cfg&&cfg.ny===false);
+ document.body.classList.toggle('ny',on);
+ let g=document.querySelector('#nyg');
  if(!on){if(g)g.remove();const b=document.querySelector('#nyb');if(b)b.remove();return}
  if(!g){g=document.createElement('div');g.id='nyg';document.body.appendChild(g)}
- const n=Math.ceil(innerWidth/48),C=['#ff4d6d','#ffd23f','#3ddc97','#4cc9f0','#c77dff'];
- g.innerHTML=Array.from({length:n},(_,i)=>`<i style="--c:${C[i%5]};left:${((i+.5)*100/n).toFixed(3)}%;animation-delay:-${(i%7)*.35}s"></i>`).join('')}
-function nyBanner(){nyApply();const pg=document.querySelector('#pg');if(!document.body.classList.contains('ny')||page!='home'||!pg||document.querySelector('#nyb'))return;
- const now=new Date(),d=now.getMonth()==11?Math.ceil((new Date(now.getFullYear()+1,0,1)-now)/864e5):0,w=d%10==1&&d%100!=11?'день':d%10>=2&&d%10<=4&&(d%100<12||d%100>14)?'дня':'дней';
- pg.insertAdjacentHTML('afterbegin',`<div id="nyb"><svg width="54" height="62" viewBox="0 0 54 62"><path d="M27 8L42 27H35L47 41H38L51 55H3L16 41H7L19 27H12Z" fill="#1f9d63"/><rect x="23" y="55" width="8" height="7" fill="#8a5a33"/><path d="M27 0l2.2 5.2 5.6.4-4.3 3.6 1.4 5.5L27 11.7l-4.9 3 1.4-5.5-4.3-3.6 5.6-.4z" fill="#ffd23f"/><circle cx="23" cy="30" r="3" fill="#ff4d6d"/><circle cx="33" cy="42" r="3" fill="#4cc9f0"/><circle cx="18" cy="49" r="3" fill="#ffd23f"/></svg><div><b>${d?'До Нового года '+d+' '+w:'С Новым годом!'}</b><div class="tip">${d?'Самое время собрать зимнюю сборку':'Пусть сборки запускаются с первого раза'}</div></div><button class="p" onclick="go('new')">Создать сборку</button></div>`)}
+ const n=Math.min(42,Math.max(18,Math.ceil(innerWidth/42)));
+ g.innerHTML=Array.from({length:n},(_,i)=>`<i style="left:${((i+.5)*100/n).toFixed(3)}%;animation-delay:-${(i%9)*.42}s"></i>`).join('')
+}
+function nyBanner(){
+ nyApply();
+ const pg=document.querySelector('#pg');
+ if(!document.body.classList.contains('ny')||page!='home'||!pg||document.querySelector('#nyb'))return;
+ const now=new Date(),d=now.getMonth()==11?Math.ceil((new Date(now.getFullYear()+1,0,1)-now)/864e5):0;
+ const w=d%10==1&&d%100!=11?'день':d%10>=2&&d%10<=4&&(d%100<12||d%100>14)?'дня':'дней';
+ pg.insertAdjacentHTML('afterbegin',`<div id="nyb">
+  <div class="nyico"><svg viewBox="0 0 48 48" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M24 5v38M7.55 14.5l32.9 19M7.55 33.5l32.9-19"/><path d="M19.5 9.5 24 5l4.5 4.5M19.5 38.5 24 43l4.5-4.5M8 20l-.5-5.5 5.5-.5M35 34l5.5-.5-.5-5.5M8 28l-.5 5.5 5.5.5M35 14l5.5.5-.5 5.5"/></g></svg></div>
+  <div class="nycopy"><b>${d?'До Нового года '+d+' '+w:'С Новым годом!'}</b><div class="tip">${d?'Зимнее обновление MKLauncher':'Пусть каждый запуск будет удачным'}</div></div>
+  <button class="p" onclick="go('new')">Создать сборку</button>
+ </div>`)
+}
 {const h=R.home;R.home=function(){const r=h.apply(this,arguments);Promise.resolve(r).then(nyBanner);return r}}
-addEventListener('resize',()=>{if(document.querySelector('#nyg'))nyApply()});setTimeout(nyApply,1200);
+addEventListener('resize',()=>{if(document.querySelector('#nyg'))nyApply()});
+setTimeout(nyApply,1200);
 /* ----- клавиатура на ПК ----- */
 const KEYS=['home','builds','new','mods','skins','console','set'];
 addEventListener('keydown',e=>{const dlg=document.querySelector('.pcf');

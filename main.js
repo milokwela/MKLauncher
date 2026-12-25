@@ -3,7 +3,7 @@ const path=require('path'),fs=require('fs'),{promisify}=require('util');
 const run=promisify(require('child_process').execFile);
 const ROOT=path.join(app.getPath('appData'),'.mklauncher'),CFG=path.join(ROOT,'config.json');
 fs.mkdirSync(ROOT,{recursive:true});
-const def={builds:[],recent:[],java:'java',ram:4096,theme:'night',javaMode:'auto',ramAuto:true,skins:[]};
+const def={builds:[],recent:[],java:'java',ram:4096,theme:'night',javaMode:'auto',ramAuto:true,skins:[],rpc:true,rpcId:'1586051584121503766'};
 const load=()=>{try{return {...def,...JSON.parse(fs.readFileSync(CFG))}}catch{return {...def}}};
 let win,auth=null,amode='',lastT=0;const LOG=path.join(ROOT,'last.log');
 const ps=s=>String(s).replace(/'/g,"''"),rx=s=>String(s).replace(/[.*+?^${}()|[\]\\]/g,'\\$&');

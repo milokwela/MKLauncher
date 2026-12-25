@@ -3,7 +3,7 @@ const path=require('path'),fs=require('fs'),{promisify}=require('util');
 const run=promisify(require('child_process').execFile);
 const ROOT=path.join(app.getPath('appData'),'.mklauncher'),CFG=path.join(ROOT,'config.json');
 fs.mkdirSync(ROOT,{recursive:true});
-const def={builds:[],recent:[],java:'java',ram:4096,theme:'night',javaMode:'auto',ramAuto:true,skins:[],rpc:true,rpcId:'1586051584121503766'};
+const def={builds:[],recent:[],java:'java',ram:4096,theme:'night',javaMode:'auto',ramAuto:true,snow:true,autoUpd:false,skins:[],rpc:true,rpcId:'1586051584121503766'};
 const load=()=>{
   let saved={};try{saved=JSON.parse(fs.readFileSync(CFG,'utf8'))||{}}catch{}
   const c={...def,...saved};
@@ -415,7 +415,7 @@ async function applyUpdate(){
 ipcMain.handle('upd:run',()=>applyUpdate());
 ipcMain.handle('upd:done',()=>{const f=path.join(ROOT,'updated.json');try{const j=JSON.parse(fs.readFileSync(f,'utf8'));fs.unlinkSync(f);return j}catch{return null}});
 async function bgCheck(){try{const u=await updCheck();if(!u.new)return;send('upd:new',u);
-  if(load().autoUpd!==false&&!playing&&!autoTried[u.last]){autoTried[u.last]=1;send('info','Обновляюсь до версии '+u.last+'…');
+  if(load().autoUpd===true&&!playing&&!autoTried[u.last]){autoTried[u.last]=1;send('info','Обновляюсь до версии '+u.last+'…');
     try{await applyUpdate();return}catch(e){send('note','Автообновление не удалось: '+e.message)}}
   if(notified!==u.last){notified=u.last;
     if(Notification.isSupported()){const n=new Notification({title:'MKLauncher — вышло обновление',body:`Версия ${u.last} (у тебя ${u.cur}).${u.log?' '+u.log:''} Нажми, чтобы открыть лаунчер.`,icon:path.join(__dirname,'assets','icon.ico')});
@@ -516,7 +516,24 @@ ipcMain.handle('app:autostart:get',()=>{try{return !!app.getLoginItemSettings().
 ipcMain.handle('app:autostart',(_,v)=>{try{app.setLoginItemSettings({openAtLogin:!!v});return true}catch{return false}});
 ipcMain.handle('open:url',(_,u)=>{if(typeof u==='string'&&/^https:\/\/github\.com\/milokwela\/MKLauncher\/?$/.test(u))return shell.openExternal(u);return false});
 
-function mkShortcut(){try{return shell.writeShortcutLink(path.join(app.getPath('desktop'),'MKLauncher.lnk'),'create',{target:process.execPath,args:app.isPackaged?'':`"${__dirname}"`,cwd:__dirname,icon:path.join(__dirname,'assets','icon.ico'),description:'MKLauncher',iconIndex:0,appUserModelId:'com.mkw.mklauncher'})}catch{return false}}
+function mkShortcut(){
+  const options={target:process.execPath,args:app.isPackaged?'':`"${__dirname}"`,cwd:__dirname,
+    icon:path.join(__dirname,'assets','icon-winter.ico'),description:'MKLauncher',
+    iconIndex:0,appUserModelId:'com.mkw.mklauncher'};
+  const links=[
+    path.join(app.getPath('desktop'),'MKLauncher.lnk'),
+    path.join(app.getPath('appData'),'Microsoft','Windows','Start Menu','Programs','MKLauncher.lnk')
+  ];
+  let ok=false;
+  for(const file of links){
+    try{
+      fs.mkdirSync(path.dirname(file),{recursive:true});
+      const mode=fs.existsSync(file)?'replace':'create';
+      if(shell.writeShortcutLink(file,mode,options))ok=true;
+    }catch{}
+  }
+  return ok;
+}
 ipcMain.handle('shortcut',()=>mkShortcut());
 /* статус в Discord: IPC с повторным подключением и разбором полных кадров */
 let rpc=null,rpcId='',rpcOk=false,rpcAct=null,rpcConnecting=false,rpcGeneration=0;
@@ -595,7 +612,7 @@ app.whenReady().then(()=>{
     icon:path.join(__dirname,'assets/icon.ico'),webPreferences:{preload:path.join(__dirname,'preload.js'),backgroundThrottling:false}});
   win.setMenu(null);win.once('ready-to-show',()=>{if(ws.max)win.maximize();win.show()});
   win.on('close',()=>{try{const b=win.getNormalBounds();fs.writeFileSync(WS,JSON.stringify({width:b.width,height:b.height,max:win.isMaximized()}))}catch{}});win.loadFile('index.html');
-  setTimeout(()=>{const c=load();if(c.shortcut!==2&&mkShortcut()){c.shortcut=2;fs.writeFileSync(CFG,JSON.stringify(c,null,1))}hwInfo()},1500);
+  setTimeout(()=>{const c=load();if(c.shortcut!==3&&mkShortcut()){c.shortcut=3;fs.writeFileSync(CFG,JSON.stringify(c,null,1))}hwInfo()},1500);
   setTimeout(bgCheck,3500);setInterval(bgCheck,20*60*1000);
 });
 app.on('window-all-closed',()=>app.quit());

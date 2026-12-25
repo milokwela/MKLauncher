@@ -590,8 +590,12 @@ body.ny .top{top:26px}body.ny main{padding-top:70px}body.ny .wzhd2{top:40px}
  #nyb button{padding:9px 10px!important;font-size:12px!important}
 }
 
+
+/* Winter snow overlay over the launcher; clicks pass through the canvas. */
+#snow{z-index:65!important}
+#pop{z-index:95!important}
 </style></head><body data-theme="night" class="pre">
-<aside><img class="lg" src="assets/logo.png"><div class="nm">MKLauncher</div><div class="bt"><span id="vb">Beta</span></div>
+<aside><img class="lg" src="assets/logo-winter.png"><div class="nm">MKLauncher</div><div class="bt"><span id="vb">Beta</span></div>
 <div class="usr" onclick="go('profile')" title="Профиль"><div id="av"></div><div class="un" id="un">—</div><span id="ed" onclick="event.stopPropagation();showLogin()" title="Сменить ник"></span></div><div class="swm" id="swm"></div><div id="nav"></div><div class="sp"></div><div id="nav2"></div></aside>
 <main><div class="top"><b onclick="api.invoke('win','min')"><i class="wb wmin"></i></b><b onclick="api.invoke('win','max')"><i class="wb wmax"></i></b><b onclick="api.invoke('win','close')"><i class="wb wx"></i></b></div><div id="ub"></div><div id="pg"></div></main>
 <canvas id="snow"></canvas>
@@ -599,7 +603,7 @@ body.ny .top{top:26px}body.ny main{padding-top:70px}body.ny .wzhd2{top:40px}
 <div id="ts"></div><div id="pop"></div>
 <div id="lg"><div class="lgbg"></div><div class="lgaur"><i></i><i></i><i></i></div><canvas id="lgsnow"></canvas><div class="lgpt" id="lgpt"></div>
 <div class="lgc" id="lgc">
-<div class="lgl" style="--i:0"><i></i><i></i><i></i><img src="assets/logo.png"></div>
+<div class="lgl" style="--i:0"><i></i><i></i><i></i><img src="assets/logo-winter.png"></div>
 <h2 class="lgt" id="lgt" style="--i:1">MKLauncher</h2>
 <div class="lgs" style="--i:2">Запускай Minecraft по-новому</div>
 <div class="lgtabs" id="lgtabs" style="--i:3"><i></i><button class="on" data-t="ms" onclick="lgTab('ms')">Лицензия</button><button data-t="off" onclick="lgTab('off')">Офлайн</button></div>
@@ -610,10 +614,10 @@ body.ny .top{top:26px}body.ny main{padding-top:70px}body.ny .wzhd2{top:40px}
 <div class="lgok" id="lgok"><svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="28"/><path d="M19 33l9 9 17-19"/></svg><img id="lgokimg" alt=""><b id="lgokt" style="font-size:22px"></b></div>
 </div></div>
 <div id="gl"><div class="glc"><svg class="glr ind" id="glr" viewBox="0 0 80 80"><circle class="bg" cx="40" cy="40" r="34"/><circle class="fg" id="glf" cx="40" cy="40" r="34"/></svg><h2 id="glt">Запуск игры</h2><div class="gls" id="gls">Подготовка…</div><div class="glb"><i id="glp"></i></div><div class="glh" id="glh"></div><button onclick="glHide()">Скрыть</button></div></div>
-<div id="uo"><div class="uoc"><div class="uol"><i></i><i></i><i></i><img src="assets/logo.png"></div><h2>Обновление MKLauncher</h2><div class="uov" id="uov"></div><div class="uon" id="uon"></div><div class="uob"><i id="uop"></i></div><div class="uos" id="uos">Подготовка…</div></div></div>
+<div id="uo"><div class="uoc"><div class="uol"><i></i><i></i><i></i><img src="assets/logo-winter.png"></div><h2>Обновление MKLauncher</h2><div class="uov" id="uov"></div><div class="uon" id="uon"></div><div class="uob"><i id="uop"></i></div><div class="uos" id="uos">Подготовка…</div></div></div>
 <div id="ins"><div class="glc"><svg class="glr ind" id="insr" viewBox="0 0 80 80"><circle class="bg" cx="40" cy="40" r="34"/><circle class="fg" id="insf" cx="40" cy="40" r="34"/></svg><h2 id="inst">Создаю сборку</h2><div class="isl" id="insl"></div><div class="glb"><i id="insp"></i></div><div class="gls" id="inss"></div><div class="btns" id="insb" style="justify-content:center;display:none"><button class="p big" onclick="insPlay()"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 5v14l11-7z" fill="currentColor"/></svg> Играть</button><button onclick="insOpen()">Настроить сборку</button></div></div></div>
 <div id="pal"></div>
-<div id="splash"><div class="mkw"><span>M</span><span>K</span><span>W</span></div><div class="spc"><div class="splogo"><i></i><i></i><img src="assets/logo.png"></div><div class="spn2">MKLauncher</div><div class="spbar"><i id="spi"></i></div><div class="sps" id="sps">Запуск…</div><div class="spt" id="spt"></div><div class="spv" id="spv"></div></div></div>
+<div id="splash"><div class="mkw"><span>M</span><span>K</span><span>W</span></div><div class="spc"><div class="splogo"><i></i><i></i><img src="assets/logo-winter.png"></div><div class="spn2">MKLauncher</div><div class="spbar"><i id="spi"></i></div><div class="sps" id="sps">Запуск…</div><div class="spt" id="spt"></div><div class="spv" id="spv"></div></div></div>
 <script>
 if(!window.api){document.body.innerHTML='<h2 style="padding:40px">Это приложение для ПК. Запусти файл MKLauncher.bat, а не index.html</h2>';throw 0}
 const $=s=>document.querySelector(s),E=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -774,7 +778,7 @@ function setBgc(hex){const b=document.body.style;if(hex&&/^#[0-9a-f]{6}$/i.test(
 const stUpd=()=>sr('Версия лаунчера','<b id="vv"></b>',`<button class="p" onclick="act(this,()=>chk(true))">Проверить обновления</button>`)
  +sr('Последняя проверка','<span id="lchk">…</span>','')
  +sr('Последнее обновление','<span id="lupd">…</span>','')
- +sr('Обновлять без подтверждения','Выключено: лаунчер покажет кнопку «Обновить» и сам ничего не скачает. Включи, если хочешь, чтобы обновления ставились сами, когда игра не запущена',tgl('autoUpd',true));
+ +sr('Обновлять без подтверждения','Выключено: лаунчер покажет кнопку «Обновить» и сам ничего не скачает. Включи, если хочешь, чтобы обновления ставились сами, когда игра не запущена',tgl('autoUpd',false));
 function updLast(){api.invoke('upd:last').then(r=>{const f=t=>t?new Date(t).toLocaleString('ru-RU'):'ещё не было';const a=$('#lchk'),b=$('#lupd');if(a)a.textContent=f(r.checked);if(b)b.textContent=r.updated?f(r.updated.at)+' ('+r.updated.from+' → '+r.updated.to+')':'ещё не обновлялся'}).catch(()=>{})}
 const stAbout=()=>sr('MKLauncher','Версия <b id="vv"></b>',`<button onclick="api.invoke('open:url','https://github.com/milokwela/MKLauncher')">GitHub</button>`)
  +sr('Сбросить статистику','Время в игре и число запусков',`<button onclick="if(confirm('Сбросить статистику игры?'))api.invoke('stats:reset').then(()=>toast('Статистика сброшена'))">Сбросить</button>`)
@@ -1225,7 +1229,7 @@ const spStep=(t,p)=>{const x=$('#sps');if(x)x.textContent=t;const b=$('#spi');if
  api.invoke('ver').then(v=>{$('#vb').textContent='Beta '+v;const e=$('#spv');if(e)e.textContent='версия '+v});$('#nick').value=cfg.nick||'';buildNav();go('home');api.invoke('upd:done').then(d=>d&&toast('Лаунчер обновлён до версии '+d.to+''));
  for(let i=0;i<16;i++){const p=document.createElement('i');p.className='pt';p.style.cssText='--x:'+Math.round(Math.random()*95)+'%;--d:'+(9+Math.random()*9).toFixed(1)+'s;--l:-'+(Math.random()*12).toFixed(1)+'s';$('main').appendChild(p)}
  for(let i=0;i<20;i++){const p=document.createElement('i');p.className='spk';p.style.cssText='--x:'+Math.round(Math.random()*100)+'%;--d:'+(6+Math.random()*7).toFixed(1)+'s;--l:-'+(Math.random()*9).toFixed(1)+'s';$('#uo').appendChild(p)}
- swRender();if(cfg.mode=='offline'&&cfg.nick)login(()=>api.invoke('auth:off',cfg.nick),true);try{SN=Snow($('#snow'),110);SNL=Snow($('#lgsnow'),90);if(cfg.snow!==false){SN.start();SNL.start()}}catch{}
+ swRender();if(cfg.mode=='offline'&&cfg.nick)login(()=>api.invoke('auth:off',cfg.nick),true);try{SN=Snow($('#snow'),240);SNL=Snow($('#lgsnow'),170);if(cfg.snow!==false){SN.start();SNL.start()}}catch{}
  loadV().then(()=>{if(page=='new')go('new')});api.invoke('hw').then(h=>HW=h);
  api.invoke('loaders').then(o=>{LI=o;document.querySelectorAll('[data-lg]').forEach(e=>e.outerHTML=logo(e.dataset.lg))});
  spStep('Почти готово…',92);const left=(cfg.splash===false?0:1500)-(Date.now()-t0);if(left>0)await sleep(left);spStep('Готово!',100);if(cfg.splash!==false)await sleep(200);

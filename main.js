@@ -4,7 +4,18 @@ const run=promisify(require('child_process').execFile);
 const ROOT=path.join(app.getPath('appData'),'.mklauncher'),CFG=path.join(ROOT,'config.json');
 fs.mkdirSync(ROOT,{recursive:true});
 const def={builds:[],recent:[],java:'java',ram:4096,theme:'night',javaMode:'auto',ramAuto:true,skins:[],rpc:true,rpcId:'1586051584121503766'};
-const load=()=>{try{return {...def,...JSON.parse(fs.readFileSync(CFG))}}catch{return {...def}}};
+const load=()=>{
+  let saved={};try{saved=JSON.parse(fs.readFileSync(CFG,'utf8'))||{}}catch{}
+  const c={...def,...saved};
+  // Одноразовая миграция старых конфигов: включаем RPC и задаём ID приложения,
+  // если пользователь ещё не вводил собственный ID в предыдущих версиях.
+  if((saved.rpcCfgV||0)<1){
+    if(!String(saved.rpcId||'').trim()){c.rpc=true;c.rpcId=def.rpcId}
+    c.rpcCfgV=1;
+    try{fs.writeFileSync(CFG,JSON.stringify(c,null,1))}catch{}
+  }
+  return c;
+};
 let win,auth=null,amode='',lastT=0;const LOG=path.join(ROOT,'last.log');
 const ps=s=>String(s).replace(/'/g,"''"),rx=s=>String(s).replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
 const send=(c,d)=>win&&!win.isDestroyed()&&win.webContents.send(c,d);
@@ -518,13 +529,19 @@ function rpcOpen(n=0){
   rpcConnecting=true;
   const attempt=i=>{
     if(gen!==rpcGeneration)return;
-    if(i>9){rpcConnecting=false;return}
+    if(i>9){rpcConnecting=false;llog('WARN','Discord IPC не найден. Проверь, что Discord запущен.');return}
     const s=require('net').createConnection(base+'discord-ipc-'+i);
-    let connected=false,settled=false,buf=Buffer.alloc(0);
-    const retry=()=>{if(settled)return;settled=true;if(gen!==rpcGeneration)return;if(rpc===s){rpc=null;rpcOk=false}attempt(i+1)};
+    let buf=Buffer.alloc(0),retrying=false,helloTimer=null;
+    const retry=()=>{
+      if(retrying||gen!==rpcGeneration)return;
+      retrying=true;if(helloTimer)clearTimeout(helloTimer);
+      if(rpc===s){rpc=null;rpcOk=false}
+      rpcConnecting=false;try{s.destroy()}catch{}
+      attempt(i+1);
+    };
     s.on('connect',()=>{
       if(gen!==rpcGeneration){s.destroy();return}
-      connected=true;settled=true;rpcConnecting=false;rpc=s;
+      rpc=s;helloTimer=setTimeout(()=>{if(!rpcOk)retry()},6000);
       rpcSend(0,{v:1,client_id:id});
     });
     s.on('data',chunk=>{
@@ -532,28 +549,33 @@ function rpcOpen(n=0){
       buf=Buffer.concat([buf,chunk]);
       while(buf.length>=8){
         const op=buf.readInt32LE(0),len=buf.readInt32LE(4);
-        if(len<0||len>16*1024*1024){s.destroy();return}
+        if(len<0||len>16*1024*1024){retry();return}
         if(buf.length<8+len)break;
         const payload=buf.subarray(8,8+len);buf=buf.subarray(8+len);
         if(op===1){
           let msg=null;try{msg=JSON.parse(payload.toString('utf8'))}catch{}
-          if(msg&&(msg.evt==='READY'||msg.cmd==='READY')){rpcOk=true;rpcPush()}
-        }else if(op===2){if(rpc===s)rpcStop();return}
-        else if(op===3){
+          if(msg&&(msg.evt==='READY'||msg.cmd==='READY')){
+            rpcOk=true;rpcConnecting=false;if(helloTimer)clearTimeout(helloTimer);
+            llog('INFO','Discord Rich Presence подключён');rpcPush();
+          }
+        }else if(op===2){
+          if(!rpcOk){retry();return}
+          if(rpc===s){rpc=null;rpcOk=false;rpcConnecting=false}
+          try{s.destroy()}catch{}return;
+        }else if(op===3){
           try{const h=Buffer.alloc(8);h.writeInt32LE(4,0);h.writeInt32LE(len,4);s.write(Buffer.concat([h,payload]))}catch{}
         }
       }
     });
-    s.on('error',()=>{
-      if(!connected)retry();
-      else if(rpc===s){rpc=null;rpcOk=false}
+    s.on('error',e=>{
+      if(!rpcOk)retry();
+      else if(rpc===s){rpc=null;rpcOk=false;rpcConnecting=false;llog('WARN','Discord IPC: '+String(e.message||e))}
     });
     s.on('close',()=>{
-      if(!connected)retry();
-      else if(rpc===s){rpc=null;rpcOk=false}
+      if(!rpcOk)retry();
+      else if(rpc===s){rpc=null;rpcOk=false;rpcConnecting=false;llog('WARN','Discord IPC соединение закрыто')}
     });
-  };
-  attempt(n);
+  };attempt(n);
 }
 ipcMain.handle('rpc:set',(_,id,act)=>{
   id=String(id||'');

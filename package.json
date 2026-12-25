@@ -1,6 +1,6 @@
 {
   "name": "mklauncher",
-  "version": "0.9.7",
+  "version": "0.9.8",
   "description": "MKLauncher",
   "main": "main.js",
   "scripts": {
@@ -16,5 +16,5 @@
     "electron-builder": "^25.1.8"
   },
   "repository": "github:milokwela/MKLauncher",
-  "changelog": "Исправлено подключение Discord Rich Presence и включено автоматическое обновление по умолчанию"
+  "changelog": "Исправлено переподключение Discord Rich Presence, старые настройки автоматически получают ID приложения, добавлена автоматическая сборка установщика."
 }

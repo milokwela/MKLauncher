@@ -647,7 +647,7 @@ function setBgc(hex){const b=document.body.style;if(hex&&/^#[0-9a-f]{6}$/i.test(
 const stUpd=()=>sr('Версия лаунчера','<b id="vv"></b>',`<button class="p" onclick="act(this,()=>chk(true))">Проверить обновления</button>`)
  +sr('Последняя проверка','<span id="lchk">…</span>','')
  +sr('Последнее обновление','<span id="lupd">…</span>','')
- +sr('Обновлять без подтверждения','Выключено: лаунчер покажет кнопку «Обновить» и сам ничего не скачает. Включи, если хочешь, чтобы обновления ставились сами, когда игра не запущена',tgl('autoUpd',false));
+ +sr('Обновлять без подтверждения','Выключено: лаунчер покажет кнопку «Обновить» и сам ничего не скачает. Включи, если хочешь, чтобы обновления ставились сами, когда игра не запущена',tgl('autoUpd',true));
 function updLast(){api.invoke('upd:last').then(r=>{const f=t=>t?new Date(t).toLocaleString('ru-RU'):'ещё не было';const a=$('#lchk'),b=$('#lupd');if(a)a.textContent=f(r.checked);if(b)b.textContent=r.updated?f(r.updated.at)+' ('+r.updated.from+' → '+r.updated.to+')':'ещё не обновлялся'}).catch(()=>{})}
 const stAbout=()=>sr('MKLauncher','Версия <b id="vv"></b>',`<button onclick="api.invoke('open:url','https://github.com/milokwela/MKLauncher')">GitHub</button>`)
  +sr('Сбросить статистику','Время в игре и число запусков',`<button onclick="if(confirm('Сбросить статистику игры?'))api.invoke('stats:reset').then(()=>toast('Статистика сброшена'))">Сбросить</button>`)
@@ -1224,7 +1224,7 @@ function rpcRows(){return sr('Статус в Discord','Друзья видят,
 async function rpcSync(say){if(typeof cfg!='object'||!cfg)return;const id=cfg.rpc?cfg.rpcId:'';
  const P={home:'На главной',builds:'Выбирает сборку',new:'Собирает новую сборку',mods:'Подбирает моды',skins:'Меняет скин'};
  const b=PLAYING&&cfg.builds.find(x=>x.name==PLAYING.name),act={details:PLAYING?'Играет в Minecraft'+(b?' '+b.mc:''):'В лаунчере',state:PLAYING?'Сборка: '+PLAYING.name:(P[page]||'Отдыхает в меню'),timestamps:{start:PLAYING?PLAYING.t:T0}};
- const key=id+JSON.stringify(act);if(!say&&key==RPCLAST)return;RPCLAST=key;
+ const key=id+JSON.stringify(act);if(!say&&key==RPCLAST){try{await api.invoke('rpc:set',id,act)}catch{}return}RPCLAST=key;
  try{await api.invoke('rpc:set',id,act);if(say&&cfg.rpc&&!/^\d{15,22}$/.test(cfg.rpcId||''))er('Вставь ID приложения Discord')}catch(e){er(ce(e))}}
 api.on('game',g=>{PLAYING=g.s=='start'?{name:g.name,t:Math.floor(Date.now()/1000)}:null;rpcSync()});setInterval(rpcSync,5000);
 /* ----- моды: очередь, прогресс на карточке, повтор при сбое сети, отметка установленных ----- */

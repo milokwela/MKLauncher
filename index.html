@@ -463,6 +463,74 @@ body.ny .top{top:26px}body.ny main{padding-top:70px}body.ny .wzhd2{top:40px}
 .mrow button.ib.busy{position:relative;background:linear-gradient(0deg,color-mix(in srgb,var(--ac) 70%,transparent) var(--p,8%),#ffffff14 var(--p,8%))!important;animation:busy 1s ease-in-out infinite}
 .mrow button.ib.wait-q{opacity:.5;border:1px dashed var(--ac)}
 @keyframes busy{50%{box-shadow:0 0 16px var(--ac)}}
+
+/* MKLauncher premium startup screen */
+#splash{
+  isolation:isolate!important;overflow:hidden!important;
+  background:
+    radial-gradient(ellipse at 50% 38%,color-mix(in srgb,var(--ac) 24%,transparent),transparent 42%),
+    radial-gradient(ellipse at 50% 110%,#a1a1aa20,transparent 48%),
+    linear-gradient(145deg,#08080d 0%,#11101a 52%,#08080d 100%)!important;
+}
+#splash:before{
+  content:"";position:absolute;inset:0;z-index:-1;opacity:.22;pointer-events:none;
+  background-image:linear-gradient(#ffffff08 1px,transparent 1px),linear-gradient(90deg,#ffffff08 1px,transparent 1px);
+  background-size:48px 48px;mask-image:radial-gradient(ellipse at center,#000 5%,transparent 76%);
+}
+#splash:after{
+  content:"";position:absolute;width:520px;height:520px;border-radius:50%;z-index:-1;
+  border:1px solid #ffffff0d;box-shadow:0 0 0 38px #ffffff05,0 0 0 88px #ffffff03,0 0 100px color-mix(in srgb,var(--ac) 13%,transparent);
+  animation:springHalo 8s ease-in-out infinite alternate;
+}
+@keyframes springHalo{to{transform:scale(1.09);opacity:.55}}
+#splash .mkw{display:none!important}
+#splash .spc{
+  position:relative!important;width:min(420px,calc(100vw - 42px))!important;
+  padding:42px 38px 30px!important;border-radius:30px!important;text-align:center!important;
+  background:linear-gradient(145deg,#ffffff0d,#ffffff04)!important;
+  border:1px solid #ffffff20!important;
+  box-shadow:0 28px 100px #0009,inset 0 1px #ffffff14,0 0 70px color-mix(in srgb,var(--ac) 10%,transparent)!important;
+  backdrop-filter:blur(22px)!important;
+  animation:splashRise .85s cubic-bezier(.2,.8,.2,1) both!important;
+}
+@keyframes splashRise{from{opacity:0;transform:translateY(18px) scale(.97)}to{opacity:1;transform:translateY(0) scale(1)}}
+#splash .splogo{
+  display:flex!important;width:116px!important;height:116px!important;margin:0 auto 22px!important;
+  border-radius:34px!important;background:linear-gradient(145deg,#ffffff15,#ffffff04)!important;
+  border:1px solid #ffffff25!important;box-shadow:0 14px 40px #0008,0 0 38px color-mix(in srgb,var(--ac) 22%,transparent)!important;
+}
+#splash .splogo i{inset:-9px!important;border:1px solid transparent!important;border-top-color:#e4e4e7!important;border-right-color:color-mix(in srgb,var(--ac) 72%,transparent)!important;opacity:.8!important}
+#splash .splogo i:nth-child(2){inset:-17px!important;border-top-color:color-mix(in srgb,var(--ac) 70%,transparent)!important;border-right-color:#ffffff20!important;animation-duration:5s!important}
+#splash .splogo img{
+  display:block!important;width:72px!important;height:72px!important;object-fit:contain!important;
+  animation:splashLogo 3s ease-in-out infinite!important;
+  filter:drop-shadow(0 0 18px color-mix(in srgb,var(--ac) 55%,transparent))!important;
+}
+@keyframes splashLogo{50%{transform:translateY(-4px) scale(1.045)}}
+#splash .spn2{
+  display:block!important;font-size:30px!important;font-weight:800!important;letter-spacing:1.5px!important;
+  color:#f4f4f5!important;background:linear-gradient(100deg,#fff 15%,#c4c4cc 48%,#fff 80%)!important;
+  -webkit-background-clip:text!important;background-clip:text!important;-webkit-text-fill-color:transparent!important;
+  text-shadow:none!important;margin-bottom:5px!important;
+}
+#splash .spc:after{
+  content:"MINECRAFT • CUSTOM LAUNCHER";display:block;margin-top:8px;
+  color:#a1a1aa;font-size:9px;font-weight:700;letter-spacing:3px;
+}
+#splash .spbar{
+  height:4px!important;margin:28px 0 12px!important;background:#ffffff16!important;
+  border:1px solid #ffffff0c!important;border-radius:20px!important;overflow:hidden!important;
+}
+#splash .spbar i{
+  background:linear-gradient(90deg,#a1a1aa,var(--ac),#f5f5f5)!important;
+  box-shadow:0 0 16px color-mix(in srgb,var(--ac) 75%,transparent)!important;
+}
+#splash .sps{display:block!important;color:#e4e4e7!important;font-size:12px!important;letter-spacing:.3px!important;height:20px!important}
+#splash .spt{display:block!important;color:#71717a!important;font-size:11px!important;line-height:1.5!important;margin-top:10px!important;min-height:16px!important}
+#splash .spv{display:block!important;color:#71717a!important;font-size:10px!important;letter-spacing:1.4px!important;margin-top:18px!important}
+#splash.out{opacity:0!important;transform:scale(1.035)!important;filter:blur(5px)!important;transition:opacity .55s ease,transform .65s ease,filter .55s ease!important}
+@media(max-width:520px){#splash .spc{padding:34px 24px 25px!important}#splash .splogo{width:98px!important;height:98px!important}#splash .splogo img{width:62px!important;height:62px!important}}
+
 </style></head><body data-theme="night" class="pre">
 <aside><img class="lg" src="assets/logo.png"><div class="nm">MKLauncher</div><div class="bt"><span id="vb">Beta</span></div>
 <div class="usr" onclick="go('profile')" title="Профиль"><div id="av"></div><div class="un" id="un">—</div><span id="ed" onclick="event.stopPropagation();showLogin()" title="Сменить ник"></span></div><div class="swm" id="swm"></div><div id="nav"></div><div class="sp"></div><div id="nav2"></div></aside>

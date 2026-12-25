@@ -404,7 +404,7 @@ async function applyUpdate(){
 ipcMain.handle('upd:run',()=>applyUpdate());
 ipcMain.handle('upd:done',()=>{const f=path.join(ROOT,'updated.json');try{const j=JSON.parse(fs.readFileSync(f,'utf8'));fs.unlinkSync(f);return j}catch{return null}});
 async function bgCheck(){try{const u=await updCheck();if(!u.new)return;send('upd:new',u);
-  if(load().autoUpd===true&&!playing&&!autoTried[u.last]){autoTried[u.last]=1;send('info','Обновляюсь до версии '+u.last+'…');
+  if(load().autoUpd!==false&&!playing&&!autoTried[u.last]){autoTried[u.last]=1;send('info','Обновляюсь до версии '+u.last+'…');
     try{await applyUpdate();return}catch(e){send('note','Автообновление не удалось: '+e.message)}}
   if(notified!==u.last){notified=u.last;
     if(Notification.isSupported()){const n=new Notification({title:'MKLauncher — вышло обновление',body:`Версия ${u.last} (у тебя ${u.cur}).${u.log?' '+u.log:''} Нажми, чтобы открыть лаунчер.`,icon:path.join(__dirname,'assets','icon.ico')});
@@ -507,18 +507,63 @@ ipcMain.handle('open:url',(_,u)=>{if(typeof u==='string'&&/^https:\/\/github\.co
 
 function mkShortcut(){try{return shell.writeShortcutLink(path.join(app.getPath('desktop'),'MKLauncher.lnk'),'create',{target:process.execPath,args:app.isPackaged?'':`"${__dirname}"`,cwd:__dirname,icon:path.join(__dirname,'assets','icon.ico'),description:'MKLauncher',iconIndex:0,appUserModelId:'com.mkw.mklauncher'})}catch{return false}}
 ipcMain.handle('shortcut',()=>mkShortcut());
-/* статус в Discord: локальный канал самого Discord, без сторонних библиотек */
-let rpc=null,rpcId='',rpcOk=false,rpcAct=null;
-function rpcSend(op,data){const j=Buffer.from(JSON.stringify(data)),h=Buffer.alloc(8);h.writeInt32LE(op,0);h.writeInt32LE(j.length,4);try{rpc.write(Buffer.concat([h,j]))}catch{}}
+/* статус в Discord: IPC с повторным подключением и разбором полных кадров */
+let rpc=null,rpcId='',rpcOk=false,rpcAct=null,rpcConnecting=false,rpcGeneration=0;
+function rpcSend(op,data){if(!rpc||rpc.destroyed)return;const j=Buffer.from(JSON.stringify(data)),h=Buffer.alloc(8);h.writeInt32LE(op,0);h.writeInt32LE(j.length,4);try{rpc.write(Buffer.concat([h,j]))}catch{}}
 function rpcPush(){if(rpc&&rpcOk)rpcSend(1,{cmd:'SET_ACTIVITY',args:{pid:process.pid,activity:rpcAct},nonce:String(Date.now())})}
-function rpcStop(){if(rpc){rpc.destroy();rpc=null}rpcOk=false}
-function rpcOpen(n){if(n>9)return;const base=process.platform==='win32'?'\\\\?\\pipe\\':(process.env.XDG_RUNTIME_DIR||process.env.TMPDIR||'/tmp')+'/';
-  const s=require('net').createConnection(base+'discord-ipc-'+n);let up=false;
-  s.on('connect',()=>{up=true;rpc=s;rpcSend(0,{v:1,client_id:rpcId})});
-  s.on('data',d=>{if(d.length>8&&d.readInt32LE(0)===1&&d.includes('"READY"')){rpcOk=true;rpcPush()}else if(d.length>=4&&d.readInt32LE(0)===2)rpcStop()});
-  s.on('error',()=>{if(!up)rpcOpen(n+1)});s.on('close',()=>{if(rpc===s){rpc=null;rpcOk=false}})}
-ipcMain.handle('rpc:set',(_,id,act)=>{id=String(id||'');if(!/^\d{15,22}$/.test(id)){rpcStop();return 'off'}rpcAct=act||null;
-  if(id!==rpcId){rpcStop();rpcId=id}if(!rpc){rpcOpen(0);return 'connecting'}rpcPush();return rpcOk?'ok':'connecting'});
+function rpcStop(){rpcGeneration++;const s=rpc;rpc=null;rpcOk=false;rpcConnecting=false;if(s&&!s.destroyed)try{s.destroy()}catch{}}
+function rpcOpen(n=0){
+  if(rpc||rpcConnecting||!rpcId)return;
+  const gen=rpcGeneration,id=rpcId,base=process.platform==='win32'?'\\\\\\\\?\\\\pipe\\\\':(process.env.XDG_RUNTIME_DIR||process.env.TMPDIR||'/')+'/';
+  rpcConnecting=true;
+  const attempt=i=>{
+    if(gen!==rpcGeneration)return;
+    if(i>9){rpcConnecting=false;return}
+    const s=require('net').createConnection(base+'discord-ipc-'+i);
+    let connected=false,settled=false,buf=Buffer.alloc(0);
+    const retry=()=>{if(settled)return;settled=true;if(gen!==rpcGeneration)return;if(rpc===s){rpc=null;rpcOk=false}attempt(i+1)};
+    s.on('connect',()=>{
+      if(gen!==rpcGeneration){s.destroy();return}
+      connected=true;settled=true;rpcConnecting=false;rpc=s;
+      rpcSend(0,{v:1,client_id:id});
+    });
+    s.on('data',chunk=>{
+      if(rpc!==s||gen!==rpcGeneration)return;
+      buf=Buffer.concat([buf,chunk]);
+      while(buf.length>=8){
+        const op=buf.readInt32LE(0),len=buf.readInt32LE(4);
+        if(len<0||len>16*1024*1024){s.destroy();return}
+        if(buf.length<8+len)break;
+        const payload=buf.subarray(8,8+len);buf=buf.subarray(8+len);
+        if(op===1){
+          let msg=null;try{msg=JSON.parse(payload.toString('utf8'))}catch{}
+          if(msg&&(msg.evt==='READY'||msg.cmd==='READY')){rpcOk=true;rpcPush()}
+        }else if(op===2){if(rpc===s)rpcStop();return}
+        else if(op===3){
+          try{const h=Buffer.alloc(8);h.writeInt32LE(4,0);h.writeInt32LE(len,4);s.write(Buffer.concat([h,payload]))}catch{}
+        }
+      }
+    });
+    s.on('error',()=>{
+      if(!connected)retry();
+      else if(rpc===s){rpc=null;rpcOk=false}
+    });
+    s.on('close',()=>{
+      if(!connected)retry();
+      else if(rpc===s){rpc=null;rpcOk=false}
+    });
+  };
+  attempt(n);
+}
+ipcMain.handle('rpc:set',(_,id,act)=>{
+  id=String(id||'');
+  if(!/^\d{15,22}$/.test(id)){rpcStop();rpcId='';rpcAct=null;return 'off'}
+  if(id!==rpcId){rpcStop();rpcId=id}
+  rpcAct=act||null;
+  if(!rpc&&!rpcConnecting)rpcOpen(0);
+  if(rpcOk)rpcPush();
+  return rpcOk?'ok':'connecting';
+});
 ipcMain.handle('open:dir',(_,n)=>{const d=path.join(ROOT,'instances',path.basename(String(n)));fs.mkdirSync(d,{recursive:true});return shell.openPath(d)});
 app.whenReady().then(()=>{
   app.setAppUserModelId('com.mkw.mklauncher');

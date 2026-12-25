@@ -531,6 +531,22 @@ body.ny .top{top:26px}body.ny main{padding-top:70px}body.ny .wzhd2{top:40px}
 #splash.out{opacity:0!important;transform:scale(1.035)!important;filter:blur(5px)!important;transition:opacity .55s ease,transform .65s ease,filter .55s ease!important}
 @media(max-width:520px){#splash .spc{padding:34px 24px 25px!important}#splash .splogo{width:98px!important;height:98px!important}#splash .splogo img{width:62px!important;height:62px!important}}
 
+
+/* Ensure splash decoration is not hidden by legacy theme overrides. */
+#splash .splogo i{
+  display:block!important;
+  visibility:visible!important;
+}
+#splash .splogo{
+  visibility:visible!important;
+  opacity:1!important;
+}
+#splash .splogo img{
+  display:block!important;
+  visibility:visible!important;
+  opacity:1!important;
+}
+
 </style></head><body data-theme="night" class="pre">
 <aside><img class="lg" src="assets/logo.png"><div class="nm">MKLauncher</div><div class="bt"><span id="vb">Beta</span></div>
 <div class="usr" onclick="go('profile')" title="Профиль"><div id="av"></div><div class="un" id="un">—</div><span id="ed" onclick="event.stopPropagation();showLogin()" title="Сменить ник"></span></div><div class="swm" id="swm"></div><div id="nav"></div><div class="sp"></div><div id="nav2"></div></aside>

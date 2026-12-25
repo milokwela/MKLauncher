@@ -9,6 +9,7 @@ ASSETS = ROOT / "assets"
 SOURCE = ASSETS / "logo.png"
 OUTPUT = ASSETS / "logo-winter.png"
 ICON = ASSETS / "icon.ico"
+ICON_WINTER = ASSETS / "icon-winter.ico"
 
 if not SOURCE.exists():
     raise SystemExit(f"Source logo not found: {SOURCE}")
@@ -71,6 +72,7 @@ canvas = Image.new("RGBA", (icon_side, icon_side), (0, 0, 0, 0))
 thumb = ImageOps.contain(winter, (224, 224), method=Image.Resampling.LANCZOS)
 canvas.alpha_composite(thumb, ((icon_side - thumb.width) // 2, (icon_side - thumb.height) // 2))
 canvas.save(ICON, format="ICO", sizes=[(16, 16), (24, 24), (32, 32), (48, 48), (64, 64), (128, 128), (256, 256)])
+canvas.save(ICON_WINTER, format="ICO", sizes=[(16, 16), (24, 24), (32, 32), (48, 48), (64, 64), (128, 128), (256, 256)])
 
 assert Image.open(SOURCE).size == winter.size == (width, height)
-print(f"Created {OUTPUT} and {ICON}; original logo remains unchanged.")
+print(f"Created {OUTPUT}, {ICON}, and {ICON_WINTER}; original logo remains unchanged.")

@@ -1,6 +1,6 @@
 {
   "name": "mklauncher",
-  "version": "0.9.8",
+  "version": "0.9.9",
   "description": "MKLauncher",
   "main": "main.js",
   "scripts": {
@@ -16,5 +16,5 @@
     "electron-builder": "^25.1.8"
   },
   "repository": "github:milokwela/MKLauncher",
-  "changelog": "Исправлено переподключение Discord Rich Presence, старые настройки автоматически получают ID приложения, добавлена автоматическая сборка установщика."
+  "changelog": "Обновлена заставка запуска MKLauncher: стеклянная панель, серебристый логотип, световые кольца и анимация загрузки. Исправлена видимость элементов заставки."
 }

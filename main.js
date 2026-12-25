@@ -514,7 +514,7 @@ function rpcPush(){if(rpc&&rpcOk)rpcSend(1,{cmd:'SET_ACTIVITY',args:{pid:process
 function rpcStop(){rpcGeneration++;const s=rpc;rpc=null;rpcOk=false;rpcConnecting=false;if(s&&!s.destroyed)try{s.destroy()}catch{}}
 function rpcOpen(n=0){
   if(rpc||rpcConnecting||!rpcId)return;
-  const gen=rpcGeneration,id=rpcId,base=process.platform==='win32'?'\\\\\\\\?\\\\pipe\\\\':(process.env.XDG_RUNTIME_DIR||process.env.TMPDIR||'/')+'/';
+  const gen=rpcGeneration,id=rpcId,base=process.platform==='win32'?'\\\\?\\pipe\\':(process.env.XDG_RUNTIME_DIR||process.env.TMPDIR||'/')+'/';
   rpcConnecting=true;
   const attempt=i=>{
     if(gen!==rpcGeneration)return;
